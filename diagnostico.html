@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Diagnóstico · Alagaësia</title>
+<style>body{margin:0;background:#0b0808;color:#e6dfd0;font:17px/1.5 system-ui,sans-serif;padding:18px;max-width:760px;margin:auto}h1{font-size:22px;color:#c9a55c;margin:0 0 4px}h2{font-size:16px;color:#c9a55c;margin:22px 0 8px;border-bottom:1px solid #3a2420;padding-bottom:4px}
+.l{display:flex;gap:10px;padding:5px 0;border-bottom:1px dashed #2a1a18}.l b{flex:none;width:22px}.ok b{color:#6fcf7f}.er b{color:#ff7b6e}.av b{color:#e6c35c}.l small{display:block;color:#a39880}button{background:#7f1414;color:#fff;border:1px solid #e53935;border-radius:8px;padding:10px 16px;font-size:15px;margin-top:16px}pre{white-space:pre-wrap;background:#150e0e;padding:10px;border-radius:8px;font-size:13px}</style></head>
+<body><h1>Diagnóstico do site</h1><div style="color:#a39880">Mostra o que está faltando. Se algo estiver em vermelho, me mande um print desta tela.</div><div id="out">Verificando…</div><button onclick="copiar()">Copiar relatório</button><pre id="txt"></pre>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.js"></script><script src="config.js"></script>
+<script>
+const rel = []; let sec = '';
+const add = (st, msg, dica) => rel.push({ sec, st, msg, dica });
+const S = t => { sec = t; };
+async function existe(arq) { try { const r = await fetch(arq + '?v=' + Date.now(), { cache: 'no-store' }); return r.ok ? r : null; } catch (e) { return null; } }
+(async () => {
+  S('Arquivos do site (no GitHub)');
+  const arquivos = ['index.html', 'ficha.html', 'escudo.html', 'config.js', 'gsap.min.js', 'manifest.json', 'sw.js', 'enciclopedia.json', 'mapa.jpg', 'icone-192.png', 'icone-512.png', 'livro-capa.jpg', 'livro-p2-1.jpg', 'livro-p3-1.jpg', 'livro-p4-1.jpg', 'livro-p6-1.jpg', 'livro-p7-1.jpg', 'livro-p19-1.jpg', 'livro-p20-1.jpg', 'livro-p20-2.jpg', 'livro-p21-1.jpg', 'livro-p40-1.jpg'];
+  let idx = null;
+  for (const a of arquivos) { const r = await existe(a); if (r) { add('ok', a); if (a === 'index.html') idx = await r.text(); } else add('er', a + ' não encontrado', 'Envie este arquivo para o GitHub, solto na raiz do repositório (não dentro de pasta, não dentro do .zip).'); }
+  if (idx) {
+    const ok = idx.includes('id="seloArte"') && idx.includes('carregarGrupo') && idx.includes('gsap.min.js');
+    add(ok ? 'ok' : 'av', ok ? 'index.html está na versão mais nova' : 'index.html parece ser uma versão antiga', ok ? '' : 'Envie de novo o index.html mais recente e espere 1 minuto.');
+  }
+  S('Conexão com o Supabase');
+  const c = window.CONFIG || {};
+  if (!c.SUPABASE_URL || /COLE/.test(c.SUPABASE_URL)) { add('er', 'config.js sem a URL do projeto', 'Abra o config.js e cole a Project URL entre as aspas.'); }
+  else if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(c.SUPABASE_URL)) add('er', 'URL com formato estranho: ' + c.SUPABASE_URL, 'Deve ser só https://SEUPROJETO.supabase.co, sem /rest/v1 e sem barra no fim.');
+  else add('ok', 'URL: ' + c.SUPABASE_URL);
+  if (!c.SUPABASE_ANON_KEY || /COLE/.test(c.SUPABASE_ANON_KEY)) add('er', 'config.js sem a chave pública', 'Cole a chave "publishable" (começa com sb_publishable_) entre as aspas.');
+  else add('ok', 'Chave pública presente');
+  if (window.supabase && c.SUPABASE_URL && c.SUPABASE_ANON_KEY) {
+    const sb = supabase.createClient(c.SUPABASE_URL, c.SUPABASE_ANON_KEY);
+    const ses = (await sb.auth.getSession()).data.session;
+    if (!ses) add('av', 'Você não está logado neste navegador', 'Abra o site, entre com o Google e volte aqui.');
+    else {
+      add('ok', 'Logado como ' + ses.user.email);
+      const pf = (await sb.from('profiles').select('papel,liberado').eq('id', ses.user.id).maybeSingle()).data;
+      add(pf ? (pf.liberado ? 'ok' : 'av') : 'er', pf ? 'Perfil: ' + pf.papel + (pf.liberado ? ', liberado' : ', AINDA NÃO LIBERADO') : 'Perfil não encontrado', pf ? '' : 'Rode o tudo.sql no Supabase e entre de novo no site.');
+      S('Tabelas do banco');
+      const tabelas = ['profiles', 'missoes', 'sessoes', 'fichas_dados', 'proxima_sessao', 'presencas', 'mensagens', 'livro', 'jornais', 'diarios', 'npcs', 'npc_fatos', 'lugares', 'pergaminhos', 'pergaminho_entregas', 'tesouro_moedas', 'tesouro_itens', 'eventos', 'notas_mestre', 'missao_objetivos'];
+      for (const t of tabelas) { const r = await sb.from(t).select('*', { count: 'exact', head: true }); r.error ? add('er', t + ': ' + (r.error.message || r.error.code), 'Rode o arquivo tudo.sql inteiro no Supabase (SQL Editor).') : add('ok', t); }
+      S('Funções do banco');
+      for (const f of ['meu_heroi', 'grupo_status']) { const r = await sb.rpc(f); r.error ? add('er', f + ': ' + r.error.message, 'Rode o tudo.sql novo inteiro no Supabase.') : add('ok', f); }
+      S('Livro importado');
+      const lv = await sb.from('livro').select('slug', { count: 'exact', head: true });
+      if (!lv.error) add(lv.count > 0 ? 'ok' : 'av', 'Capítulos no banco: ' + lv.count, lv.count > 0 ? '' : 'No site: Mundo > Livro > Importar livro, e escolha o livro.json.');
+    }
+  } else if (c.SUPABASE_URL) add('er', 'Biblioteca do Supabase não carregou', 'Verifique a internet deste aparelho.');
+  const ic = { ok: '✓', er: '✗', av: '!' }; let h = '', cur = '', txt = '';
+  for (const r of rel) { if (r.sec !== cur) { cur = r.sec; h += '<h2>' + cur + '</h2>'; txt += '\n[' + cur + ']\n'; } h += '<div class="l ' + r.st + '"><b>' + ic[r.st] + '</b><div>' + r.msg + (r.dica ? '<small>' + r.dica + '</small>' : '') + '</div></div>'; txt += ic[r.st] + ' ' + r.msg + '\n'; }
+  document.getElementById('out').innerHTML = h; document.getElementById('txt').textContent = txt.trim();
+  const falhas = rel.filter(r => r.st === 'er').length; if (!falhas) document.getElementById('out').insertAdjacentHTML('afterbegin', '<p style="color:#6fcf7f">Tudo certo por aqui.</p>');
+})();
+function copiar() { navigator.clipboard && navigator.clipboard.writeText(document.getElementById('txt').textContent).then(() => alert('Relatório copiado.')); }
+</script></body></html>
