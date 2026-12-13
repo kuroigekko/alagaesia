@@ -2265,6 +2265,30 @@ function gerarTerrorRow(tipo,tierMult){
   const cor={1:'#ba68c8',2:'#ab47bc',3:'#8e24aa'}[t];
   return '<div style="background:rgba(142,36,170,0.12);border:1px solid '+cor+';padding:7px 10px;border-radius:7px;margin-bottom:7px;font-size:11px;line-height:1.4;"><span style="color:'+cor+';font-weight:bold;text-transform:uppercase;letter-spacing:1px;font-size:10px;"> Terror '+t+' — '+nomes[t]+'</span><br><span style="color:#e1bee7;">Na primeira vez em cena, cada herói rola <b>VON + Foco Mental, Dif '+t+'</b>. Falhou: Amedrontado até o fim da cena (-1 Dado nos ataques e não se aproxima). Falha Crítica: Pânico (foge ou paralisa, depois Amedrontado). Passou com 2 sucessos a mais: Coragem Contagiosa.</span></div>';
 }
+// ── Ligação com o Bestiário do site ──
+function _bestAttr(s) { return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function _bestMsg(btn, txt, ms) { const m = btn.parentElement && btn.parentElement.querySelector('.best-msg'); if (!m) return; m.textContent = txt; clearTimeout(m._t); m._t = setTimeout(() => { m.textContent = ''; }, ms || 3500); }
+async function _bestEntrada(btn) {
+  const card = btn.closest('.monster-card'), nome = card && card.dataset.best, sb = window.__nuvemSb;
+  if (!nome) return { erro: 'Este cartão é antigo e não tem ligação com o bestiário. Gere o monstro de novo.' };
+  if (!sb) return { erro: 'Sem conexão com a nuvem.' };
+  const r = await sb.from('bestiario').select('id,slug,nome,visivel,familia,tipo').eq('nome_escudo', nome).maybeSingle();
+  if (r.error) return { erro: 'O bestiário ainda não está configurado no site (rode o etapa-bestiario.sql).' };
+  if (!r.data) return { erro: 'Esta criatura ainda não está no bestiário (importe o bestiario.json no site).' };
+  return { e: r.data };
+}
+async function bestiarioAbrir(btn) {
+  const { e, erro } = await _bestEntrada(btn); if (erro) { _bestMsg(btn, erro, 5000); return; }
+  window.open('index.html#bestiario:' + encodeURIComponent(e.slug), '_blank');
+}
+async function bestiarioRevelar(btn) {
+  const { e, erro } = await _bestEntrada(btn); if (erro) { _bestMsg(btn, erro, 5000); return; }
+  if (e.visivel) { _bestMsg(btn, 'Os jogadores já conhecem ✓'); return; }
+  const sb = window.__nuvemSb, u = await sb.from('bestiario').update({ visivel: true }).eq('id', e.id);
+  if (u.error) { _bestMsg(btn, 'Não consegui revelar: ' + u.error.message, 5000); return; }
+  if (e.familia) await sb.from('bestiario').update({ visivel: true }).eq('slug', e.familia);
+  _bestMsg(btn, 'Revelado aos jogadores ✓');
+}
 function gerarMonstro() {
 const $ = id => document.getElementById(id);
 const pick = a => a[Math.floor(Math.random()*a.length)];
@@ -4077,6 +4101,7 @@ loot = boss.loot || 'Espólio épico único — defina com o grupo após a vitó
 boss.atqs.forEach(a=>{ acoesHtml+=gerarBotoesAtaque(a[0],a[1],a[2],a[3]||'',a[4]||0); });
 }
 
+const _nomeBest = nome;
 if(tipo!=='unicos') nome=nome+` (Nv ${nivel})`;
 
 // ── VARIAÇÃO ALEATÓRIA DE VIDA E ENERGIA ──
@@ -4547,12 +4572,13 @@ const bmBlock = barMental>0 ? `<div style="flex:1;min-width:80px;background:rgba
 const maestriaRow = tipo!=='unicos' ? gerarMaestriaNPC(tipo,tierMult,nivel) : '';
 const terrorRow = gerarTerrorRow(tipo,tierMult);
 document.getElementById('lista-monstros').insertAdjacentHTML('afterbegin',`
- <div class="monster-card" data-uid="m${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}" data-seq="${Date.now()}" data-nivel="${nivel}" style="border-top:4px solid ${corCartao};border-left:3px solid ${corCartao}55;position:relative;">
+ <div class="monster-card" data-uid="m${Date.now().toString(36)}${Math.random().toString(36).slice(2,6)}" data-seq="${Date.now()}" data-best="${_bestAttr(_nomeBest)}" data-nivel="${nivel}" style="border-top:4px solid ${corCartao};border-left:3px solid ${corCartao}55;position:relative;">
  <div class="mon-hp-dead"> DERROTADO</div>
  <div class="monster-header">
  <div style="display:flex;flex-direction:column;gap:2px;flex:1;">
   <input type="text" value="${nomeDisplay}" style="color:${corCartao}; text-shadow: 0 0 20px ${corCartao}55; font-size:18px; background:transparent; border:none; padding:0;">
   <div style="font-size:10px;color:#555;letter-spacing:1px;font-style:italic;">${tipo!=='unicos'?' '+_aparencia:''}</div>
+  <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px;"><button class="mon-util-btn" onclick="bestiarioAbrir(this)" title="Abrir a história desta criatura no bestiário do site" style="padding:4px 10px;font-size:11px;">Bestiário</button><button class="mon-util-btn" onclick="bestiarioRevelar(this)" title="Mostrar esta criatura (e a família) aos jogadores no bestiário" style="padding:4px 10px;font-size:11px;">Revelar aos jogadores</button><span class="best-msg" style="font-size:11px;color:#8d8d8d;"></span></div>
  </div>
  <div style="display:flex;gap:5px;align-items:center;">
  ${classeBadge}

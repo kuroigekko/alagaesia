@@ -2647,11 +2647,11 @@ tr.grp-hide { display: none; }
   var C = window.CONFIG || {}, de = document.documentElement;
   de.classList.add('sync-carregando');
   var REAL = window.localStorage, set0 = Storage.prototype.setItem, rem0 = Storage.prototype.removeItem;
-  var sb, uid = null, pronto = false, fila = {}, timer = null;
+  var sb, uid = null, pronto = false, fila = {}, timer = null, ultimo = {};
   var ok = function (k) { return typeof k === 'string' && k.indexOf('ficha_') === 0; };
   function status(t, cls) { var e = document.getElementById('nuvemSt'); if (e) { e.textContent = t; e.className = cls || ''; } }
   function liberar() { de.classList.remove('sync-carregando'); }
-  function agendar(k, v) { fila[k] = v; status('Salvando…'); clearTimeout(timer); timer = setTimeout(flush, 1500); }
+  function agendar(k, v) { if (v !== null && ultimo[k] === v) { delete fila[k]; return; } fila[k] = v; status('Salvando…'); clearTimeout(timer); timer = setTimeout(flush, 1500); }
   Storage.prototype.setItem = function (k, v) { set0.call(this, k, v); if (pronto && this === REAL && ok(k)) agendar(k, String(v)); };
   Storage.prototype.removeItem = function (k) { rem0.call(this, k); if (pronto && this === REAL && ok(k)) agendar(k, null); };
   async function flush() {
@@ -2661,7 +2661,7 @@ tr.grp-hide { display: none; }
     if (up.length) { var r = await sb.from('fichas_dados').upsert(up, { onConflict: 'user_id,chave' }); if (r.error) erro = r.error; }
     if (!erro && del.length) { var d = await sb.from('fichas_dados').delete().eq('user_id', uid).in('chave', del); if (d.error) erro = d.error; }
     if (erro) { for (k in f) if (!(k in fila)) fila[k] = f[k]; status('Erro ao salvar', 'err'); console.error(erro); clearTimeout(timer); timer = setTimeout(flush, 15000); }
-    else status('Salvo na nuvem', 'ok');
+    else { for (k in f) { if (f[k] === null) delete ultimo[k]; else ultimo[k] = f[k]; } status('Salvo na nuvem', 'ok'); }
   }
   addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && pronto && Object.keys(fila).length) flush(); });
   async function iniciar() {
@@ -2674,7 +2674,7 @@ tr.grp-hide { display: none; }
     if (r.error) { liberar(); status('Sem conexão com a nuvem', 'err'); return; }
     var nuvem = {}, local = {}, i, k, mudou = false, recente = false;
     try { recente = Date.now() - parseInt(sessionStorage.getItem('__sync_reload') || '0', 10) < 60000; } catch (e) {}
-    r.data.forEach(function (x) { nuvem[x.chave] = x.valor; });
+    r.data.forEach(function (x) { nuvem[x.chave] = x.valor; ultimo[x.chave] = x.valor; });
     for (i = 0; i < REAL.length; i++) { k = REAL.key(i); if (ok(k)) local[k] = REAL.getItem(k); }
     if (Object.keys(nuvem).length) {
       for (k in nuvem) if (local[k] !== nuvem[k]) { if (recente) fila[k] = local[k]; else { set0.call(REAL, k, nuvem[k]); mudou = true; } }
@@ -8050,7 +8050,7 @@ tr.grp-hide { display: none; }
                 {n: "Golpe Espectral", r: "FOR 2, Idioma Antigo 2", d: "Custo: 2 PE. Ação Padrão. Ataque físico canalizado por energia espectral. Ignora 1 ponto de Absorção e aplica -1 Dado nos ataques do alvo até o fim do próximo turno dele.", t: "btn", pe: 2},
                 {n: "Invocar Espírito Menor", r: "INT 3, Idioma Antigo 3", d: "Custo: 3 PE. Ação Padrão. Invoca um espírito como aliado temporário. O espírito ataca como Ação Rápida sua. Dura até o fim da cena ou ser destruído. <b>Limite: 1 espírito ativo por vez.</b><br><br><b>Poder do Espírito (por Nível):</b><br>• Nível 1–2: Espírito Fraco (FOR 1, AGI 2, PV 5, 1 dado de ataque)<br>• Nível 3–4: Espírito Menor (FOR 2, AGI 2, PV 10, 2 dados de ataque)<br>• Nível 5+: Espírito Médio (FOR 3, AGI 3, PV 15, 3 dados de ataque)<br><br><b>Tipos de Espírito disponíveis (escolha ao invocar):</b><br>• <b>Espírito Comum</b> (Nível 1+): Nenhum bônus especial.<br>• <b>Espírito de Fogo</b> (Nível 3+): Seus ataques causam +1 Dano Fixo e aplicam Sangrando.<br>• <b>Espírito de Pedra</b> (Nível 3+): Ganha +1 Absorção Natural e não pode ser Empurrado.<br>• <b>Espírito das Trevas</b> (Nível 3+): Pode teleportar até 5m como Ação Rápida uma vez por turno.<br>• <b>Espírito do Ar</b> (Nível 5+): Voa, ignora terreno difícil e aplica -1 Dado no próximo ataque do alvo ao acertar.", t: "btn", pe: 3},
                 {n: "Palavra da Corrupção", r: "INT 4, Idioma Antigo 3", d: "Custo: 3 PE. Ação Padrão. Uma palavra retorcida do Idioma Antigo, distorcida pelos espíritos. Role INT + Idioma vs Barreira Mental. Se vencer, aplica <b>Sangrando E Confuso</b> simultaneamente por 1 turno inteiro.", t: "btn", pe: 3},
-                {n: "Tempestade de Almas", r: "INT 4, VON 3, Idioma Antigo 3", d: "Custo: 4 PE. Ação Padrão. Libere todos os espíritos em uma explosão espectral. Role INT + Idioma Antigo cada <b>sucesso causa dano igual à metade do atributo de VON (arredondado para baixo)</b> a todos os inimigos a até 10m. Apenas Barreira Mental pode defender Absorção física não se aplica. <b>Limite: 1 uso por combate.</b>", t: "btn", pe: 4},
+                {n: "Tempestade de Almas", r: "INT 4, VON 3, Idioma Antigo 3", d: "Custo: 4 PE. Ação Padrão. Libere todos os espíritos em uma explosão espectral. Role INT + Idioma Antigo: cada <b>sucesso causa dano igual à metade do atributo de VON (arredondado para baixo)</b> a todos os inimigos a até 10m. Apenas Barreira Mental pode defender; Absorção física não se aplica. <b>Limite: 1 uso por combate.</b>", t: "btn", pe: 4},
                 {n: "Tentáculos de Sombra", r: "VON 3, Idioma Antigo 2", d: "Custo: 2 PE. Ação Padrão. Role <b>VON + Idioma Antigo (Dif. 2)</b> para evocar trevas espectrais em uma <b>área 3×3</b> (9 quadrados), alcance de 5m. Se passar, até 2 alvos dentro da área devem rolar AGI ou ficam Enraizados por 1 rodada. Se falhar, a evocação se dissipa sem efeito.", t: "btn", pe: 2},
                 {n: "Véu das Sombras", r: "AGI 2, Idioma Antigo 1", d: "Custo: 1 PE. Ação Rápida. Envolve-se em trevas espectrais. Até <b>3 inimigos</b> à sua escolha em até <b>5m</b> sofrem -1 Dado para te atacar por 1 turno completo.", t: "chk", id: "buff_veu_sombras", pe: 1},
                 {n: "Voz dos Mortos", r: "INT 3, VON 3, Idioma Antigo 2", d: "Custo: 2 PE. Ação Padrão. Canalize espíritos para sussurrar no ouvido de um inimigo. Role VON + Idioma Antigo vs Barreira Mental. Se vencer, o alvo fica com a condição Confuso por 1 turno.", t: "btn", pe: 2}
@@ -8071,7 +8071,7 @@ tr.grp-hide { display: none; }
             ],
             bardoViajante: [
                 {n: "Arquivo Vivo", r: "INT 2, Conhecimento 2", d: "Passivo. Você é um repositório ambulante de lendas, mapas e segredos. Ganha <b>+2 Dados</b> em rolagens de Conhecimento.", t: "passivo"},
-                {n: "Balada da Coragem", r: "VON 3, Persuasão 2", d: "Custo: 2 PE. Ação Padrão. Você entoa uma canção épica que faz os corações tremeram de determinação. Todos os aliados que puderem te ouvir ganham <b>+2 Dados</b> em todos os testes contra <b>Pânico</b> e <b>Amedrontado</b> pelo restante da cena atual. <b>Limite: 1 uso por cena.</b>", t: "btn", pe: 2},
+                {n: "Balada da Coragem", r: "VON 3, Persuasão 2", d: "Custo: 2 PE. Ação Padrão. Você entoa uma canção épica que faz os corações tremerem de determinação. Todos os aliados que puderem te ouvir ganham <b>+2 Dados</b> em todos os testes contra <b>Pânico</b> e <b>Amedrontado</b> pelo restante da cena atual. <b>Limite: 1 uso por cena.</b>", t: "btn", pe: 2},
                 {n: "Canção de Inspiração", r: "VON 2, Persuasão 1", d: "Custo: 2 PE. Ação Padrão. Você entoa uma canção que anima o grupo todo. Até <b>3 aliados</b> que possam te ouvir ganham <b>+1 Dado em todas as rolagens</b> até o fim da próxima rodada. <b>Limite: 1 uso por aliado por cena.</b> A Liderança Insp. (poder geral) dá +2 Dados numa só rolagem de um aliado; a Canção cobre o grupo, porém com bônus menor. Não acumulam: se o aliado já tiver um bônus de inspiração ativo, vale apenas o maior.", t: "btn", pe: 2},
                 {n: "Encantamento Vocal", r: "VON 3, Persuasão 2, Idioma Antigo 1", d: "Custo: 2 PE. Ação Padrão. Você tece palavras do Idioma Antigo em sua fala cotidiana, criando um encantamento sutil de persuasão. Role VON + Persuasão contra a <b>Barreira Mental</b> do alvo humanoide. Se vencer, o alvo acredita em uma afirmação sua como verdade por até <b>1 cena</b>. Afirmações contrárias a sua sobrevivência imediata são sempre rejeitadas.", t: "btn", pe: 2},
                 {n: "Melodia de Salvação", r: "VON 3, Persuasão 2", d: "Custo: 3 PE. Reação (quando aliado chega a 0 PV). Sua voz atravessa o véu da inconsciência. O aliado que acabou de cair a 0 PV recupera <b>1d6 PV imediatamente</b> e se levanta, podendo agir normalmente neste turno. <b>Limite: 1 uso por combate.</b>", t: "btn", pe: 3},
@@ -8104,7 +8104,7 @@ tr.grp-hide { display: none; }
                 {n: "Alquimia Veloz", r: "INT 3, Medicina 2, Ofícios 2", d: "Passivo. Suas mãos se movem com a precisão de um artesão experiente. Criar qualquer poção, bomba ou substância alquímica custa <b>metade do tempo normal</b>. Durante Descanso Curto, pode criar até <b>2 itens alquímicos</b> básicos (decide ao usar o poder, o Mestre define ingredientes necessários).", t: "passivo"},
                 {n: "Arsenal Alquímico", r: "FOR 2, INT 2", d: "Passivo. Você aprendeu a transportar materiais explosivos com segurança. Pode carregar até <b>3 bombas e 3 poções</b> extras sem nenhuma penalidade de peso na Carga. Ao sacar qualquer item alquímico em combate, isso é sempre <b>Ação Livre</b> (não consome ação de Movimento).", t: "passivo"},
                 {n: "Bomba de Congelamento", r: "INT 2, Ofícios 2", d: "Custo: 2 PE. Ação Rápida. Você arremessa um frasco criogênico em área de <b>3m</b> ao redor do ponto de impacto. Cada alvo na área deve rolar VIG (Dif. 2) ou fica com a condição <b>Enraizado</b> (Deslocamento 0) por <b>2 turnos</b>. Superfícies se tornam escorregadias: mover-se na área custa o dobro.", t: "btn", pe: 2},
-                {n: "Bomba de Fogo", r: "INT 2, Ofícios 2", d: "Custo: 2 PE. Ação Rápida. Você arremessa um coquetel explosivo em uma área de <b>3m</b> de raio. Todos na área sofrem <b>2 de Dano Fixo</b> e entram na condição <b>Queimando</b>. Se o alvo já estiver Queimando, o dano aumenta para 3. Aliados na área também são afetados planeje o lançamento.", t: "btn", pe: 2},
+                {n: "Bomba de Fogo", r: "INT 2, Ofícios 2", d: "Custo: 2 PE. Ação Rápida. Você arremessa um coquetel explosivo em uma área de <b>3m</b> de raio. Todos na área sofrem <b>2 de Dano Fixo</b> e entram na condição <b>Queimando</b>. Se o alvo já estiver Queimando, o dano aumenta para 3. Aliados na área também são afetados; planeje o lançamento.", t: "btn", pe: 2},
                 {n: "Elixir de Força", r: "INT 2, Medicina 2", d: "Custo: 2 PE. Ação Rápida. Você bebe ou administra a um aliado adjacente um estimulante alquímico. O alvo ganha <b>+2 Dados</b> em todos os ataques corpo a corpo (Luta) por <b>3 turnos</b>. Ao expirar, o alvo ganha <b>1 nível de Exaustão</b> pelo esforço do estimulante. <b>Limite: 1 dose ativa por personagem por vez.</b>", t: "btn", pe: 2},
                 {n: "Fumaça Ofuscante", r: "AGI 2, Ofícios 2", d: "Custo: 1 PE. Ação Rápida. Você arremessa um frasco de fumaça densa e colorida criando uma nuvem em <b>5m de raio</b>. Por <b>2 turnos</b>, todos os ataques à distância com origem ou destino dentro da nuvem sofrem <b>-2 Dados</b>. Ataques corpo a corpo dentro da nuvem sofrem <b>-1 Dado</b>. Você pode atravessar a nuvem livremente.", t: "btn", pe: 1},
                 {n: "Grande Elixir de Vida", r: "INT 3, Medicina 3", d: "Custo: 3 PE. Ação Longa (Descanso Curto). Você destila uma poção-mestra de cura com ingredientes raros. A poção cura <b>3d6 + INT de PV</b> quando bebida (Ação Rápida). Remove também 1 condição de <b>origem física ou química</b>: Envenenado, Infeccionado, Doente ou Sangrando. <b>Condições mágicas (Confuso, Enfeitiçado, Pânico arcano) não são afetadas.</b> Limite: criar apenas 1 por Descanso Longo.", t: "btn", pe: 3},
@@ -13624,8 +13624,21 @@ function mercFmt(cobre) { return (cobre / 100).toFixed(1).replace('.', ',').repl
         fecharSlots();
     }
 
+    // Dados da ficha SEM o retrato (o retrato fica só na chave ficha_slot_N_portrait,
+    // para não ser copiado 3 vezes no aparelho e na nuvem a cada salvamento).
+    function getFichaDataLeve() {
+        const d = getFichaData();
+        const p = d.portrait_b64;
+        if (p && p.startsWith('data:')) {
+            const k = `ficha_slot_${slotAtivo}_portrait`;
+            try { if (!localStorage.getItem(k)) localStorage.setItem(k, p); } catch(e) {}
+        }
+        delete d.portrait_b64;
+        return d;
+    }
+
     function salvarNoSlot(slot, notificar = true) {
-        const data = getFichaData();
+        const data = getFichaDataLeve();
         data._ts = new Date().toLocaleDateString('pt-BR');
         try {
             localStorage.setItem(SLOT_KEY(slot), JSON.stringify(data));
@@ -13653,6 +13666,52 @@ function mercFmt(cobre) { return (cobre / 100).toFixed(1).replace('.', ',').repl
 
     // Sobrescreve salvar/autoSalvar para usar slot ativo
     function salvar() { salvarNoSlot(slotAtivo, true); }
+
+    /* ══════════════════════════════════════════════════════════════
+       MIGRAÇÃO DOS RETRATOS ANTIGOS (roda uma vez ao abrir)
+       - tira o retrato de dentro dos JSON do slot e do autosave
+       - reduz retratos grandes (máx. 400px, JPEG 75%)
+    ══════════════════════════════════════════════════════════════ */
+    function _reduzirRetrato(src, max) {
+        return new Promise(res => {
+            const im = new Image();
+            im.onerror = () => res(src);
+            im.onload = () => {
+                const k = Math.min(1, max / Math.max(im.width, im.height));
+                const c = document.createElement('canvas');
+                c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+                c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+                let out = src; try { out = c.toDataURL('image/jpeg', 0.75); } catch(e) {}
+                res(out.length < src.length ? out : src);
+            };
+            im.src = src;
+        });
+    }
+    async function migrarRetratos() {
+        try {
+            const LIM = 150000; // ~110 KB
+            const key = s => `ficha_slot_${s}_portrait`;
+            let algumRetrato = false;
+            for (let s = 1; s <= 4; s++) {
+                let p = localStorage.getItem(key(s)) || '';
+                let d = null; const raw = localStorage.getItem(SLOT_KEY(s));
+                if (raw) { try { d = JSON.parse(raw); } catch(e) { d = null; } }
+                if (!p && d && d.portrait_b64 && d.portrait_b64.startsWith('data:')) p = d.portrait_b64;
+                if (p && p.length > LIM) p = await _reduzirRetrato(p, 400);
+                if (p) { algumRetrato = true; if (localStorage.getItem(key(s)) !== p) localStorage.setItem(key(s), p); }
+                if (d && d.portrait_b64 !== undefined) { delete d.portrait_b64; localStorage.setItem(SLOT_KEY(s), JSON.stringify(d)); }
+            }
+            const rawA = localStorage.getItem('ficha_eragon_auto');
+            if (rawA && algumRetrato) {
+                try { const a = JSON.parse(rawA); if (a.portrait_b64 !== undefined) { delete a.portrait_b64; localStorage.setItem('ficha_eragon_auto', JSON.stringify(a)); } } catch(e) {}
+            }
+        } catch(e) { console.error('migrarRetratos', e); }
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+        let n = 0;
+        const t = setInterval(() => { n++; if (window.__nuvemPronto || n > 30) { clearInterval(t); migrarRetratos(); } }, 500);
+    });
+
     function autoSalvar() {
         try {
             salvarNoSlot(slotAtivo, false);

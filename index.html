@@ -20,6 +20,10 @@ button:hover,button:focus-visible{border-color:var(--red);outline:none}
 button.on{background:rgba(198,40,40,.35);border-color:var(--red)}
 button.pri{background:linear-gradient(180deg,#d32f2f,#7f1414);border-color:#e53935;color:#fff}
 button.mini{padding:5px 10px;font-size:11px}
+.edov{position:fixed;inset:0;background:rgba(5,3,3,.82);z-index:30;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:24px 14px}
+.edov form{width:100%;max-width:560px;background:var(--card);border:1px solid var(--red);border-radius:14px;padding:18px;display:grid;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.7)}
+.edov h3{margin:0;color:var(--gold);font-weight:500}.edc{display:grid;gap:4px;color:var(--dim);font-size:15px}.edc>span{font-family:Cinzel,serif;font-size:12px;letter-spacing:.5px}
+.edimg{max-width:160px;border-radius:8px;border:1px solid var(--line)}
 main{max-width:820px;margin:0 auto;padding:22px 16px 60px}
 h2{font-size:26px;margin:0 0 14px;color:var(--gold);font-weight:500}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 14px}
@@ -55,7 +59,47 @@ details>summary{cursor:pointer;list-style:none}details>summary::-webkit-details-
 .npcs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}.npc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;cursor:pointer}.npc:hover{border-color:var(--red)}
 .foto{aspect-ratio:1;border-radius:10px;overflow:hidden;background:#080505;display:grid;place-items:center;margin-bottom:8px;border:1px solid var(--line);font-size:42px;color:var(--dim)}.foto img{width:100%;height:100%;object-fit:cover}
 .npc-topo{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:14px 0}.npc-topo .foto{width:140px;margin:0;flex:none}
-.mapa-wrap{overflow:auto;border-radius:10px}.mapa{position:relative;width:100%}.mapa.zoom{width:1500px}.mapa img{width:100%;display:block;border:1px solid var(--line);border-radius:10px}
+.mapa-wrap{overflow:auto;border-radius:10px}.mapa{position:relative;width:100%}.mapa.z1{width:1600px}.mapa.z2{width:2600px}.mapa.pintando{touch-action:none;cursor:crosshair}.mapa.mover{cursor:crosshair}.mapa.mover .pin{pointer-events:none}
+.nevoa{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:10px}.nevoa path{fill:#060404;fill-opacity:.97}.nevoa.mestre path{fill-opacity:.58}
+.mapa .pin{z-index:2}.npcbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}.npcbar input{flex:1;min-width:170px}.npcbar select{width:auto}
+.jnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}.jnav .dim{padding:0 4px}
+
+#v>h2::after{content:'';display:block;height:22px;max-width:380px;margin-top:4px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2764%27%20height%3D%2722%27%20viewBox%3D%270%200%2064%2022%27%3E%3Cdefs%3E%3CclipPath%20id%3D%27c0%27%3E%3Crect%20x%3D%27-6%27%20y%3D%270%27%20width%3D%2714%27%20height%3D%2722%27%2F%3E%3C%2FclipPath%3E%3CclipPath%20id%3D%27c1%27%3E%3Crect%20x%3D%2756%27%20y%3D%270%27%20width%3D%2714%27%20height%3D%2722%27%2F%3E%3C%2FclipPath%3E%3C%2Fdefs%3E%3Cg%20%3E%3Cpath%20d%3D%27M0.00%2C11.00%20L1.00%2C10.31%20L2.00%2C9.63%20L3.00%2C8.97%20L4.00%2C8.32%20L5.00%2C7.70%20L6.00%2C7.11%20L7.00%2C6.56%20L8.00%2C6.05%20L9.00%2C5.59%20L10.00%2C5.18%20L11.00%2C4.83%20L12.00%2C4.53%20L13.00%2C4.30%20L14.00%2C4.13%20L15.00%2C4.03%20L16.00%2C4.00%20L17.00%2C4.03%20L18.00%2C4.13%20L19.00%2C4.30%20L20.00%2C4.53%20L21.00%2C4.83%20L22.00%2C5.18%20L23.00%2C5.59%20L24.00%2C6.05%20L25.00%2C6.56%20L26.00%2C7.11%20L27.00%2C7.70%20L28.00%2C8.32%20L29.00%2C8.97%20L30.00%2C9.63%20L31.00%2C10.31%20L32.00%2C11.00%20L33.00%2C11.69%20L34.00%2C12.37%20L35.00%2C13.03%20L36.00%2C13.68%20L37.00%2C14.30%20L38.00%2C14.89%20L39.00%2C15.44%20L40.00%2C15.95%20L41.00%2C16.41%20L42.00%2C16.82%20L43.00%2C17.17%20L44.00%2C17.47%20L45.00%2C17.70%20L46.00%2C17.87%20L47.00%2C17.97%20L48.00%2C18.00%20L49.00%2C17.97%20L50.00%2C17.87%20L51.00%2C17.70%20L52.00%2C17.47%20L53.00%2C17.17%20L54.00%2C16.82%20L55.00%2C16.41%20L56.00%2C15.95%20L57.00%2C15.44%20L58.00%2C14.89%20L59.00%2C14.30%20L60.00%2C13.68%20L61.00%2C13.03%20L62.00%2C12.37%20L63.00%2C11.69%20L64.00%2C11.00%27%20fill%3D%27none%27%20stroke%3D%27%230b0808%27%20stroke-width%3D%276.2%27%2F%3E%3Cpath%20d%3D%27M0.00%2C11.00%20L1.00%2C10.31%20L2.00%2C9.63%20L3.00%2C8.97%20L4.00%2C8.32%20L5.00%2C7.70%20L6.00%2C7.11%20L7.00%2C6.56%20L8.00%2C6.05%20L9.00%2C5.59%20L10.00%2C5.18%20L11.00%2C4.83%20L12.00%2C4.53%20L13.00%2C4.30%20L14.00%2C4.13%20L15.00%2C4.03%20L16.00%2C4.00%20L17.00%2C4.03%20L18.00%2C4.13%20L19.00%2C4.30%20L20.00%2C4.53%20L21.00%2C4.83%20L22.00%2C5.18%20L23.00%2C5.59%20L24.00%2C6.05%20L25.00%2C6.56%20L26.00%2C7.11%20L27.00%2C7.70%20L28.00%2C8.32%20L29.00%2C8.97%20L30.00%2C9.63%20L31.00%2C10.31%20L32.00%2C11.00%20L33.00%2C11.69%20L34.00%2C12.37%20L35.00%2C13.03%20L36.00%2C13.68%20L37.00%2C14.30%20L38.00%2C14.89%20L39.00%2C15.44%20L40.00%2C15.95%20L41.00%2C16.41%20L42.00%2C16.82%20L43.00%2C17.17%20L44.00%2C17.47%20L45.00%2C17.70%20L46.00%2C17.87%20L47.00%2C17.97%20L48.00%2C18.00%20L49.00%2C17.97%20L50.00%2C17.87%20L51.00%2C17.70%20L52.00%2C17.47%20L53.00%2C17.17%20L54.00%2C16.82%20L55.00%2C16.41%20L56.00%2C15.95%20L57.00%2C15.44%20L58.00%2C14.89%20L59.00%2C14.30%20L60.00%2C13.68%20L61.00%2C13.03%20L62.00%2C12.37%20L63.00%2C11.69%20L64.00%2C11.00%27%20fill%3D%27none%27%20stroke%3D%27%23c9a55c%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M0.00%2C11.00%20L1.00%2C10.31%20L2.00%2C9.63%20L3.00%2C8.97%20L4.00%2C8.32%20L5.00%2C7.70%20L6.00%2C7.11%20L7.00%2C6.56%20L8.00%2C6.05%20L9.00%2C5.59%20L10.00%2C5.18%20L11.00%2C4.83%20L12.00%2C4.53%20L13.00%2C4.30%20L14.00%2C4.13%20L15.00%2C4.03%20L16.00%2C4.00%20L17.00%2C4.03%20L18.00%2C4.13%20L19.00%2C4.30%20L20.00%2C4.53%20L21.00%2C4.83%20L22.00%2C5.18%20L23.00%2C5.59%20L24.00%2C6.05%20L25.00%2C6.56%20L26.00%2C7.11%20L27.00%2C7.70%20L28.00%2C8.32%20L29.00%2C8.97%20L30.00%2C9.63%20L31.00%2C10.31%20L32.00%2C11.00%20L33.00%2C11.69%20L34.00%2C12.37%20L35.00%2C13.03%20L36.00%2C13.68%20L37.00%2C14.30%20L38.00%2C14.89%20L39.00%2C15.44%20L40.00%2C15.95%20L41.00%2C16.41%20L42.00%2C16.82%20L43.00%2C17.17%20L44.00%2C17.47%20L45.00%2C17.70%20L46.00%2C17.87%20L47.00%2C17.97%20L48.00%2C18.00%20L49.00%2C17.97%20L50.00%2C17.87%20L51.00%2C17.70%20L52.00%2C17.47%20L53.00%2C17.17%20L54.00%2C16.82%20L55.00%2C16.41%20L56.00%2C15.95%20L57.00%2C15.44%20L58.00%2C14.89%20L59.00%2C14.30%20L60.00%2C13.68%20L61.00%2C13.03%20L62.00%2C12.37%20L63.00%2C11.69%20L64.00%2C11.00%27%20fill%3D%27none%27%20stroke%3D%27%238a6a2e%27%20stroke-width%3D%271%27%20opacity%3D%27.8%27%2F%3E%3C%2Fg%3E%3Cg%20%3E%3Cpath%20d%3D%27M0.00%2C11.00%20L1.00%2C11.69%20L2.00%2C12.37%20L3.00%2C13.03%20L4.00%2C13.68%20L5.00%2C14.30%20L6.00%2C14.89%20L7.00%2C15.44%20L8.00%2C15.95%20L9.00%2C16.41%20L10.00%2C16.82%20L11.00%2C17.17%20L12.00%2C17.47%20L13.00%2C17.70%20L14.00%2C17.87%20L15.00%2C17.97%20L16.00%2C18.00%20L17.00%2C17.97%20L18.00%2C17.87%20L19.00%2C17.70%20L20.00%2C17.47%20L21.00%2C17.17%20L22.00%2C16.82%20L23.00%2C16.41%20L24.00%2C15.95%20L25.00%2C15.44%20L26.00%2C14.89%20L27.00%2C14.30%20L28.00%2C13.68%20L29.00%2C13.03%20L30.00%2C12.37%20L31.00%2C11.69%20L32.00%2C11.00%20L33.00%2C10.31%20L34.00%2C9.63%20L35.00%2C8.97%20L36.00%2C8.32%20L37.00%2C7.70%20L38.00%2C7.11%20L39.00%2C6.56%20L40.00%2C6.05%20L41.00%2C5.59%20L42.00%2C5.18%20L43.00%2C4.83%20L44.00%2C4.53%20L45.00%2C4.30%20L46.00%2C4.13%20L47.00%2C4.03%20L48.00%2C4.00%20L49.00%2C4.03%20L50.00%2C4.13%20L51.00%2C4.30%20L52.00%2C4.53%20L53.00%2C4.83%20L54.00%2C5.18%20L55.00%2C5.59%20L56.00%2C6.05%20L57.00%2C6.56%20L58.00%2C7.11%20L59.00%2C7.70%20L60.00%2C8.32%20L61.00%2C8.97%20L62.00%2C9.63%20L63.00%2C10.31%20L64.00%2C11.00%27%20fill%3D%27none%27%20stroke%3D%27%230b0808%27%20stroke-width%3D%276.2%27%2F%3E%3Cpath%20d%3D%27M0.00%2C11.00%20L1.00%2C11.69%20L2.00%2C12.37%20L3.00%2C13.03%20L4.00%2C13.68%20L5.00%2C14.30%20L6.00%2C14.89%20L7.00%2C15.44%20L8.00%2C15.95%20L9.00%2C16.41%20L10.00%2C16.82%20L11.00%2C17.17%20L12.00%2C17.47%20L13.00%2C17.70%20L14.00%2C17.87%20L15.00%2C17.97%20L16.00%2C18.00%20L17.00%2C17.97%20L18.00%2C17.87%20L19.00%2C17.70%20L20.00%2C17.47%20L21.00%2C17.17%20L22.00%2C16.82%20L23.00%2C16.41%20L24.00%2C15.95%20L25.00%2C15.44%20L26.00%2C14.89%20L27.00%2C14.30%20L28.00%2C13.68%20L29.00%2C13.03%20L30.00%2C12.37%20L31.00%2C11.69%20L32.00%2C11.00%20L33.00%2C10.31%20L34.00%2C9.63%20L35.00%2C8.97%20L36.00%2C8.32%20L37.00%2C7.70%20L38.00%2C7.11%20L39.00%2C6.56%20L40.00%2C6.05%20L41.00%2C5.59%20L42.00%2C5.18%20L43.00%2C4.83%20L44.00%2C4.53%20L45.00%2C4.30%20L46.00%2C4.13%20L47.00%2C4.03%20L48.00%2C4.00%20L49.00%2C4.03%20L50.00%2C4.13%20L51.00%2C4.30%20L52.00%2C4.53%20L53.00%2C4.83%20L54.00%2C5.18%20L55.00%2C5.59%20L56.00%2C6.05%20L57.00%2C6.56%20L58.00%2C7.11%20L59.00%2C7.70%20L60.00%2C8.32%20L61.00%2C8.97%20L62.00%2C9.63%20L63.00%2C10.31%20L64.00%2C11.00%27%20fill%3D%27none%27%20stroke%3D%27%23c9a55c%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M0.00%2C11.00%20L1.00%2C11.69%20L2.00%2C12.37%20L3.00%2C13.03%20L4.00%2C13.68%20L5.00%2C14.30%20L6.00%2C14.89%20L7.00%2C15.44%20L8.00%2C15.95%20L9.00%2C16.41%20L10.00%2C16.82%20L11.00%2C17.17%20L12.00%2C17.47%20L13.00%2C17.70%20L14.00%2C17.87%20L15.00%2C17.97%20L16.00%2C18.00%20L17.00%2C17.97%20L18.00%2C17.87%20L19.00%2C17.70%20L20.00%2C17.47%20L21.00%2C17.17%20L22.00%2C16.82%20L23.00%2C16.41%20L24.00%2C15.95%20L25.00%2C15.44%20L26.00%2C14.89%20L27.00%2C14.30%20L28.00%2C13.68%20L29.00%2C13.03%20L30.00%2C12.37%20L31.00%2C11.69%20L32.00%2C11.00%20L33.00%2C10.31%20L34.00%2C9.63%20L35.00%2C8.97%20L36.00%2C8.32%20L37.00%2C7.70%20L38.00%2C7.11%20L39.00%2C6.56%20L40.00%2C6.05%20L41.00%2C5.59%20L42.00%2C5.18%20L43.00%2C4.83%20L44.00%2C4.53%20L45.00%2C4.30%20L46.00%2C4.13%20L47.00%2C4.03%20L48.00%2C4.00%20L49.00%2C4.03%20L50.00%2C4.13%20L51.00%2C4.30%20L52.00%2C4.53%20L53.00%2C4.83%20L54.00%2C5.18%20L55.00%2C5.59%20L56.00%2C6.05%20L57.00%2C6.56%20L58.00%2C7.11%20L59.00%2C7.70%20L60.00%2C8.32%20L61.00%2C8.97%20L62.00%2C9.63%20L63.00%2C10.31%20L64.00%2C11.00%27%20fill%3D%27none%27%20stroke%3D%27%238a6a2e%27%20stroke-width%3D%271%27%20opacity%3D%27.8%27%2F%3E%3C%2Fg%3E%3Cg%20clip-path%3D%27url%28%23c0%29%27%3E%3Cpath%20d%3D%27M0.00%2C11.00%20L1.00%2C10.31%20L2.00%2C9.63%20L3.00%2C8.97%20L4.00%2C8.32%20L5.00%2C7.70%20L6.00%2C7.11%20L7.00%2C6.56%20L8.00%2C6.05%20L9.00%2C5.59%20L10.00%2C5.18%20L11.00%2C4.83%20L12.00%2C4.53%20L13.00%2C4.30%20L14.00%2C4.13%20L15.00%2C4.03%20L16.00%2C4.00%20L17.00%2C4.03%20L18.00%2C4.13%20L19.00%2C4.30%20L20.00%2C4.53%20L21.00%2C4.83%20L22.00%2C5.18%20L23.00%2C5.59%20L24.00%2C6.05%20L25.00%2C6.56%20L26.00%2C7.11%20L27.00%2C7.70%20L28.00%2C8.32%20L29.00%2C8.97%20L30.00%2C9.63%20L31.00%2C10.31%20L32.00%2C11.00%20L33.00%2C11.69%20L34.00%2C12.37%20L35.00%2C13.03%20L36.00%2C13.68%20L37.00%2C14.30%20L38.00%2C14.89%20L39.00%2C15.44%20L40.00%2C15.95%20L41.00%2C16.41%20L42.00%2C16.82%20L43.00%2C17.17%20L44.00%2C17.47%20L45.00%2C17.70%20L46.00%2C17.87%20L47.00%2C17.97%20L48.00%2C18.00%20L49.00%2C17.97%20L50.00%2C17.87%20L51.00%2C17.70%20L52.00%2C17.47%20L53.00%2C17.17%20L54.00%2C16.82%20L55.00%2C16.41%20L56.00%2C15.95%20L57.00%2C15.44%20L58.00%2C14.89%20L59.00%2C14.30%20L60.00%2C13.68%20L61.00%2C13.03%20L62.00%2C12.37%20L63.00%2C11.69%20L64.00%2C11.00%27%20fill%3D%27none%27%20stroke%3D%27%230b0808%27%20stroke-width%3D%276.2%27%2F%3E%3Cpath%20d%3D%27M0.00%2C11.00%20L1.00%2C10.31%20L2.00%2C9.63%20L3.00%2C8.97%20L4.00%2C8.32%20L5.00%2C7.70%20L6.00%2C7.11%20L7.00%2C6.56%20L8.00%2C6.05%20L9.00%2C5.59%20L10.00%2C5.18%20L11.00%2C4.83%20L12.00%2C4.53%20L13.00%2C4.30%20L14.00%2C4.13%20L15.00%2C4.03%20L16.00%2C4.00%20L17.00%2C4.03%20L18.00%2C4.13%20L19.00%2C4.30%20L20.00%2C4.53%20L21.00%2C4.83%20L22.00%2C5.18%20L23.00%2C5.59%20L24.00%2C6.05%20L25.00%2C6.56%20L26.00%2C7.11%20L27.00%2C7.70%20L28.00%2C8.32%20L29.00%2C8.97%20L30.00%2C9.63%20L31.00%2C10.31%20L32.00%2C11.00%20L33.00%2C11.69%20L34.00%2C12.37%20L35.00%2C13.03%20L36.00%2C13.68%20L37.00%2C14.30%20L38.00%2C14.89%20L39.00%2C15.44%20L40.00%2C15.95%20L41.00%2C16.41%20L42.00%2C16.82%20L43.00%2C17.17%20L44.00%2C17.47%20L45.00%2C17.70%20L46.00%2C17.87%20L47.00%2C17.97%20L48.00%2C18.00%20L49.00%2C17.97%20L50.00%2C17.87%20L51.00%2C17.70%20L52.00%2C17.47%20L53.00%2C17.17%20L54.00%2C16.82%20L55.00%2C16.41%20L56.00%2C15.95%20L57.00%2C15.44%20L58.00%2C14.89%20L59.00%2C14.30%20L60.00%2C13.68%20L61.00%2C13.03%20L62.00%2C12.37%20L63.00%2C11.69%20L64.00%2C11.00%27%20fill%3D%27none%27%20stroke%3D%27%23c9a55c%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M0.00%2C11.00%20L1.00%2C10.31%20L2.00%2C9.63%20L3.00%2C8.97%20L4.00%2C8.32%20L5.00%2C7.70%20L6.00%2C7.11%20L7.00%2C6.56%20L8.00%2C6.05%20L9.00%2C5.59%20L10.00%2C5.18%20L11.00%2C4.83%20L12.00%2C4.53%20L13.00%2C4.30%20L14.00%2C4.13%20L15.00%2C4.03%20L16.00%2C4.00%20L17.00%2C4.03%20L18.00%2C4.13%20L19.00%2C4.30%20L20.00%2C4.53%20L21.00%2C4.83%20L22.00%2C5.18%20L23.00%2C5.59%20L24.00%2C6.05%20L25.00%2C6.56%20L26.00%2C7.11%20L27.00%2C7.70%20L28.00%2C8.32%20L29.00%2C8.97%20L30.00%2C9.63%20L31.00%2C10.31%20L32.00%2C11.00%20L33.00%2C11.69%20L34.00%2C12.37%20L35.00%2C13.03%20L36.00%2C13.68%20L37.00%2C14.30%20L38.00%2C14.89%20L39.00%2C15.44%20L40.00%2C15.95%20L41.00%2C16.41%20L42.00%2C16.82%20L43.00%2C17.17%20L44.00%2C17.47%20L45.00%2C17.70%20L46.00%2C17.87%20L47.00%2C17.97%20L48.00%2C18.00%20L49.00%2C17.97%20L50.00%2C17.87%20L51.00%2C17.70%20L52.00%2C17.47%20L53.00%2C17.17%20L54.00%2C16.82%20L55.00%2C16.41%20L56.00%2C15.95%20L57.00%2C15.44%20L58.00%2C14.89%20L59.00%2C14.30%20L60.00%2C13.68%20L61.00%2C13.03%20L62.00%2C12.37%20L63.00%2C11.69%20L64.00%2C11.00%27%20fill%3D%27none%27%20stroke%3D%27%238a6a2e%27%20stroke-width%3D%271%27%20opacity%3D%27.8%27%2F%3E%3C%2Fg%3E%3Cg%20clip-path%3D%27url%28%23c1%29%27%3E%3Cpath%20d%3D%27M0.00%2C11.00%20L1.00%2C10.31%20L2.00%2C9.63%20L3.00%2C8.97%20L4.00%2C8.32%20L5.00%2C7.70%20L6.00%2C7.11%20L7.00%2C6.56%20L8.00%2C6.05%20L9.00%2C5.59%20L10.00%2C5.18%20L11.00%2C4.83%20L12.00%2C4.53%20L13.00%2C4.30%20L14.00%2C4.13%20L15.00%2C4.03%20L16.00%2C4.00%20L17.00%2C4.03%20L18.00%2C4.13%20L19.00%2C4.30%20L20.00%2C4.53%20L21.00%2C4.83%20L22.00%2C5.18%20L23.00%2C5.59%20L24.00%2C6.05%20L25.00%2C6.56%20L26.00%2C7.11%20L27.00%2C7.70%20L28.00%2C8.32%20L29.00%2C8.97%20L30.00%2C9.63%20L31.00%2C10.31%20L32.00%2C11.00%20L33.00%2C11.69%20L34.00%2C12.37%20L35.00%2C13.03%20L36.00%2C13.68%20L37.00%2C14.30%20L38.00%2C14.89%20L39.00%2C15.44%20L40.00%2C15.95%20L41.00%2C16.41%20L42.00%2C16.82%20L43.00%2C17.17%20L44.00%2C17.47%20L45.00%2C17.70%20L46.00%2C17.87%20L47.00%2C17.97%20L48.00%2C18.00%20L49.00%2C17.97%20L50.00%2C17.87%20L51.00%2C17.70%20L52.00%2C17.47%20L53.00%2C17.17%20L54.00%2C16.82%20L55.00%2C16.41%20L56.00%2C15.95%20L57.00%2C15.44%20L58.00%2C14.89%20L59.00%2C14.30%20L60.00%2C13.68%20L61.00%2C13.03%20L62.00%2C12.37%20L63.00%2C11.69%20L64.00%2C11.00%27%20fill%3D%27none%27%20stroke%3D%27%230b0808%27%20stroke-width%3D%276.2%27%2F%3E%3Cpath%20d%3D%27M0.00%2C11.00%20L1.00%2C10.31%20L2.00%2C9.63%20L3.00%2C8.97%20L4.00%2C8.32%20L5.00%2C7.70%20L6.00%2C7.11%20L7.00%2C6.56%20L8.00%2C6.05%20L9.00%2C5.59%20L10.00%2C5.18%20L11.00%2C4.83%20L12.00%2C4.53%20L13.00%2C4.30%20L14.00%2C4.13%20L15.00%2C4.03%20L16.00%2C4.00%20L17.00%2C4.03%20L18.00%2C4.13%20L19.00%2C4.30%20L20.00%2C4.53%20L21.00%2C4.83%20L22.00%2C5.18%20L23.00%2C5.59%20L24.00%2C6.05%20L25.00%2C6.56%20L26.00%2C7.11%20L27.00%2C7.70%20L28.00%2C8.32%20L29.00%2C8.97%20L30.00%2C9.63%20L31.00%2C10.31%20L32.00%2C11.00%20L33.00%2C11.69%20L34.00%2C12.37%20L35.00%2C13.03%20L36.00%2C13.68%20L37.00%2C14.30%20L38.00%2C14.89%20L39.00%2C15.44%20L40.00%2C15.95%20L41.00%2C16.41%20L42.00%2C16.82%20L43.00%2C17.17%20L44.00%2C17.47%20L45.00%2C17.70%20L46.00%2C17.87%20L47.00%2C17.97%20L48.00%2C18.00%20L49.00%2C17.97%20L50.00%2C17.87%20L51.00%2C17.70%20L52.00%2C17.47%20L53.00%2C17.17%20L54.00%2C16.82%20L55.00%2C16.41%20L56.00%2C15.95%20L57.00%2C15.44%20L58.00%2C14.89%20L59.00%2C14.30%20L60.00%2C13.68%20L61.00%2C13.03%20L62.00%2C12.37%20L63.00%2C11.69%20L64.00%2C11.00%27%20fill%3D%27none%27%20stroke%3D%27%23c9a55c%27%20stroke-width%3D%273%27%2F%3E%3Cpath%20d%3D%27M0.00%2C11.00%20L1.00%2C10.31%20L2.00%2C9.63%20L3.00%2C8.97%20L4.00%2C8.32%20L5.00%2C7.70%20L6.00%2C7.11%20L7.00%2C6.56%20L8.00%2C6.05%20L9.00%2C5.59%20L10.00%2C5.18%20L11.00%2C4.83%20L12.00%2C4.53%20L13.00%2C4.30%20L14.00%2C4.13%20L15.00%2C4.03%20L16.00%2C4.00%20L17.00%2C4.03%20L18.00%2C4.13%20L19.00%2C4.30%20L20.00%2C4.53%20L21.00%2C4.83%20L22.00%2C5.18%20L23.00%2C5.59%20L24.00%2C6.05%20L25.00%2C6.56%20L26.00%2C7.11%20L27.00%2C7.70%20L28.00%2C8.32%20L29.00%2C8.97%20L30.00%2C9.63%20L31.00%2C10.31%20L32.00%2C11.00%20L33.00%2C11.69%20L34.00%2C12.37%20L35.00%2C13.03%20L36.00%2C13.68%20L37.00%2C14.30%20L38.00%2C14.89%20L39.00%2C15.44%20L40.00%2C15.95%20L41.00%2C16.41%20L42.00%2C16.82%20L43.00%2C17.17%20L44.00%2C17.47%20L45.00%2C17.70%20L46.00%2C17.87%20L47.00%2C17.97%20L48.00%2C18.00%20L49.00%2C17.97%20L50.00%2C17.87%20L51.00%2C17.70%20L52.00%2C17.47%20L53.00%2C17.17%20L54.00%2C16.82%20L55.00%2C16.41%20L56.00%2C15.95%20L57.00%2C15.44%20L58.00%2C14.89%20L59.00%2C14.30%20L60.00%2C13.68%20L61.00%2C13.03%20L62.00%2C12.37%20L63.00%2C11.69%20L64.00%2C11.00%27%20fill%3D%27none%27%20stroke%3D%27%238a6a2e%27%20stroke-width%3D%271%27%20opacity%3D%27.8%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E") repeat-x left center;opacity:.8}
+.topo{flex-wrap:wrap}.topo .mini{padding:5px 9px}
+.jpag::before{content:'';position:absolute;inset:10px;border:3px double rgba(70,45,15,.55);pointer-events:none;z-index:2}.jpag.dj::before{inset:12px;border:2px solid rgba(110,70,20,.5);border-radius:8px}
+.pin.t-cidade{border-color:#7fc8ff}.pin.t-vila{border-color:#8fd694}.pin.t-fortaleza{border-color:#c9a0ff}.pin.t-ruina{border-color:#b9afa4}.pin.t-floresta{border-color:#3f9a4a}.pin.t-montanha{border-color:#e8f1f8}
+.legenda{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--dim);margin:0 0 10px}.legenda i{display:inline-block;width:11px;height:11px;border-radius:50%;border:2px solid #fff;background:var(--red);margin-right:5px;vertical-align:-1px}
+.legenda .t-cidade{border-color:#7fc8ff}.legenda .t-vila{border-color:#8fd694}.legenda .t-fortaleza{border-color:#c9a0ff}.legenda .t-ruina{border-color:#b9afa4}.legenda .t-floresta{border-color:#3f9a4a}.legenda .t-montanha{border-color:#e8f1f8}
+.gr{display:inline-block;margin-top:6px;font:11px Cinzel,serif;letter-spacing:1px;padding:1px 9px;border-radius:99px;border:1px solid currentColor}.g-aliado{color:#7fd18b}.g-inimigo{color:#ff7a70}.g-neutro{color:#cbbf9d}.g-desconhecido{color:#8ec9ff}
+.prazo{color:#6b5a3a;font-size:16px;margin:4px 0}.prazo.urg{color:#a85a00;font-weight:600}.prazo.venc{color:#a3261e;font-weight:600}
+a.men{color:var(--gold);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;cursor:pointer}a.men:hover{color:#fff}
+#menbox{position:fixed;z-index:40;background:var(--card);border:1px solid var(--red);border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,.7);overflow:hidden;max-width:min(92vw,340px)}
+#menbox .menit{padding:9px 12px;cursor:pointer;display:flex;gap:10px;justify-content:space-between;align-items:baseline;font-size:16px}#menbox .menit:hover,#menbox .menit.on{background:rgba(198,40,40,.22)}#menbox small{color:var(--dim);font-size:12px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px;margin:10px 0}.bcard{padding:0!important;overflow:hidden;margin:0!important}.bcorpo{padding:8px 12px 12px}.bcorpo b{display:block;font-family:Cinzel,serif;font-weight:500;color:var(--gold);font-size:15px}
+.bimg{aspect-ratio:4/3;background:linear-gradient(135deg,#2a1a14,#120c0a);display:flex;align-items:center;justify-content:center;font:600 2.2rem Cinzel,serif;color:var(--gold);overflow:hidden}.bimg img{width:100%;height:100%;object-fit:cover;display:block;cursor:zoom-in}.bimg.big{width:min(100%,260px);flex:none;border-radius:10px;border:1px solid var(--line)}
+.bhero{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start;margin:10px 0}.bhero>div:last-child{flex:1;min-width:200px}.bhero .tag{margin:6px 6px 0 0}
+.bfato{margin:0 0 8px!important}.bfato b{font-family:Cinzel,serif;font-weight:500;color:var(--gold);font-size:13px;letter-spacing:.5px}
+.bgal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0}.bfoto{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#120c0a}.bfoto img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;cursor:zoom-in}.bfoto figcaption{padding:6px 8px;font-size:14px;color:var(--dim)}.bfoto .row{padding:0 8px 8px;margin:0}
+.teia{width:100%;max-width:640px;display:block;margin:8px auto}.teia-n{cursor:pointer}.teia-n circle{fill:#1c1412;stroke:var(--gold);stroke-width:2}.teia-n circle.c{fill:#2a1a14;stroke:var(--red);stroke-width:3}.teia-n:hover circle,.teia-n:focus circle{stroke:#fff}
+.teia .ini{fill:var(--gold);font:600 18px Cinzel,serif;pointer-events:none}.teia .nm{fill:var(--text);font:13px Inter,sans-serif;paint-order:stroke;stroke:#0b0808;stroke-width:3px;pointer-events:none}.teia-r{fill:var(--dim);font:11px Inter,sans-serif;paint-order:stroke;stroke:#0b0808;stroke-width:3px}
+.rel{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}.rel i{width:12px;height:12px;border-radius:50%;margin-top:6px;flex:none}.rel .t{flex:1}.rel a{color:var(--gold);cursor:pointer;text-decoration:underline}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:10px 0}.calgrid button{aspect-ratio:1;position:relative;padding:0;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);border-radius:6px;font-size:15px;cursor:pointer}
+.calgrid .hoje{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.calgrid .tem::after{content:'';position:absolute;bottom:4px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--red)}.calgrid .sel{background:rgba(198,40,40,.28)}
+.calhoje{font-family:Cinzel,serif;font-size:1.35rem;color:var(--gold);line-height:1.3}.calmes{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.calmes b{font-family:Cinzel,serif;font-weight:500;color:var(--gold)}
+.rum.fixado{border-color:var(--gold)}.rumh{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}.rum h3{margin:0 0 4px}.rum .quem{color:var(--dim);font-size:15px;margin-top:6px}
+.resp{border-left:3px solid var(--gold);padding:6px 12px;margin:10px 0;background:rgba(201,165,92,.08)}.resp b{font-family:Cinzel,serif;font-weight:500;color:var(--gold);font-size:13px}
+.tag.st-confirmado{color:#8fcf9a;border-color:#3d6a47}.tag.st-falso{color:#ff9d92;border-color:#8a2d27}.tag.st-resolvido{color:#cbbf9d}
+.gancho{color:var(--dim);font-style:italic;margin:.3rem 0 .9rem}.gancho b{font-style:normal;color:var(--gold);font-family:Cinzel,serif;font-size:12px;letter-spacing:.5px}
+.facs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}.fac h3{margin:0 0 2px}.fac .dim i{font-style:italic}
+.rep{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin:10px 0 4px}.rep i{height:10px;border-radius:2px;background:#2a1f1c;border:1px solid rgba(255,255,255,.06)}.rep i.neg{background:#b3261e}.rep i.pos{background:#c9a55c}.rep i.zero{background:#8a8372}.rep i.at{box-shadow:0 0 0 2px #fff inset}
+.repl{display:flex;justify-content:space-between;align-items:baseline;font-size:15px}.repl b{font-family:Cinzel,serif;font-weight:500;color:var(--gold)}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.fchip{display:inline-flex;gap:6px;align-items:center;padding:4px 12px;border:1px solid var(--line);border-radius:99px;cursor:pointer;font-size:16px}.fchip:hover{border-color:var(--red)}.fchip small{color:var(--dim)}.fchip button{padding:0 4px;border:0;background:none;color:var(--dim);cursor:pointer;font-size:16px}
+.fhist{border-left:2px solid var(--line);margin:6px 0 0 6px;padding-left:14px}.fhist div{margin:0 0 8px;font-size:16px}.fhist small{color:var(--dim)}
+.bbox{width:100%;max-width:560px;background:var(--card);border:1px solid var(--red);border-radius:14px;padding:14px;display:grid;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.7)}.bres{display:grid;gap:4px;max-height:60vh;overflow:auto}
+.bres .it{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:8px;cursor:pointer;border:1px solid transparent}.bres .it:hover,.bres .it:focus-visible{border-color:var(--red);background:rgba(198,40,40,.12);outline:none}.bres .it .t{flex:1;min-width:0}.bres .it b{display:block}.bres .it .sub{color:var(--dim);font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.avn{background:var(--red);color:#fff;border-radius:99px;padding:1px 7px;margin-left:6px;font-size:11px;font-family:Inter,sans-serif}.avn:empty{display:none}
+.av{display:flex;gap:10px;align-items:center;padding:10px 14px;cursor:pointer;margin:0 0 8px}.av .t{flex:1}.av b{display:block}.av.novo{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}.av small{color:var(--dim);white-space:nowrap}
+.nevbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px}.nevbar .dim{font-size:14px}.mapa img{width:100%;display:block;border:1px solid var(--line);border-radius:10px}
 .pin{position:absolute;width:18px;height:18px;margin:0;padding:0;border-radius:50%;transform:translate(-50%,-50%);background:var(--red);border:2px solid #fff;box-shadow:0 0 8px rgba(0,0,0,.8);cursor:pointer}
 .pin.vis{background:var(--gold)}.pin.oc{background:#555;border-style:dashed}.pin.sel{outline:3px solid #fff;outline-offset:2px}.pin.novo{background:#4c9aff;pointer-events:none}
 .perg{background:linear-gradient(135deg,#eadfc4,#d8c8a0);color:#2a1d10;border:1px solid #6b5a3a;border-radius:6px;padding:26px 28px;box-shadow:inset 0 0 70px rgba(90,60,20,.35),0 8px 30px rgba(0,0,0,.6);margin:14px 0;font-size:20px;line-height:1.6}
@@ -148,6 +192,329 @@ function init() {
   sb = supabase.createClient(c.SUPABASE_URL, c.SUPABASE_ANON_KEY);
   sb.auth.onAuthStateChange((_e, s) => setTimeout(() => carregar(s), 0));
 }
+
+// ---------- Avisos / novidades ----------
+let avLista = [], avN = 0, avUlt = 0, avMax = null, avOk = true;
+const avChave = () => 'alg_aviso_ult_' + perfil.id;
+const AV_ABAS = ['livro', 'jornal', 'npcs', 'faccoes', 'rumores', 'calendario', 'bestiario', 'mapa', 'tempo', 'missoes', 'diario', 'bau', 'tesouro'];
+function avBadge() { const e = document.getElementById('avN'); if (e) e.textContent = avN || ''; }
+function quando(iso) { const m = Math.max(0, Math.round((Date.now() - new Date(iso).getTime()) / 60000)); if (m < 1) return 'agora'; if (m < 60) return 'há ' + m + ' min'; const h = Math.round(m / 60); if (h < 24) return 'há ' + h + ' h'; const d = Math.round(h / 24); return d === 1 ? 'ontem' : 'há ' + d + ' dias'; }
+async function avCarregar() {
+  if (!perfil) return { fresh: [], primeira: false };
+  const r = await sb.from('avisos').select('*').order('id', { ascending: false }).limit(30);
+  if (r.error) { avOk = false; avLista = []; avN = 0; avBadge(); return { fresh: [], primeira: false }; }
+  avOk = true; avLista = r.data || [];
+  const max = avLista.length ? avLista[0].id : 0;
+  let ult = null; try { ult = localStorage.getItem(avChave()); } catch (e) {}
+  if (ult === null) { ult = max; try { localStorage.setItem(avChave(), String(max)); } catch (e) {} } else ult = +ult;
+  avUlt = ult; avN = mestre() ? 0 : avLista.filter(a => a.id > ult).length;
+  const primeira = avMax === null, fresh = primeira ? [] : avLista.filter(a => a.id > avMax && !mestre());
+  avMax = max; avBadge(); return { fresh, primeira };
+}
+function avMarcar() { if (avMax === null) return; try { localStorage.setItem(avChave(), String(avMax)); } catch (e) {} avN = 0; avBadge(); }
+function avToast(r) {
+  if (mestre()) return;
+  if (r.fresh.length) aviso(r.fresh.length === 1 ? `${r.fresh[0].titulo}: ${r.fresh[0].texto || ''}` : `${r.fresh.length} novidades! Toque em "Novidades" para ver.`);
+}
+setInterval(async () => { if (!perfil || !perfil.liberado || document.visibilityState !== 'visible') return; avToast(await avCarregar()); }, 30000);
+function avPainel() {
+  if (!avOk) return mestre() ? '<div class="card"><b>Novidades</b><p class="dim" style="margin:6px 0 0">Para ativar os avisos, rode o arquivo <b>etapa-avisos.sql</b> no Supabase (SQL Editor &gt; New query &gt; Run) e recarregue o site.</p></div>' : '';
+  const itens = avLista.slice(0, 8);
+  if (!itens.length) return '<div class="card"><span class="dim">Nada de novo por enquanto. Quando o mestre revelar algo, aparece aqui.</span></div>';
+  return itens.map(a => `<div class="card av ${!mestre() && a.id > avUlt ? 'novo' : ''}" ${AV_ABAS.includes(a.aba) ? `onclick="ir('${a.aba}')"` : ''}><div class="t"><b>${esc(a.titulo)}</b><span class="dim">${esc(a.texto || '')}</span></div>${!mestre() && a.id > avUlt ? '<span class="tag">Novo</span>' : ''}<small>${quando(a.criado_em)}</small></div>`).join('');
+}
+
+
+// ---------- Facções e reputação ----------
+let facSel = null;
+const FAC_NIV = ['Inimigo mortal', 'Hostil', 'Desconfiado', 'Neutro', 'Amistoso', 'Aliado', 'Fiel'];   // posição = valor + 3
+const FAC_CORES = { Dourado: '#c9a55c', Vermelho: '#d8403a', Azul: '#4c9aff', Verde: '#5fbf6a', Roxo: '#b07cff', Branco: '#e0e0e0', Laranja: '#e08a3c', Turquesa: '#2fbfbf' };
+const facCor = h => /^#[0-9a-f]{6}$/i.test(h || '') ? h : '#c9a55c';
+const facCorNome = h => Object.keys(FAC_CORES).find(k => FAC_CORES[k].toLowerCase() === String(h).toLowerCase()) || 'Dourado';
+function facMedidor(v) {
+  v = Math.max(-3, Math.min(3, v | 0));
+  const cel = [-3, -2, -1, 0, 1, 2, 3].map(k => { const on = v >= 0 ? (k >= 0 && k <= v) : (k <= 0 && k >= v); return `<i class="${on ? (v < 0 ? 'neg' : v > 0 ? 'pos' : 'zero') : ''} ${k === v ? 'at' : ''}"></i>`; }).join('');
+  return `<div class="rep" role="img" aria-label="Reputação: ${FAC_NIV[v + 3]}">${cel}</div><div class="repl"><b>${FAC_NIV[v + 3]}</b><span class="dim">${v > 0 ? '+' + v : v}</span></div>`;
+}
+async function vFaccoes() {
+  const m = mestre();
+  const [rf, rr, rm, rn] = await Promise.all([sb.from('faccoes').select('*').order('nome'), sb.from('faccao_reputacao').select('*'), sb.from('faccao_membros').select('*'), sb.from('npcs').select('id,nome,titulo,visivel').order('nome')]);
+  if (rf.error) return '<h2>Facções</h2>' + (m ? '<div class="card"><b>Facções</b><p class="dim" style="margin:6px 0 0">Para usar as facções, rode o arquivo <b>etapa-faccoes.sql</b> no Supabase (SQL Editor &gt; New query &gt; Run) e recarregue o site.</p></div>' : '<p class="dim">Nenhuma facção conhecida ainda.</p>');
+  const F = rf.data || [], R = Object.fromEntries((rr.data || []).map(x => [x.faccao_id, x])), MB = rm.data || [], N = rn.data || [];
+  ED.f = Object.fromEntries(F.map(x => [x.id, x]));
+  const rep = x => R[x.id] || (m ? { faccao_id: x.id, valor: 0, visivel: true } : null);
+  const sel = F.find(x => x.id === facSel);
+  if (facSel && !sel) facSel = null;
+  if (!sel) {
+    const nova = m ? `<form class="card" onsubmit="facNova(event)" style="display:grid;gap:8px"><h3>Nova facção</h3><input name="nome" required placeholder="Nome (ex.: Os Varden)"><input name="lema" placeholder="Lema ou frase (opcional)"><button class="mini pri">Criar facção (começa oculta)</button></form>` : '';
+    const cards = F.length ? F.map(x => { const rp = rep(x); return `<div class="card fac cap" style="border-left:5px solid ${facCor(x.cor)}" onclick="facAbrir(${x.id})"><h3>${esc(x.nome)}${m && !x.visivel ? '<span class="tag">Oculta</span>' : ''}</h3>${x.lema ? `<div class="dim"><i>${esc(x.lema)}</i></div>` : ''}${rp ? facMedidor(rp.valor) : ''}</div>`; }).join('') : `<p class="dim">${m ? 'Nenhuma facção criada ainda.' : 'O grupo ainda não conhece nenhuma facção.'}</p>`;
+    return `<h2>Facções</h2><p class="dim" style="margin:0 0 14px">As grandes forças de Alagaësia e o que elas pensam do grupo.</p>${nova}<div class="facs">${cards}</div>`;
+  }
+  const rp = rep(sel), mem = MB.filter(x => x.faccao_id === sel.id).map(x => ({ ...x, npc: N.find(n => n.id === x.npc_id) })).filter(x => x.npc);
+  const hist = rp ? ((await sb.from('faccao_historico').select('*').eq('faccao_id', sel.id).order('id', { ascending: false }).limit(10)).data || []) : [];
+  const livres = N.filter(n => !mem.some(x => x.npc_id === n.id));
+  const ctrl = !m ? '' : `<div class="card"><h3>Mudar a reputação</h3><input id="facmot" placeholder="Motivo (os jogadores veem no histórico)" style="margin-bottom:8px"><div class="row" style="margin:0">${FAC_NIV.map((n, i) => `<button class="mini ${rp.valor === i - 3 ? 'on' : ''}" onclick="facRep(${i - 3})">${i - 3 > 0 ? '+' : ''}${i - 3} ${n}</button>`).join('')}</div><label class="chk" style="margin-top:10px"><input type="checkbox" ${rp.visivel ? 'checked' : ''} onchange="facRepVis(this.checked)"> Os jogadores veem a reputação</label></div>`;
+  const chips = mem.length ? `<div class="fchips">${mem.map(x => `<span class="fchip" onclick="ir('npcs',()=>{npcSel=${x.npc_id}})">${esc(x.npc.nome)}${x.papel ? `<small>${esc(x.papel)}</small>` : ''}${m ? `<button aria-label="Remover da facção" onclick="event.stopPropagation();facDelMembro(${x.npc_id})">×</button>` : ''}</span>`).join('')}</div>` : `<p class="dim">${m ? 'Nenhum personagem ligado a esta facção.' : 'Nenhum membro conhecido ainda.'}</p>`;
+  const addM = m && livres.length ? `<form class="row" style="margin:0" onsubmit="facAddMembro(event)"><select name="npc" style="flex:2;min-width:140px">${livres.map(n => `<option value="${n.id}">${esc(n.nome)}</option>`).join('')}</select><input name="papel" placeholder="Papel (ex.: líder)" style="flex:1;min-width:120px"><button class="mini">Adicionar</button></form>` : '';
+  const h = hist.length ? `<div class="fhist">${hist.map(x => `<div><b>${FAC_NIV[x.de + 3]} → ${FAC_NIV[x.para + 3]}</b> <small>${quando(x.criado_em)}</small>${x.motivo ? `<br>${esc(x.motivo)}` : ''}</div>`).join('')}</div>` : '<p class="dim">Nenhuma mudança registrada.</p>';
+  return `<button class="mini" onclick="facVolta()">← Todas as facções</button><div class="card" style="margin-top:12px;border-left:5px solid ${facCor(sel.cor)}"><h2 style="margin:0">${esc(sel.nome)}${m && !sel.visivel ? '<span class="tag">Oculta</span>' : ''}</h2>${sel.lema ? `<div class="dim"><i>${esc(sel.lema)}</i></div>` : ''}${rp ? facMedidor(rp.valor) : ''}${sel.descricao ? `<div class="txt" style="margin-top:10px">${men(sel.descricao)}</div>` : ''}${m ? `<div class="row"><button class="mini" onclick="edFaccao(${sel.id})">Editar</button><button class="mini" onclick="delFaccao(${sel.id})">Excluir</button></div>` : ''}</div>${ctrl}<h3 class="sub" style="color:var(--gold);font-weight:500">Membros e aliados</h3>${chips}${addM}${rp ? `<h3 class="sub" style="color:var(--gold);font-weight:500">Histórico</h3>${h}` : ''}`;
+}
+function facAbrir(i) { facSel = i; app(); window.scrollTo(0, 0); }
+function facVolta() { facSel = null; app(); }
+async function facNova(e) {
+  e.preventDefault(); const f = new FormData(e.target);
+  const r = await q(sb.from('faccoes').insert({ nome: f.get('nome'), lema: f.get('lema'), visivel: false }).select('id'));
+  if (r && r[0]) facSel = r[0].id; app();
+}
+function edFaccao(id) {
+  const x = ED.f[id]; if (!x) return;
+  editor('Editar facção', [
+    { k: 'nome', rot: 'Nome', val: x.nome, req: 1 },
+    { k: 'lema', rot: 'Lema', val: x.lema },
+    { k: 'descricao', rot: 'Descrição (os jogadores leem quando a facção está visível)', tipo: 'area', val: x.descricao },
+    { k: 'cor', rot: 'Cor', tipo: 'sel', op: Object.keys(FAC_CORES), val: facCorNome(x.cor) },
+    { k: 'visivel', rot: 'Aparece para os jogadores?', tipo: 'sel', op: ['Oculta', 'Visível'], val: x.visivel ? 'Visível' : 'Oculta' }
+  ], v => gravar(sb.from('faccoes').update({ nome: v.nome, lema: v.lema, descricao: v.descricao, cor: FAC_CORES[v.cor] || '#c9a55c', visivel: v.visivel === 'Visível' }).eq('id', id).select('id')));
+}
+async function delFaccao(id) { if (!confirm('Excluir esta facção, o histórico e a lista de membros?')) return; await q(sb.from('faccoes').delete().eq('id', id)); facSel = null; app(); }
+async function facRep(v) {
+  const r = await sb.rpc('mudar_reputacao', { p_faccao: facSel, p_novo: v, p_motivo: ($('#facmot') || {}).value || '' });
+  if (r.error) aviso(r.error.message); app();
+}
+async function facRepVis(v) {
+  const ok = await gravar(sb.from('faccao_reputacao').upsert({ faccao_id: facSel, visivel: v }).select('faccao_id')); if (!ok) return; app();
+}
+async function facAddMembro(e) {
+  e.preventDefault(); const f = new FormData(e.target);
+  await q(sb.from('faccao_membros').insert({ faccao_id: facSel, npc_id: +f.get('npc'), papel: (f.get('papel') || '').trim() || null })); app();
+}
+async function facDelMembro(npc) { await q(sb.from('faccao_membros').delete().eq('faccao_id', facSel).eq('npc_id', npc)); app(); }
+
+// ---------- Calendário do mundo ----------
+let calMes = null, calAno = null, calDia = null;
+const CAL_T = { festival: 'Festival', prazo: 'Prazo', evento: 'Acontecimento' }, CAL_TN = { Festival: 'festival', Prazo: 'prazo', Acontecimento: 'evento' };
+const calDiasAno = C => C.meses.reduce((a, m) => a + m.dias, 0);
+const calOrd = (C, a, m, d) => a * calDiasAno(C) + C.meses.slice(0, Math.max(0, m - 1)).reduce((x, y) => x + y.dias, 0) + (d - 1);
+function calDeOrd(C, o) { o = Math.max(0, o); const da = calDiasAno(C), a = Math.floor(o / da); let r = o - a * da, m = 0; while (m < C.meses.length - 1 && r >= C.meses[m].dias) { r -= C.meses[m].dias; m++; } return { a, m: m + 1, d: r + 1 }; }
+const calMesNome = (C, m) => (C.meses[m - 1] && C.meses[m - 1].nome) || ('mês ' + m);
+const calTxt = (C, a, m, d) => `${d} de ${calMesNome(C, m)}, ano ${a}${C.era ? ' ' + C.era : ''}`;
+const calRel = n => n === 0 ? 'hoje' : n === 1 ? 'amanhã' : n === -1 ? 'ontem' : n > 0 ? `em ${n} dias` : `há ${-n} dias`;
+async function calCarregar() {
+  const [c, e] = await Promise.all([sb.from('calendario_config').select('*').eq('id', 1).maybeSingle(), sb.from('calendario_eventos').select('*')]);
+  if (c.error || !c.data || e.error || !Array.isArray(c.data.meses) || !c.data.meses.length) return null;
+  return { C: c.data, E: e.data || [] };
+}
+async function calResumo() {
+  try {
+    const D = await calCarregar(); if (!D) return '';
+    const { C, E } = D, hoje = calOrd(C, C.ano_atual, C.mes_atual, C.dia_atual);
+    const prox = E.concat(await calPrazos()).map(x => ({ ...x, o: calOrd(C, x.ano, x.mes, x.dia) })).filter(x => x.o >= hoje).sort((a, b) => a.o - b.o)[0];
+    return `<div class="card cap" onclick="ir('calendario')"><div class="dim">Hoje em Alagaësia</div><div class="calhoje">${esc(calTxt(C, C.ano_atual, C.mes_atual, C.dia_atual))}</div>${prox ? `<div style="margin-top:6px">Próximo: <b>${esc(prox.titulo)}</b> <span class="dim">${calRel(prox.o - hoje)}</span></div>` : ''}</div>`;
+  } catch (e) { return ''; }
+}
+async function vCalendario() {
+  const m = mestre(), D = await calCarregar();
+  if (!D) return '<h2>Calendário</h2>' + (m ? '<div class="card"><b>Calendário do mundo</b><p class="dim" style="margin:6px 0 0">Para usar o calendário, rode o arquivo <b>etapa-calendario.sql</b> no Supabase (SQL Editor &gt; New query &gt; Run) e recarregue o site.</p></div>' : '<p class="dim">O calendário ainda não está disponível.</p>');
+  const { C, E } = D; ED.c = Object.fromEntries(E.map(x => [x.id, x])); window.__cal = C;
+  const hoje = calOrd(C, C.ano_atual, C.mes_atual, C.dia_atual), n = C.meses.length;
+  if (calMes === null) { calMes = C.mes_atual; calAno = C.ano_atual; }
+  calMes = Math.min(Math.max(1, calMes), n); const mesDias = C.meses[calMes - 1].dias;
+  const evs = E.concat(await calPrazos()).map(x => ({ ...x, o: calOrd(C, x.ano, x.mes, x.dia) })).sort((a, b) => a.o - b.o);
+  const proximos = evs.filter(x => x.o >= hoje).slice(0, 8), passados = evs.filter(x => x.o < hoje).slice(-5).reverse();
+  const evHtml = x => `<div class="card cev"><div class="rumh"><span class="tag">${CAL_T[x.tipo]}</span>${x.missao ? '<span class="tag">Missão</span>' : ''}${m && !x.visivel ? '<span class="tag">Oculto</span>' : ''}<span class="tag">${calRel(x.o - hoje)}</span></div><b>${esc(x.titulo)}</b><div class="dim">${esc(calTxt(C, x.ano, x.mes, x.dia))}</div>${x.texto ? `<div class="txt">${men(x.texto)}</div>` : ''}${x.missao ? `<div class="row"><button class="mini" onclick="ir('missoes')">Ver a missão</button></div>` : m ? `<div class="row"><button class="mini" onclick="calEdEv(${x.id})">Editar</button><button class="mini" onclick="calDelEv(${x.id})">Excluir</button></div>` : ''}</div>`;
+  let cel = '';
+  for (let d = 1; d <= mesDias; d++) {
+    const tem = evs.some(x => x.ano === calAno && x.mes === calMes && x.dia === d), eh = calAno === C.ano_atual && calMes === C.mes_atual && d === C.dia_atual;
+    cel += `<button class="${eh ? 'hoje' : ''} ${tem ? 'tem' : ''} ${calDia === d ? 'sel' : ''}" onclick="calSel(${d})" aria-label="Dia ${d}${eh ? ', hoje' : ''}${tem ? ', com acontecimento' : ''}">${d}</button>`;
+  }
+  const doDia = calDia ? evs.filter(x => x.ano === calAno && x.mes === calMes && x.dia === calDia) : [];
+  const ctrl = !m ? '' : `<div class="row"><button class="mini" onclick="calAvancar(1)">+1 dia</button><button class="mini" onclick="calAvancar(7)">+1 semana</button><button class="mini" onclick="calAvancarMes()">+1 mês</button><button class="mini" onclick="calDefinir()">Definir data</button><button class="mini" onclick="calAjustar()">Ajustar calendário</button></div>`;
+  const dd = calDia || C.dia_atual, mm = calDia ? calMes : C.mes_atual, aa = calDia ? calAno : C.ano_atual;
+  const form = !m ? '' : `<form class="card" onsubmit="calNovoEv(event)" style="display:grid;gap:8px"><h3>Marcar no calendário</h3><input name="titulo" required maxlength="120" placeholder="O que acontece (ex.: Festival da Colheita)"><textarea name="texto" placeholder="Detalhes (opcional)"></textarea><div class="row" style="margin:0"><input name="dia" type="number" min="1" max="60" value="${dd}" style="width:90px" aria-label="Dia"><select name="mes" aria-label="Mês">${C.meses.map((x, i) => `<option value="${i + 1}" ${i + 1 === mm ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</select><input name="ano" type="number" min="0" value="${aa}" style="width:100px" aria-label="Ano"><select name="tipo" aria-label="Tipo">${Object.entries(CAL_T).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select></div><label class="chk"><input type="checkbox" name="visivel"> Os jogadores já veem esta data</label><button class="mini pri">Marcar</button></form>`;
+  return `<h2>Calendário do mundo</h2><div class="card"><div class="dim">Hoje em Alagaësia</div><div class="calhoje">${esc(calTxt(C, C.ano_atual, C.mes_atual, C.dia_atual))}</div>${ctrl}</div>
+  <div class="calmes"><button class="mini" onclick="calNav(-1)" aria-label="Mês anterior">‹</button><b>${esc(calMesNome(C, calMes))}, ano ${calAno}</b><button class="mini" onclick="calNav(1)" aria-label="Próximo mês">›</button><button class="mini" onclick="calHoje()">Hoje</button></div>
+  <div class="calgrid">${cel}</div>${calDia ? `<h3 class="sub" style="color:var(--gold);font-weight:500">${esc(calTxt(C, calAno, calMes, calDia))}</h3>${doDia.length ? doDia.map(evHtml).join('') : '<p class="dim">Nada marcado neste dia.</p>'}` : ''}
+  ${form}<h3 class="sub" style="color:var(--gold);font-weight:500">Próximos acontecimentos</h3>${proximos.length ? proximos.map(evHtml).join('') : '<p class="dim">Nada marcado por vir.</p>'}${passados.length ? `<h3 class="sub" style="color:var(--gold);font-weight:500">Já passaram</h3>${passados.map(evHtml).join('')}` : ''}`;
+}
+function calSel(d) { calDia = calDia === d ? null : d; app(); }
+function calNav(dl) { const n = window.__cal.meses.length; calMes += dl; if (calMes > n) { calMes = 1; calAno++; } else if (calMes < 1) { if (calAno <= 0) calMes = 1; else { calMes = n; calAno--; } } calDia = null; app(); }
+function calHoje() { calMes = null; calDia = null; app(); }
+async function calSet(a, m, d) { if (await gravar(sb.from('calendario_config').update({ ano_atual: a, mes_atual: m, dia_atual: d }).eq('id', 1).select('id'))) { calMes = null; calDia = null; app(); } }
+async function calAvancar(n) { const C = window.__cal, x = calDeOrd(C, calOrd(C, C.ano_atual, C.mes_atual, C.dia_atual) + n); await calSet(x.a, x.m, x.d); }
+async function calAvancarMes() { const C = window.__cal; let a = C.ano_atual, m = C.mes_atual + 1; if (m > C.meses.length) { m = 1; a++; } await calSet(a, m, Math.min(C.dia_atual, C.meses[m - 1].dias)); }
+function calDefinir() {
+  const C = window.__cal, nomes = C.meses.map(x => x.nome);
+  editor('Definir a data de hoje', [{ k: 'ano', rot: 'Ano', tipo: 'num', min: 0, val: C.ano_atual }, { k: 'mes', rot: 'Mês', tipo: 'sel', op: nomes, val: calMesNome(C, C.mes_atual) }, { k: 'dia', rot: 'Dia', tipo: 'num', min: 1, val: C.dia_atual }],
+    v => { const m = Math.max(1, nomes.indexOf(v.mes) + 1); return gravar(sb.from('calendario_config').update({ ano_atual: v.ano, mes_atual: m, dia_atual: Math.min(Math.max(1, v.dia), C.meses[m - 1].dias) }).eq('id', 1).select('id')); });
+}
+function calAjustar() {
+  const C = window.__cal;
+  editor('Ajustar o calendário', [{ k: 'era', rot: 'Nome da era (aparece depois do ano)', val: C.era }, { k: 'meses', rot: 'Um mês por linha, no formato Nome: dias', tipo: 'area', val: C.meses.map(x => `${x.nome}: ${x.dias}`).join('\n') }],
+    v => {
+      const linhas = v.meses.split('\n').map(x => x.trim()).filter(Boolean), meses = [];
+      for (const l of linhas) { const r = /^(.+?)\s*:\s*(\d{1,2})$/.exec(l); if (!r || +r[2] < 1 || +r[2] > 60) { aviso('Linha inválida: "' + l + '". Use o formato Nome: dias (de 1 a 60).'); return false; } meses.push({ nome: r[1].trim(), dias: +r[2] }); }
+      if (!meses.length || meses.length > 24) { aviso('O calendário precisa de 1 a 24 meses.'); return false; }
+      const mes = Math.min(C.mes_atual, meses.length);
+      return gravar(sb.from('calendario_config').update({ era: v.era, meses, mes_atual: mes, dia_atual: Math.min(C.dia_atual, meses[mes - 1].dias) }).eq('id', 1).select('id'));
+    });
+}
+async function calNovoEv(e) {
+  e.preventDefault(); const f = new FormData(e.target), C = window.__cal, mes = +f.get('mes'), dia = +f.get('dia');
+  if (!(dia >= 1 && dia <= C.meses[mes - 1].dias)) { aviso(`${calMesNome(C, mes)} tem só ${C.meses[mes - 1].dias} dias.`); return; }
+  if (await gravar(sb.from('calendario_eventos').insert({ titulo: (f.get('titulo') || '').trim(), texto: (f.get('texto') || '').trim() || null, tipo: f.get('tipo'), dia, mes, ano: Math.max(0, +f.get('ano') || 0), visivel: f.get('visivel') === 'on' }).select('id'))) app();
+}
+function calEdEv(id) {
+  const x = ED.c[id], C = window.__cal; if (!x) return;
+  const nomes = C.meses.map(y => y.nome);
+  editor('Editar data', [{ k: 'titulo', rot: 'Título', val: x.titulo, req: 1 }, { k: 'texto', rot: 'Detalhes', tipo: 'area', val: x.texto }, { k: 'tipo', rot: 'Tipo', tipo: 'sel', op: Object.values(CAL_T), val: CAL_T[x.tipo] },
+    { k: 'ano', rot: 'Ano', tipo: 'num', min: 0, val: x.ano }, { k: 'mes', rot: 'Mês', tipo: 'sel', op: nomes, val: calMesNome(C, x.mes) }, { k: 'dia', rot: 'Dia', tipo: 'num', min: 1, val: x.dia }, { k: 'vis', rot: 'Os jogadores veem?', tipo: 'sel', op: ['Oculto', 'Visível'], val: x.visivel ? 'Visível' : 'Oculto' }],
+    v => { const mes = Math.max(1, nomes.indexOf(v.mes) + 1); return gravar(sb.from('calendario_eventos').update({ titulo: v.titulo, texto: v.texto || null, tipo: CAL_TN[v.tipo] || 'evento', ano: v.ano, mes, dia: Math.min(Math.max(1, v.dia), C.meses[mes - 1].dias), visivel: v.vis === 'Visível' }).eq('id', id).select('id')); });
+}
+async function calDelEv(id) { if (!confirm('Apagar esta data do calendário?')) return; await q(sb.from('calendario_eventos').delete().eq('id', id)); app(); }
+
+// ---------- Rumores e pistas ----------
+const RUM_T = { rumor: 'Rumor', pista: 'Pista', teoria: 'Teoria' }, RUM_S = { aberto: 'Em aberto', confirmado: 'Confirmado', falso: 'Falso', resolvido: 'Resolvido' };
+let rumT = '', rumS = '';
+async function vRumores() {
+  const m = mestre();
+  const r = await sb.from('rumores').select('*').order('fixado', { ascending: false }).order('id', { ascending: false });
+  if (r.error) return '<h2>Rumores</h2>' + (m ? '<div class="card"><b>Rumores e pistas</b><p class="dim" style="margin:6px 0 0">Para usar o quadro, rode o arquivo <b>etapa-rumores.sql</b> no Supabase (SQL Editor &gt; New query &gt; Run) e recarregue o site.</p></div>' : '<p class="dim">O quadro ainda não está disponível.</p>');
+  const L = r.data || []; ED.r = Object.fromEntries(L.map(x => [x.id, x]));
+  const vis = L.filter(x => (!rumT || x.tipo === rumT) && (!rumS || x.status === rumS));
+  const opt = (obj, v) => Object.entries(obj).map(([k, n]) => `<option value="${k}" ${k === v ? 'selected' : ''}>${n}</option>`).join('');
+  const form = `<form class="card" onsubmit="rumNovo(event)" style="display:grid;gap:8px"><h3>Escrever no quadro</h3><select name="tipo" aria-label="Tipo"><option value="teoria">Teoria: o que você acha que está acontecendo</option><option value="pista">Pista: algo que o grupo descobriu</option>${m ? '<option value="rumor">Rumor: o que corre pelo mundo (só o mestre)</option>' : ''}</select><input name="titulo" required maxlength="120" placeholder="Em uma frase"><textarea name="texto" placeholder="Detalhes (opcional)"></textarea><button class="mini pri">Publicar no quadro</button></form>`;
+  const filtros = L.length ? `<div class="npcbar"><select onchange="rumT=this.value;app()" aria-label="Filtrar por tipo"><option value="">Todos os tipos</option>${opt(RUM_T, rumT)}</select><select onchange="rumS=this.value;app()" aria-label="Filtrar por situação"><option value="">Qualquer situação</option>${opt(RUM_S, rumS)}</select><span class="dim">${vis.length} de ${L.length}</span></div>` : '';
+  const cards = vis.length ? vis.map(x => {
+    const meu = x.autor === perfil.id, ctrl = m
+      ? `<div class="row">${Object.entries(RUM_S).map(([k, n]) => `<button class="mini ${x.status === k ? 'on' : ''}" onclick="rumStatus(${x.id},'${k}')">${n}</button>`).join('')}<button class="mini" onclick="rumResp(${x.id})">${x.resposta ? 'Editar nota' : 'Responder'}</button><button class="mini" onclick="rumFixar(${x.id},${!x.fixado})">${x.fixado ? 'Desafixar' : 'Fixar'}</button><button class="mini" onclick="rumEd(${x.id})">Editar</button><button class="mini" onclick="rumDel(${x.id})">Excluir</button></div>`
+      : meu ? `<div class="row"><button class="mini" onclick="rumEd(${x.id})">Editar</button><button class="mini" onclick="rumDel(${x.id})">Excluir</button></div>` : '';
+    return `<div class="card rum ${x.fixado ? 'fixado' : ''}"><div class="rumh"><span class="tag">${RUM_T[x.tipo]}</span><span class="tag st-${x.status}">${RUM_S[x.status]}</span>${x.fixado ? '<span class="tag">Fixado</span>' : ''}</div><h3>${esc(x.titulo)}</h3>${x.texto ? `<div class="txt">${men(x.texto)}</div>` : ''}${x.resposta ? `<div class="resp"><b>Nota do mestre</b><div class="txt">${men(x.resposta)}</div></div>` : ''}<div class="quem">${x.tipo === 'rumor' ? 'Corre pelo mundo' : esc(x.autor_nome || 'Alguém do grupo')} · ${quando(x.criado_em)}</div>${ctrl}</div>`;
+  }).join('') : `<p class="dim">${L.length ? 'Nada com esses filtros.' : 'O quadro está vazio. Escreva a primeira teoria ou pista!'}</p>`;
+  return `<h2>Rumores e pistas</h2><p class="dim" style="margin:0 0 14px">O que corre pelo mundo e o que o grupo anda desconfiando. Todos do grupo podem ler.</p>${form}${filtros}${cards}`;
+}
+async function rumNovo(e) {
+  e.preventDefault(); const f = new FormData(e.target);
+  const ok = await gravar(sb.from('rumores').insert({ tipo: f.get('tipo'), titulo: (f.get('titulo') || '').trim(), texto: (f.get('texto') || '').trim() || null, autor_nome: perfil.nome || null }).select('id'));
+  if (ok) app();
+}
+async function rumStatus(id, st) { if (await gravar(sb.from('rumores').update({ status: st }).eq('id', id).select('id'))) app(); }
+async function rumFixar(id, v) { if (await gravar(sb.from('rumores').update({ fixado: v }).eq('id', id).select('id'))) app(); }
+function rumEd(id) {
+  const x = ED.r[id]; if (!x) return;
+  editor('Editar ' + RUM_T[x.tipo].toLowerCase(), [{ k: 'titulo', rot: 'Título', val: x.titulo, req: 1 }, { k: 'texto', rot: 'Detalhes', tipo: 'area', val: x.texto }],
+    v => gravar(sb.from('rumores').update({ titulo: v.titulo, texto: v.texto || null }).eq('id', id).select('id')));
+}
+function rumResp(id) {
+  const x = ED.r[id]; if (!x) return;
+  editor('Nota do mestre', [{ k: 'resposta', rot: 'Todos do grupo leem esta nota (deixe vazio para apagar)', tipo: 'area', val: x.resposta }],
+    v => gravar(sb.from('rumores').update({ resposta: v.resposta || null }).eq('id', id).select('id')));
+}
+async function rumDel(id) { if (!confirm('Apagar do quadro?')) return; await q(sb.from('rumores').delete().eq('id', id)); app(); }
+async function grupoVe(v) { if (await gravar(sb.from('config_site').update({ grupo_ve_pv: v }).eq('id', 1).select('id'))) app(); }
+
+// ---------- Busca geral ----------
+let bCache = null, bTempo = 0, bRes = [];
+async function bDados() {
+  if (bCache && Date.now() - bTempo < 60000) return bCache;
+  const g = (t, c) => sb.from(t).select(c).then(r => r.data || []);
+  const [npcs, lugares, livro, missoes, eventos, sessoes, jornais, tesouro, faccoes, rumores, calendario, bestiario] = await Promise.all([
+    g('npcs', 'id,nome,titulo,local,grupo,visivel'), g('lugares', 'id,nome,tipo,descricao,visivel'),
+    g('livro', 'slug,ordem,titulo,resumo,liberado'), g('missoes', 'id,titulo,descricao'),
+    g('eventos', 'id,titulo,texto,rotulo,visivel'), g('sessoes', 'id,numero,titulo,resumo,publicada'),
+    g('jornais', 'id,edicao,titulo,data_mundo,publicado'), g('tesouro_itens', 'id,nome,descricao,com'), g('faccoes', 'id,nome,lema,descricao,visivel'), g('rumores', 'id,tipo,titulo,texto'), g('calendario_eventos', 'id,titulo,texto,visivel'), g('bestiario', 'slug,tipo,nome,subtitulo,visivel')]);
+  bCache = { npcs, lugares, livro, missoes, eventos, sessoes, jornais, tesouro, faccoes, rumores, calendario, bestiario }; bTempo = Date.now(); return bCache;
+}
+function bBuscar(q) {
+  const ws = norm(q).split(/\s+/).filter(Boolean); if (!ws.length || norm(q).length < 2) return [];
+  const D = bCache, m = mestre(), out = [];
+  const casa = (...c) => { const t = norm(c.join(' ')); return ws.every(w => t.includes(w)); };
+  const rk = t => ws.every(w => norm(t).includes(w)) ? 0 : 1;
+  const add = (tipo, titulo, sub, oculto, go) => out.push({ tipo, titulo, sub, oculto: m && oculto, go, r: rk(titulo) });
+  D.npcs.forEach(x => casa(x.nome, x.titulo, x.local, x.grupo) && add('Personagem', x.nome, [x.titulo, x.local].filter(Boolean).join(' · '), !x.visivel, () => ir('npcs', () => { npcSel = x.id; })));
+  D.bestiario.forEach(x => casa(x.nome, x.subtitulo) && add({ familia: 'Bestiário · família', criatura: 'Bestiário', material: 'Bestiário · material' }[x.tipo] || 'Bestiário', x.nome, x.subtitulo, !x.visivel, () => ir('bestiario', () => { bestSel = x.slug; })));
+  D.calendario.forEach(x => casa(x.titulo, x.texto) && add('Calendário', x.titulo, x.texto, !x.visivel, () => ir('calendario')));
+  D.rumores.forEach(x => casa(x.titulo, x.texto) && add({ rumor: 'Rumor', pista: 'Pista', teoria: 'Teoria' }[x.tipo] || 'Rumor', x.titulo, x.texto, false, () => ir('rumores')));
+  D.faccoes.forEach(x => casa(x.nome, x.lema, x.descricao) && add('Facção', x.nome, x.lema, !x.visivel, () => ir('faccoes', () => { facSel = x.id; })));
+  D.lugares.forEach(x => casa(x.nome, x.tipo, x.descricao) && add('Lugar', x.nome, x.tipo, !x.visivel, () => ir('mapa', () => { mapaSel = x.id; })));
+  D.livro.forEach(x => casa(x.titulo, x.resumo) && add('Livro', x.ordem + '. ' + x.titulo, x.resumo, !x.liberado, () => ir('livro', () => { capAtual = x.slug; })));
+  D.missoes.forEach(x => casa(x.titulo, x.descricao) && add('Missão', x.titulo, x.descricao, false, () => ir('missoes')));
+  D.eventos.forEach(x => casa(x.titulo, x.texto, x.rotulo) && add('Linha do tempo', x.titulo, x.rotulo, !x.visivel, () => ir('tempo')));
+  D.sessoes.forEach(x => casa(x.titulo, x.resumo) && add('Diário', (x.numero ? x.numero + '. ' : '') + x.titulo, '', !x.publicada, () => ir('diario')));
+  D.jornais.forEach(x => casa(x.titulo, x.data_mundo) && add('Jornal', 'Edição ' + x.edicao + ': ' + x.titulo, x.data_mundo, !x.publicado, () => ir('jornal', () => { jorId = x.id; jorEd = false; })));
+  D.tesouro.forEach(x => casa(x.nome, x.descricao, x.com) && add('Tesouro', x.nome, x.descricao, false, () => ir('tesouro')));
+  return out.sort((a, b) => a.r - b.r).slice(0, 40);
+}
+function abrirBusca() {
+  if (!perfil) return; fecharEd();
+  const o = document.createElement('div'); o.id = 'edov'; o.className = 'edov';
+  const dica = '<span class="dim">Digite ao menos 2 letras: personagens, lugares, capítulos, missões, acontecimentos…</span>';
+  o.innerHTML = `<div class="bbox"><input id="bq" type="search" placeholder="Buscar em Alagaësia…" autocomplete="off" aria-label="Buscar no site"><div id="bres" class="bres">${dica}</div></div>`;
+  document.body.appendChild(o);
+  o.addEventListener('mousedown', e => { if (e.target === o) fecharEd(); });
+  document.addEventListener('keydown', edEsc);
+  const i = $('#bq'); i.focus(); bDados();
+  i.addEventListener('input', async () => {
+    const q = i.value, r = $('#bres'); if (norm(q).length < 2) { r.innerHTML = dica; return; }
+    if (!bCache || Date.now() - bTempo >= 60000) r.innerHTML = '<span class="dim">Buscando…</span>';
+    await bDados(); if (i.value !== q || !$('#bres')) return;
+    bRes = bBuscar(q);
+    r.innerHTML = bRes.length ? bRes.map((x, k) => `<div class="it" tabindex="0" role="button" onclick="buscaIr(${k})" onkeydown="if(event.key==='Enter')buscaIr(${k})"><span class="tag">${esc(x.tipo)}</span><div class="t"><b>${esc(x.titulo)}</b>${x.sub ? `<span class="sub">${esc(x.sub)}</span>` : ''}</div>${x.oculto ? '<span class="tag">Oculto</span>' : ''}</div>`).join('') : '<span class="dim">Nada encontrado. Tente outra palavra.</span>';
+  });
+}
+function buscaIr(k) { const r = bRes[k]; if (!r) return; fecharEd(); r.go(); }
+addEventListener('keydown', e => { if (e.key === '/' && perfil && !/INPUT|TEXTAREA|SELECT/.test((e.target && e.target.tagName) || '') && !$('#edov')) { e.preventDefault(); abrirBusca(); } });
+
+// ---------- Som ambiente (gerado no próprio aparelho, sem arquivos) ----------
+let somCtx = null, somAtivo = false, somTimer = null, somNos = [];
+function somLigar() {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) { aviso('Este navegador não toca som ambiente.'); return false; }
+  try {
+    const c = somCtx || (somCtx = new AC()); if (c.state === 'suspended' && c.resume) c.resume();
+    const out = c.createGain(); out.gain.value = 0; out.connect(c.destination); out.gain.linearRampToValueAtTime(0.22, c.currentTime + 3);
+    const nos = [out];
+    [[110, 0.5], [164.81, 0.3], [220.5, 0.12]].forEach(([f, v]) => {
+      const o = c.createOscillator(), g = c.createGain(), l = c.createOscillator(), lg = c.createGain();
+      o.type = 'sine'; o.frequency.value = f; g.gain.value = v * 0.35; l.frequency.value = 0.05 + Math.random() * 0.08; lg.gain.value = v * 0.15;
+      l.connect(lg); lg.connect(g.gain); o.connect(g); g.connect(out); o.start(); l.start(); nos.push(o, l, g, lg);
+    });
+    const len = Math.floor(c.sampleRate * 4), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0); let ult = 0;
+    for (let i = 0; i < len; i++) { ult = (ult + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = ult * 3.5; }
+    const n = c.createBufferSource(), bp = c.createBiquadFilter(), ng = c.createGain(), l2 = c.createOscillator(), l2g = c.createGain();
+    n.buffer = buf; n.loop = true; bp.type = 'bandpass'; bp.frequency.value = 420; bp.Q.value = 0.6; ng.gain.value = 0.25; l2.frequency.value = 0.07; l2g.gain.value = 260;
+    l2.connect(l2g); l2g.connect(bp.frequency); n.connect(bp); bp.connect(ng); ng.connect(out); n.start(); l2.start(); nos.push(n, bp, ng, l2, l2g);
+    const notas = [220, 261.63, 293.66, 329.63, 392, 440];
+    const sino = () => {
+      if (!somAtivo) return;
+      const o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+      o.type = 'sine'; o.frequency.value = notas[Math.floor(Math.random() * notas.length)] * (Math.random() < 0.3 ? 2 : 1);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.18, t + 0.04); g.gain.exponentialRampToValueAtTime(0.0008, t + 4.5);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + 4.6);
+      somTimer = setTimeout(sino, 6000 + Math.random() * 9000);
+    };
+    somAtivo = true; somNos = nos; somTimer = setTimeout(sino, 3000); return true;
+  } catch (e) { console.error('somLigar', e); aviso('Não consegui ligar o som ambiente.'); somAtivo = false; return false; }
+}
+function somDesligar() {
+  somAtivo = false; clearTimeout(somTimer); const nos = somNos; somNos = []; if (!somCtx || !nos.length) return;
+  try { const out = nos[0], t = somCtx.currentTime; out.gain.cancelScheduledValues(t); out.gain.setValueAtTime(out.gain.value, t); out.gain.linearRampToValueAtTime(0, t + 1.2); } catch (e) {}
+  setTimeout(() => nos.forEach(x => { try { x.stop && x.stop(); } catch (e) {} try { x.disconnect(); } catch (e) {} }), 1400);
+}
+function somAlternar() {
+  let ok = true;
+  if (somAtivo) somDesligar(); else ok = somLigar();
+  try { localStorage.setItem('alg_som', somAtivo ? '1' : '0'); } catch (e) {}
+  if (ok !== false) app();
+}
+addEventListener('pointerdown', () => { let p = null; try { p = localStorage.getItem('alg_som'); } catch (e) {} if (p === '1' && !somAtivo && perfil) { if (somLigar()) app(); } }, { once: true });
+document.addEventListener('visibilitychange', () => { if (!somCtx || !somAtivo) return; try { document.visibilityState === 'hidden' ? somCtx.suspend() : somCtx.resume(); } catch (e) {} });
+function irPorHash() {
+  const h = decodeURIComponent((location.hash || '').slice(1)); if (!h) return false;
+  const i = h.indexOf(':'), a = i < 0 ? h : h.slice(0, i), resto = i < 0 ? '' : h.slice(i + 1);
+  try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  if (a === 'bestiario') { ir('bestiario', () => { bestSel = resto || null; }); return true; }
+  return false;
+}
 async function carregar(sessao) {
   if (!sessao) { perfil = null; return telaLogin(); }
   let r = await sb.from('profiles').select('*').eq('id', sessao.user.id).maybeSingle();
@@ -155,14 +522,14 @@ async function carregar(sessao) {
   perfil = r.data;
   if (!perfil) return tela('<div class="login"><div class="card"><h2>Não foi possível carregar seu perfil</h2><p>Confira se o schema.sql foi executado no Supabase e tente entrar de novo.</p><button onclick="sb.auth.signOut()">Sair</button></div></div>');
   if (!perfil.liberado) return tela(`<div class="login"><div class="card" style="text-align:center"><h2>Quase lá, ${esc((perfil.nome || '').split(' ')[0])}</h2><p>Seu acesso ainda não foi liberado. Avise o mestre para liberar o e-mail <b>${esc(perfil.email)}</b>.</p><div class="row" style="justify-content:center"><button onclick="location.reload()">Verificar de novo</button><button onclick="sb.auth.signOut()">Sair</button></div></div></div>`);
-  app();
+  if (!irPorHash()) app();
 }
 function telaLogin() {
   tela(`<div class="login"><div class="hero"><h1>Alagaësia</h1><p>O diário da campanha: missões, sessões e fichas. Entre com a conta Google que o mestre liberou.</p><button class="pri" onclick="entrar()">Entrar com Google</button></div></div>`);
 }
 function entrar() { sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } }); }
 
-const abas = () => [['inicio', 'Início'], ['livro', 'Livro'], ['enciclopedia', 'Enciclopédia'], ['npcs', 'NPCs'], ['mapa', 'Mapa'], ['galeria', 'Galeria'], ['bau', mestre() ? 'Pergaminhos' : 'Baú' + (bauN ? ` (${bauN})` : '')], ['tesouro', 'Tesouro'], ['tempo', 'Linha do tempo'], ...(mestre() ? [['notas', 'Notas']] : []), ['jornal', 'Jornal'], ['diariolivre', 'Meu diário'], ['missoes', 'Missões'], ['diario', 'Diário'], ['ficha', 'Minha ficha'], ...(mestre() ? [['escudo', 'Escudo do Mestre'], ['jogadores', 'Jogadores']] : [])];
+const abas = () => [['inicio', 'Início'], ['livro', 'Livro'], ['enciclopedia', 'Enciclopédia'], ['npcs', 'NPCs'], ['faccoes', 'Facções'], ['bestiario', 'Bestiário'], ['mapa', 'Mapa'], ['galeria', 'Galeria'], ['bau', mestre() ? 'Pergaminhos' : 'Baú' + (bauN ? ` (${bauN})` : '')], ['tesouro', 'Tesouro'], ['tempo', 'Linha do tempo'], ['calendario', 'Calendário'], ...(mestre() ? [['notas', 'Notas']] : []), ['jornal', 'Jornal'], ['diariolivre', 'Meu diário'], ['missoes', 'Missões'], ['rumores', 'Rumores'], ['diario', 'Diário'], ['ficha', 'Minha ficha'], ...(mestre() ? [['escudo', 'Escudo do Mestre'], ['jogadores', 'Jogadores']] : [])];
 const IC = Object.fromEntries(Object.entries({
   'Início': '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   'Mundo': '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.5 3 3.5 15 0 18M12 3c-3.5 3-3.5 15 0 18"/>',
@@ -171,7 +538,7 @@ const IC = Object.fromEntries(Object.entries({
   'Mestre': '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'
 }).map(([k, v]) => [k, `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${v}</svg>`]));
 let ultimaTela = '';
-const GRUPOS = [['Início', ['inicio']], ['Mundo', ['livro', 'enciclopedia', 'mapa', 'galeria', 'tempo', 'npcs', 'jornal']], ['Jogo', ['missoes', 'diario', 'bau', 'tesouro']], ['Meu herói', ['diariolivre', 'ficha']], ['Mestre', ['jogadores', 'notas', 'escudo']]];
+const GRUPOS = [['Início', ['inicio']], ['Mundo', ['livro', 'enciclopedia', 'mapa', 'galeria', 'tempo', 'calendario', 'npcs', 'faccoes', 'bestiario', 'jornal']], ['Jogo', ['missoes', 'rumores', 'diario', 'bau', 'tesouro']], ['Meu herói', ['diariolivre', 'ficha']], ['Mestre', ['jogadores', 'notas', 'escudo']]];
 function navHtml() {
   const L = Object.fromEntries(abas()), gs = GRUPOS.map(([n, ids]) => [n, ids.filter(i => L[i])]).filter(g => g[1].length);
   const atual = gs.find(g => g[1].includes(aba)) || gs[0];
@@ -180,9 +547,10 @@ function navHtml() {
   return `<nav class="grupos">${top}</nav>${sub}`;
 }
 async function app() {
+  await menCarregar();
   if (!mestre()) { const r = await sb.from('pergaminho_entregas').select('id', { count: 'exact', head: true }).eq('lido', false); bauN = r.count || 0; }
-  tela(`<header><div class="topo"><h1>Alagaësia</h1><button class="mini" onclick="alternarEfeitos()" title="Ligar ou desligar os efeitos" aria-label="Efeitos visuais">✦</button><button class="mini" onclick="sb.auth.signOut()">Sair</button></div>${navHtml()}</header><main id="v"></main>`);
-  const v = { inicio: vInicio, livro: vLivro, enciclopedia: vEnciclopedia, npcs: vNpcs, mapa: vMapa, galeria: vGaleria, bau: vBau, tesouro: vTesouro, tempo: vTempo, notas: vNotas, jornal: vJornal, diariolivre: vJornal, missoes: vMissoes, diario: vDiario, jogadores: vJogadores }[aba];
+  tela(`<header><div class="topo"><h1>Alagaësia</h1><button class="mini" onclick="abrirBusca()" title="Buscar (atalho: /)" aria-label="Buscar no site">Buscar</button><button class="mini ${somAtivo ? 'on' : ''}" onclick="somAlternar()" title="Som ambiente" aria-label="Som ambiente">♪</button><button class="mini" onclick="ir('inicio')" title="Novidades" aria-label="Novidades">Novidades<span class="avn" id="avN">${avN || ''}</span></button><button class="mini" onclick="alternarEfeitos()" title="Ligar ou desligar os efeitos" aria-label="Efeitos visuais">✦</button><button class="mini" onclick="sb.auth.signOut()">Sair</button></div>${navHtml()}</header><main id="v"></main>`);
+  const v = { inicio: vInicio, livro: vLivro, enciclopedia: vEnciclopedia, npcs: vNpcs, faccoes: vFaccoes, bestiario: vBestiario, rumores: vRumores, calendario: vCalendario, mapa: vMapa, galeria: vGaleria, bau: vBau, tesouro: vTesouro, tempo: vTempo, notas: vNotas, jornal: vJornal, diariolivre: vJornal, missoes: vMissoes, diario: vDiario, jogadores: vJogadores }[aba];
   $('#v').innerHTML = '<div class="esq"><i></i><i></i><i></i></div>';
   let html;
   try { html = await Promise.race([v(), new Promise((_, no) => setTimeout(() => no(new Error('A página demorou demais para responder.')), 20000))]); }
@@ -192,7 +560,7 @@ async function app() {
   if (aba === 'inicio') { carregarGrupo(); if (!mestre()) carregarHeroi(window.__ps); }
   if ((aba === 'jornal' || aba === 'diariolivre') && jorId) { jorDesenhar(); if (jorPode() && jorEd) jorFerr(); }
 }
-function ir(a) { if (a === 'ficha' || a === 'escudo') { location.href = a + '.html'; return; } aba = a; capAtual = null; encSel = null; racaSel = null; bauSel = null; npcSel = null; mapaSel = null; mapaPos = null; jorId = null; jorEd = false; jorSel = null; jorTab = a === 'diariolivre' ? 'diarios' : 'jornais'; app(); }
+function ir(a, depois) { if (a === 'ficha' || a === 'escudo') { location.href = a + '.html'; return; } aba = a; capAtual = null; encSel = null; racaSel = null; bauSel = null; npcSel = null; npcTeia = false; facSel = null; bestSel = null; calMes = null; calDia = null; mapaSel = null; mapaPos = null; mapaMover = false; nevMod = false; jorId = null; jorEd = false; jorSel = null; jorPg = 0; jorHist = []; jorRefaz = []; jorTab = a === 'diariolivre' ? 'diarios' : 'jornais'; if (typeof depois === 'function') depois(); app(); }
 
 const NIL = '00000000-0000-0000-0000-000000000000', RESP = { vou: 'Vou', talvez: 'Talvez', nao: 'Não vou' };
 async function cardProxima() {
@@ -216,15 +584,16 @@ async function vInicio() {
   const s = await q(sb.from('sessoes').select('*').order('data', { ascending: false, nullsFirst: false }).limit(1)) || [];
   const ps = (await q(sb.from('proxima_sessao').select('*').eq('id', 1)) || [])[0], u = s[0];
   let n = 0; const sec = tit => `<div class="sec"><span class="n">${String(++n).padStart(2, '0')}</span>${tit}</div>`;
+  await avCarregar(); const avHtml = avPainel(); setTimeout(avMarcar, 0);
   let heroi = ''; window.__ps = ps;
   if (!mestre()) {
     heroi = sec('Status do herói') + '<div id="hudSlot"><div class="painel"><span class="dim">Carregando o status do herói…</span></div></div>';
   }
   const metas = m.length ? m.map(x => `<div class="meta"><div style="flex:1"><b>${esc(x.titulo)}</b>${(po[x.id] || []).length ? (po[x.id]).slice(0, 3).map(y => `<div class="obj"><span>${esc(y.txt)}</span><em>${y.atual}/${y.total}</em></div>`).join('') : `<span>${esc((x.descricao || '').slice(0, 90))}${(x.descricao || '').length > 90 ? '…' : ''}</span>`}</div></div>`).join('') : '<div class="meta"><span>Nenhuma missão ativa por enquanto.</span></div>';
   return `<div class="capa-hero"><img src="livro-capa.jpg" alt="Capa do livro de Alagaësia" onerror="this.remove()"><div class="capa-txt"><h1>Alagaësia</h1><p class="dim" style="margin:8px 0 0">Bem-vindo, ${esc((perfil.nome || '').split(' ')[0])}${mestre() ? ' (mestre)' : ''}.</p></div></div>
-  <div class="seta"><i></i></div>${heroi}${sec('O grupo')}<div id="grupoSlot" class="grupo"><span class="dim">Carregando o grupo…</span></div>${sec('Próxima sessão')}${await cardProxima()}
+  <div class="seta"><i></i></div>${avHtml ? sec(mestre() ? 'Últimas revelações' : 'Novidades') + avHtml : ''}${heroi}${sec('O grupo')}<div id="grupoSlot" class="grupo"><span class="dim">Carregando o grupo…</span></div>${sec('Próxima sessão')}${await cardProxima()}${await calResumo()}
   ${sec('Objetivos em andamento')}<div class="papel"><span class="fita-r"></span><h3>Missões ativas</h3>${metas}</div>
-  ${sec('Última sessão')}<div class="card">${u ? `<b>${esc(u.titulo)}</b> <span class="dim">${data(u.data)}</span><div class="txt">${esc((u.resumo || '').slice(0, 280))}${(u.resumo || '').length > 280 ? '…' : ''}</div>` : '<span class="dim">Nenhuma sessão registrada ainda.</span>'}</div>`;
+  ${sec('Última sessão')}<div class="card">${u ? `<b>${esc(u.titulo)}</b> <span class="dim">${data(u.data)}</span><div class="txt">${men((u.resumo || '').slice(0, 280))}${(u.resumo || '').length > 280 ? '…' : ''}</div>` : '<span class="dim">Nenhuma sessão registrada ainda.</span>'}</div>`;
 }
 const COND_N = { envenenado: 'Envenenado', sangrando: 'Sangrando', atordoado: 'Atordoado', cego: 'Cego', caido: 'Caído', amedrontado: 'Amedrontado', queimando: 'Queimando', congelado: 'Congelado', embriagado: 'Embriagado', agarrado: 'Agarrado', ensurdecido: 'Ensurdecido', infeccionado: 'Infeccionado', enfeiticado: 'Enfeitiçado', desarmado: 'Desarmado' };
 const condNome = c => { const k = typeof c === 'string' ? c : (c && (c.id || c.n || c.nome)) || ''; return COND_N[k] || (typeof k === 'string' ? k : ''); };
@@ -232,9 +601,11 @@ async function carregarGrupo() {
   const s = $('#grupoSlot'); if (!s) return;
   let rs = []; try { const r = await sb.rpc('grupo_status'); if (!r.error) rs = r.data || []; } catch (e) { console.error(e); }
   const s2 = $('#grupoSlot'); if (!s2) return;
+  let oculto = false; if (!mestre()) { try { const c = await sb.from('config_site').select('grupo_ve_pv').eq('id', 1).maybeSingle(); oculto = !!(c.data && c.data.grupo_ve_pv === false); } catch (e) {} }
   const pc = (a, b) => b > 0 ? Math.max(0, Math.min(100, Math.round(a / b * 100))) : 0;
   s2.innerHTML = rs.length ? rs.map(x => { const cs = (Array.isArray(x.conds) ? x.conds : []).map(condNome).filter(Boolean);
     return `<div class="card gcard"><b>${esc(x.nome || 'Herói sem nome')}</b><div class="dim" style="font-size:15px">${esc([x.raca && !/escolha/i.test(x.raca) ? x.raca : '', x.classe && !/escolha/i.test(x.classe) ? x.classe : ''].filter(Boolean).join(' · ') || 'Sem classe')} · nív ${x.nivel || 1}</div><div class="barra"><span>PV</span><i><b style="--p:${pc(x.pv, x.pvmax) / 100};background:#c0392b"></b></i><em>${x.pv}/${x.pvmax}</em></div><div class="barra"><span>PE</span><i><b style="--p:${pc(x.pe, x.pemax) / 100};background:#d4a017"></b></i><em>${x.pe}/${x.pemax}</em></div>${cs.length ? `<div class="chips">${cs.map(c => `<span class="chip">${esc(c)}</span>`).join('')}</div>` : ''}</div>`; }).join('') : '<span class="dim">Quando os jogadores criarem fichas, o status do grupo aparece aqui.</span>';
+  if (oculto) s2.insertAdjacentHTML('beforeend', '<span class="dim" style="grid-column:1/-1">O mestre deixou o status dos outros jogadores oculto.</span>');
 }
 async function carregarHeroi(ps) {
   let v = null;
@@ -264,20 +635,114 @@ function hud(v, ps) {
   const fita = `<div class="fita-data">${q ? `<div><small>${q.toLocaleDateString('pt-BR', { month: 'short' }).replace('.', '')}</small><b>${q.getDate()}</b><small>${q.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}</small></div>` : '<div><small>Próxima</small><b>—</b><small>sessão</small></div>'}</div>`;
   return `<div class="hud">${fita}<div class="painel"><div class="hnome">${esc(d.nome || 'Herói sem nome')}</div><div class="dim">${esc(raca)} · ${esc(classe)}</div>${bar('PV', pv, pvMax, '#c0392b')}${bar('PE', pe, peMax, '#d4a017')}${bar('XP', xp - ant, prox - ant, '#4cc3ff', prox === ant ? 'máx.' : xp + '/' + prox)}<div class="chips">${chips}</div></div><div class="nivel"><div><small>NÍVEL</small><br><b>${rs && rs.nivel ? rs.nivel : nv}</b></div></div></div>`;
 }
+
+// ---------- Editor genérico (editar depois de criar) ----------
+const ED = {};
+function fecharEd() { const o = $('#edov'); if (o) o.remove(); document.removeEventListener('keydown', edEsc); }
+function edEsc(e) { if (e.key === 'Escape') fecharEd(); }
+async function gravar(p) { const r = await p; if (r.error) { aviso(r.error.message); return false; } if (!r.data || !r.data.length) { aviso('Não foi possível salvar (o item pode ter sido apagado ou você não tem permissão).'); return false; } return true; }
+function comprimir(file, max) { return new Promise((ok, no) => { const rd = new FileReader(); rd.onerror = () => no(new Error('Não consegui ler a imagem.')); rd.onload = () => { const im = new Image(); im.onerror = () => no(new Error('Imagem inválida.')); im.onload = () => { const k = Math.min(1, max / im.width), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); ok(c.toDataURL('image/jpeg', 0.72)); }; im.src = rd.result; }; rd.readAsDataURL(file); }); }
+function editor(titulo, campos, salvar) {
+  fecharEd();
+  const o = document.createElement('div'); o.id = 'edov'; o.className = 'edov';
+  const cs = campos.map((c, i) => {
+    const n = 'c' + i, v = c.val == null ? '' : c.val, rq = c.req ? ' required' : '';
+    if (c.tipo === 'area') return `<label class="edc"><span>${esc(c.rot)}</span><textarea name="${n}"${rq}>${esc(v)}</textarea></label>`;
+    if (c.tipo === 'num') return `<label class="edc"><span>${esc(c.rot)}</span><input name="${n}" type="number" min="${c.min == null ? 0 : c.min}" value="${esc(v)}"${rq}></label>`;
+    if (c.tipo === 'sel') return `<label class="edc"><span>${esc(c.rot)}</span><select name="${n}">${c.op.map(x => `<option${x === v ? ' selected' : ''}>${esc(x)}</option>`).join('')}</select></label>`;
+    if (c.tipo === 'img') return `<div class="edc"><span>${esc(c.rot)}</span>${v ? `<img class="edimg" src="${esc(v)}" alt="">` : ''}<input name="${n}" type="file" accept="image/*">${v ? `<label class="chk"><input type="checkbox" name="${n}x"> Remover a imagem atual</label>` : ''}</div>`;
+    return `<label class="edc"><span>${esc(c.rot)}</span><input name="${n}" value="${esc(v)}"${rq}></label>`;
+  }).join('');
+  o.innerHTML = `<form><h3>${esc(titulo)}</h3>${cs}<div class="row"><button class="pri">Salvar alterações</button><button type="button" id="edcancel">Cancelar</button></div></form>`;
+  document.body.appendChild(o);
+  o.addEventListener('mousedown', e => { if (e.target === o) fecharEd(); });
+  $('#edcancel').onclick = fecharEd;
+  document.addEventListener('keydown', edEsc);
+  const f0 = o.querySelector('input,textarea'); if (f0 && f0.type !== 'file') f0.focus();
+  o.querySelector('form').onsubmit = async e => {
+    e.preventDefault(); const fd = new FormData(e.target), b = e.submitter || e.target.querySelector('.pri'); b.disabled = true;
+    try {
+      const v = {};
+      campos.forEach((c, i) => {
+        const n = 'c' + i, x = fd.get(n);
+        v[c.k] = c.tipo === 'num' ? Math.max(c.min == null ? 0 : c.min, parseInt(x) || 0) : c.tipo === 'img' ? { file: x && x.size ? x : null, remover: fd.get(n + 'x') === 'on' } : (x || '').trim();
+      });
+      if (await salvar(v) !== false) { fecharEd(); app(); }
+    } catch (err) { aviso(err.message || String(err)); }
+    b.disabled = false;
+  };
+}
+
+// ---------- Imagens no armazenamento (Supabase Storage) ----------
+const BUCKET = 'imagens'; let stAviso = false;
+function dataParaBlob(d) { const m = /^data:([^;,]+)(;base64)?,(.*)$/.exec(d); if (!m) throw new Error('imagem inválida'); const bin = m[2] ? atob(m[3]) : decodeURIComponent(m[3]), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: m[1] }); }
+function nomeUnico() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2, 10); }
+const pastaJor = () => jorTab === 'diarios' ? 'diarios/' + perfil.id : 'jornal';
+async function subirImg(dataUrl, pasta) {
+  if (!dataUrl || typeof dataUrl !== 'string' || !dataUrl.startsWith('data:')) return dataUrl;
+  try {
+    const blob = dataParaBlob(dataUrl), ext = blob.type === 'image/png' ? 'png' : blob.type === 'image/webp' ? 'webp' : 'jpg', path = `${pasta}/${nomeUnico()}.${ext}`;
+    const r = await sb.storage.from(BUCKET).upload(path, blob, { contentType: blob.type, cacheControl: '31536000' });
+    if (r.error) throw r.error;
+    return sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+  } catch (e) {
+    console.error('subirImg', e);
+    if (!stAviso) { stAviso = true; aviso('Armazenamento de imagens não configurado (rode o etapa-storage.sql). A imagem foi salva do jeito antigo.'); }
+    return dataUrl;
+  }
+}
+function caminhoImg(url) { const k = '/object/public/' + BUCKET + '/', i = typeof url === 'string' ? url.indexOf(k) : -1; return i < 0 ? null : decodeURIComponent(url.slice(i + k.length).split('?')[0]); }
+async function apagarImg(url) { const c = caminhoImg(url); if (!c) return; try { await sb.storage.from(BUCKET).remove([c]); } catch (e) { console.error('apagarImg', e); } }
+async function migrarImagens() {
+  if (!confirm('Mover as imagens antigas (NPCs, baú e jornal) para o armazenamento? Pode levar um minuto. Não feche a página até terminar.')) return;
+  const st = { n: 0, parou: false };
+  const ir1 = async (url, pasta) => { if (st.parou) return null; const novo = await subirImg(url, pasta); if (novo.startsWith('data:')) { st.parou = true; return null; } return novo; };
+  const prog = () => aviso(`Movendo imagens… ${st.n} prontas`);
+  const a = await sb.from('npcs').select('id,retrato').like('retrato', 'data:%');
+  for (const x of a.data || []) { const u = await ir1(x.retrato, 'npcs'); if (u && await gravar(sb.from('npcs').update({ retrato: u }).eq('id', x.id).select('id'))) { st.n++; prog(); } }
+  const b = await sb.from('pergaminhos').select('id,imagem').like('imagem', 'data:%');
+  for (const x of b.data || []) { const u = await ir1(x.imagem, 'bau'); if (u && await gravar(sb.from('pergaminhos').update({ imagem: u }).eq('id', x.id).select('id'))) { st.n++; prog(); } }
+  const c = await sb.from('jornais').select('id,blocos');
+  for (const x of c.data || []) {
+    const bl = Array.isArray(x.blocos) ? x.blocos : []; let mudou = 0;
+    for (const y of bl) if (y && y.t === 'img' && typeof y.src === 'string' && y.src.startsWith('data:')) { const u = await ir1(y.src, 'jornal'); if (u) { y.src = u; mudou++; } }
+    if (mudou && await gravar(sb.from('jornais').update({ blocos: bl }).eq('id', x.id).select('id'))) { st.n += mudou; prog(); }
+  }
+  aviso(st.parou ? `Parei em ${st.n} imagens: o armazenamento não respondeu (rode o etapa-storage.sql e tente de novo).` : `Pronto! ${st.n} imagens movidas para o armazenamento.`);
+  app();
+}
 const ST = { ativa: 'Ativa', concluida: 'Concluída', falhou: 'Falhou' };
 const TMISS = ['Principal', 'Secundária', 'Pessoal'];
+
+// ---------- Prazo da missão (calendário do mundo) ----------
+async function calCfg() { try { const r = await sb.from('calendario_config').select('*').eq('id', 1).maybeSingle(); return !r || r.error || !r.data || !Array.isArray(r.data.meses) || !r.data.meses.length ? null : r.data; } catch (e) { return null; } }
+function prazoHtml(C, x) {
+  if (!C || x.prazo_ano == null) return '';
+  const falta = calOrd(C, x.prazo_ano, x.prazo_mes, x.prazo_dia) - calOrd(C, C.ano_atual, C.mes_atual, C.dia_atual), ativa = x.status === 'ativa';
+  const cls = !ativa ? '' : falta < 0 ? 'venc' : falta <= 3 ? 'urg' : '';
+  const rel = !ativa ? '' : ' · ' + (falta < 0 ? 'venceu ' : 'vence ') + calRel(falta);
+  return `<div class="prazo ${cls}">Prazo: ${esc(calTxt(C, x.prazo_ano, x.prazo_mes, x.prazo_dia))}${rel}</div>`;
+}
+async function calPrazos() {
+  try {
+    const r = await sb.from('missoes').select('id,titulo,status,prazo_ano,prazo_mes,prazo_dia');
+    return ((r && r.data) || []).filter(x => x.status === 'ativa' && x.prazo_ano != null).map(x => ({ id: 'm' + x.id, ano: x.prazo_ano, mes: x.prazo_mes, dia: x.prazo_dia, titulo: 'Prazo da missão: ' + x.titulo, texto: null, tipo: 'prazo', visivel: true, missao: true }));
+  } catch (e) { return []; }
+}
 async function vMissoes() {
+  const C = await calCfg();
   const d = await q(sb.from('missoes').select('*').order('criado_em', { ascending: false })) || [];
   const ob = await q(sb.from('missao_objetivos').select('*').order('ordem')) || [];
   const por = {}; ob.forEach(o => (por[o.missao_id] = por[o.missao_id] || []).push(o));
+  ED.m = Object.fromEntries(d.map(x => [x.id, x])); ED.o = Object.fromEntries(ob.map(x => [x.id, x]));
   const ord = { ativa: 0, concluida: 1, falhou: 2 }; d.sort((a, b) => ord[a.status] - ord[b.status]);
   const m = mestre();
   const form = m ? `<form class="card" onsubmit="novaMissao(event)" style="display:grid;gap:8px"><h3>Nova missão</h3><input name="titulo" required placeholder="Título"><div class="row" style="margin:0"><select name="tipo" style="width:auto">${TMISS.map(x => `<option>${x}</option>`).join('')}</select><input name="quem" placeholder="Quem deu a missão" style="flex:1;min-width:130px"><input name="local" placeholder="Local" style="flex:1;min-width:110px"></div><textarea name="descricao" placeholder="Descrição"></textarea><input name="recompensa" placeholder="Recompensa (opcional)"><button class="pri">Adicionar missão</button></form>` : '';
   const card = x => {
     const os = por[x.id] || [], tot = os.reduce((s, y) => s + y.total, 0), at = os.reduce((s, y) => s + Math.min(y.atual, y.total), 0);
-    const lista = os.map(y => `<div class="meta"><div style="flex:1"><b>${esc(y.txt)}</b>${m && !y.revelado ? '<span class="tag" style="margin-left:6px">Secreto</span>' : ''}<div class="prog"><i style="--p:${y.total ? Math.min(1, y.atual / y.total) : 0}"></i></div></div><span class="cont">${y.atual}/${y.total}</span>${m ? `<span style="display:flex;gap:4px"><button class="mini" onclick="objAdd(${y.id},${y.atual - 1},${y.total})">−</button><button class="mini" onclick="objAdd(${y.id},${y.atual + 1},${y.total})">+</button><button class="mini" onclick="objRev(${y.id},${!y.revelado})">${y.revelado ? 'Ocultar' : 'Revelar'}</button><button class="mini" onclick="objDel(${y.id})">×</button></span>` : ''}</div>`).join('');
+    const lista = os.map(y => `<div class="meta"><div style="flex:1"><b>${esc(y.txt)}</b>${m && !y.revelado ? '<span class="tag" style="margin-left:6px">Secreto</span>' : ''}<div class="prog"><i style="--p:${y.total ? Math.min(1, y.atual / y.total) : 0}"></i></div></div><span class="cont">${y.atual}/${y.total}</span>${m ? `<span style="display:flex;gap:4px"><button class="mini" onclick="objAdd(${y.id},${y.atual - 1},${y.total})">−</button><button class="mini" onclick="objAdd(${y.id},${y.atual + 1},${y.total})">+</button><button class="mini" onclick="objRev(${y.id},${!y.revelado})">${y.revelado ? 'Ocultar' : 'Revelar'}</button><button class="mini" onclick="edObj(${y.id})" aria-label="Editar objetivo">✎</button><button class="mini" onclick="objDel(${y.id})">×</button></span>` : ''}</div>`).join('');
     const cor = x.tipo === 'Secundária' ? ' sec' : x.tipo === 'Pessoal' ? ' pes' : '';
-    return `<div class="papel" style="margin-bottom:18px;${x.status !== 'ativa' ? 'opacity:.8' : ''}"><span class="fita-r${cor}"></span><h3>${esc(x.titulo)}<span class="tag ${x.status}" style="font-family:Cinzel,serif">${ST[x.status]}</span></h3><div style="color:#6b5a3a;font-size:16px">${esc(x.tipo || 'Principal')}${x.quem ? ' · ' + esc(x.quem) : ''}${x.local ? ' · ' + esc(x.local) : ''}</div><div class="txt" style="color:#2a1d10;margin:8px 0">${esc(x.descricao)}</div>${lista}${tot ? `<div class="meta" style="border-top-style:dashed"><b style="font-size:16px">Progresso</b><div class="prog" style="flex:1"><i style="--p:${at / tot}"></i></div><span class="cont">${Math.round(at / tot * 100)}%</span></div>` : ''}${x.recompensa ? `<div style="color:#6b2d1c;margin-top:6px">Recompensa: ${esc(x.recompensa)}</div>` : ''}${m ? `<form onsubmit="objNovo(event,${x.id})" class="row" style="margin-top:10px"><input name="txt" required placeholder="Novo objetivo" style="flex:2;min-width:140px"><input name="total" type="number" min="1" value="1" style="width:68px"><label class="chk" style="color:#6b5a3a"><input type="checkbox" name="rev" checked> visível</label><button class="mini">+ Objetivo</button></form><div class="row"><button class="mini" onclick="statusMissao(${x.id},'ativa')">Ativa</button><button class="mini" onclick="statusMissao(${x.id},'concluida')">Concluída</button><button class="mini" onclick="statusMissao(${x.id},'falhou')">Falhou</button><button class="mini" onclick="delMissao(${x.id})">Excluir</button></div>` : ''}</div>`;
+    return `<div class="papel" style="margin-bottom:18px;${x.status !== 'ativa' ? 'opacity:.8' : ''}"><span class="fita-r${cor}"></span><h3>${esc(x.titulo)}<span class="tag ${x.status}" style="font-family:Cinzel,serif">${ST[x.status]}</span></h3><div style="color:#6b5a3a;font-size:16px">${esc(x.tipo || 'Principal')}${x.quem ? ' · ' + esc(x.quem) : ''}${x.local ? ' · ' + esc(x.local) : ''}</div>${prazoHtml(C, x)}<div class="txt" style="color:#2a1d10;margin:8px 0">${men(x.descricao)}</div>${lista}${tot ? `<div class="meta" style="border-top-style:dashed"><b style="font-size:16px">Progresso</b><div class="prog" style="flex:1"><i style="--p:${at / tot}"></i></div><span class="cont">${Math.round(at / tot * 100)}%</span></div>` : ''}${x.recompensa ? `<div style="color:#6b2d1c;margin-top:6px">Recompensa: ${esc(x.recompensa)}</div>` : ''}${m ? `<form onsubmit="objNovo(event,${x.id})" class="row" style="margin-top:10px"><input name="txt" required placeholder="Novo objetivo" style="flex:2;min-width:140px"><input name="total" type="number" min="1" value="1" style="width:68px"><label class="chk" style="color:#6b5a3a"><input type="checkbox" name="rev" checked> visível</label><button class="mini">+ Objetivo</button></form><div class="row"><button class="mini" onclick="statusMissao(${x.id},'ativa')">Ativa</button><button class="mini" onclick="statusMissao(${x.id},'concluida')">Concluída</button><button class="mini" onclick="statusMissao(${x.id},'falhou')">Falhou</button><button class="mini" onclick="edMissao(${x.id})">Editar</button><button class="mini" onclick="delMissao(${x.id})">Excluir</button></div>` : ''}</div>`;
   };
   return `<h2>Missões</h2>${form}` + (d.length ? d.map(card).join('') : '<p class="dim">Nenhuma missão registrada.</p>');
 }
@@ -287,12 +752,43 @@ async function delMissao(id) { if (confirm('Excluir esta missão?')) { await q(s
 async function objNovo(e, id) { e.preventDefault(); const f = new FormData(e.target); await q(sb.from('missao_objetivos').insert({ missao_id: id, txt: f.get('txt'), total: Math.max(1, parseInt(f.get('total')) || 1), revelado: f.get('rev') === 'on', ordem: Date.now() % 1000000000 })); app(); }
 async function objAdd(id, v, total) { await q(sb.from('missao_objetivos').update({ atual: Math.max(0, Math.min(total, v)) }).eq('id', id)); app(); }
 async function objRev(id, v) { await q(sb.from('missao_objetivos').update({ revelado: v }).eq('id', id)); app(); }
+async function edMissao(id) {
+  const x = ED.m[id]; if (!x) return;
+  const C = 'prazo_ano' in x ? await calCfg() : null, nomes = C ? C.meses.map(y => y.nome) : [];
+  const campos = [
+    { k: 'titulo', rot: 'Título', val: x.titulo, req: 1 },
+    { k: 'tipo', rot: 'Tipo', tipo: 'sel', op: TMISS, val: x.tipo || 'Principal' },
+    { k: 'quem', rot: 'Quem deu a missão', val: x.quem },
+    { k: 'local', rot: 'Local', val: x.local },
+    { k: 'descricao', rot: 'Descrição', tipo: 'area', val: x.descricao },
+    { k: 'recompensa', rot: 'Recompensa', val: x.recompensa }
+  ];
+  if (C) campos.push(
+    { k: 'p_mes', rot: 'Prazo no calendário do mundo (mês)', tipo: 'sel', op: ['Sem prazo', ...nomes], val: x.prazo_ano != null ? calMesNome(C, x.prazo_mes) : 'Sem prazo' },
+    { k: 'p_dia', rot: 'Prazo: dia', tipo: 'num', min: 1, val: x.prazo_dia != null ? x.prazo_dia : C.dia_atual },
+    { k: 'p_ano', rot: 'Prazo: ano', tipo: 'num', min: 0, val: x.prazo_ano != null ? x.prazo_ano : C.ano_atual });
+  editor('Editar missão', campos, v => {
+    const up = { titulo: v.titulo, tipo: v.tipo, quem: v.quem, local: v.local, descricao: v.descricao, recompensa: v.recompensa };
+    if (C) {
+      if (v.p_mes === 'Sem prazo') { up.prazo_ano = null; up.prazo_mes = null; up.prazo_dia = null; }
+      else { const mi = Math.max(1, nomes.indexOf(v.p_mes) + 1); up.prazo_ano = v.p_ano; up.prazo_mes = mi; up.prazo_dia = Math.min(Math.max(1, v.p_dia), C.meses[mi - 1].dias); }
+    }
+    return gravar(sb.from('missoes').update(up).eq('id', id).select('id'));
+  });
+}
+function edObj(id) {
+  const y = ED.o[id]; if (!y) return;
+  editor('Editar objetivo', [
+    { k: 'txt', rot: 'Objetivo', val: y.txt, req: 1 },
+    { k: 'total', rot: 'Quantas vezes (total)', tipo: 'num', min: 1, val: y.total }
+  ], v => gravar(sb.from('missao_objetivos').update({ txt: v.txt, total: v.total, atual: Math.min(y.atual, v.total) }).eq('id', id).select('id')));
+}
 async function objDel(id) { await q(sb.from('missao_objetivos').delete().eq('id', id)); app(); }
 
 async function vDiario() {
   const d = await q(sb.from('sessoes').select('*').order('data', { ascending: false, nullsFirst: false }).order('numero', { ascending: false })) || [];
   const form = mestre() ? `<form class="card" onsubmit="novaSessao(event)"><h3>Nova sessão</h3><div class="row" style="margin:0"><input name="numero" type="number" placeholder="Nº" style="width:90px"><input name="data" type="date" style="width:170px"></div><input name="titulo" required placeholder="Título da sessão"><textarea name="resumo" placeholder="Resumo do que aconteceu" style="min-height:140px"></textarea><label class="chk"><input type="checkbox" name="publicada"> Publicar para os jogadores</label><button class="pri">Salvar sessão</button></form>` : '';
-  return `<h2>Diário das sessões</h2>${form}` + (d.length ? d.map(x => `<details class="card"><summary><h3 style="display:inline">${x.numero ? x.numero + '. ' : ''}${esc(x.titulo)}</h3>${!x.publicada ? '<span class="tag">Rascunho</span>' : ''} <span class="dim">${data(x.data)}</span></summary><div class="txt" style="margin-top:10px">${esc(x.resumo)}</div>${mestre() ? `<div class="row"><button class="mini" onclick="pubSessao(${x.id},${!x.publicada})">${x.publicada ? 'Despublicar' : 'Publicar'}</button><button class="mini" onclick="delSessao(${x.id})">Excluir</button></div>` : ''}</details>`).join('') : '<p class="dim">Nenhuma sessão publicada ainda.</p>');
+  return `<h2>Diário das sessões</h2>${form}` + (d.length ? d.map(x => `<details class="card"><summary><h3 style="display:inline">${x.numero ? x.numero + '. ' : ''}${esc(x.titulo)}</h3>${!x.publicada ? '<span class="tag">Rascunho</span>' : ''} <span class="dim">${data(x.data)}</span></summary><div class="txt" style="margin-top:10px">${men(x.resumo)}</div>${mestre() ? `<div class="row"><button class="mini" onclick="pubSessao(${x.id},${!x.publicada})">${x.publicada ? 'Despublicar' : 'Publicar'}</button><button class="mini" onclick="delSessao(${x.id})">Excluir</button></div>` : ''}</details>`).join('') : '<p class="dim">Nenhuma sessão publicada ainda.</p>');
 }
 async function novaSessao(e) { e.preventDefault(); const f = new FormData(e.target); await q(sb.from('sessoes').insert({ numero: f.get('numero') || null, data: f.get('data') || null, titulo: f.get('titulo'), resumo: f.get('resumo'), publicada: f.get('publicada') === 'on' })); app(); }
 async function pubSessao(id, v) { await q(sb.from('sessoes').update({ publicada: v }).eq('id', id)); app(); }
@@ -316,8 +812,11 @@ async function vJogadores() {
   const d = await q(sb.from('profiles').select('*').order('criado_em')) || [];
   let fr = await sb.rpc('fichas_grupo'); if (fr.error) fr = await sb.from('fichas_dados').select('user_id,valor').eq('chave', 'ficha_eragon_auto');
   const fs = fr.data || [];
+  const cfg = mestre() ? await sb.from('config_site').select('*').eq('id', 1).maybeSingle() : null;
+  const gv = cfg && cfg.data ? cfg.data.grupo_ve_pv !== false : true;
+  const cardGrupo = !mestre() ? '' : (cfg && cfg.error ? '<div class="card"><h3>Painel do grupo</h3><p class="dim">Para escolher se os jogadores veem o status dos outros, rode o arquivo <b>etapa-rumores.sql</b> no Supabase.</p></div>' : `<div class="card"><h3>Painel do grupo</h3><p class="dim">No Início, cada jogador pode ver o PV, o PE e as condições dos outros. Desligando, cada um vê só o próprio status. Você, mestre, sempre vê todos.</p><button class="mini ${gv ? 'on' : ''}" onclick="grupoVe(${!gv})">Jogadores veem o status dos outros: ${gv ? 'Sim' : 'Não'}</button></div>`);
   const ficha = {}; fs.forEach(x => ficha[x.user_id] = x.valor);
-  return `<h2>Jogadores</h2><p class="dim">Quem entra com o Google aparece aqui. Libere para dar acesso à campanha. Cada jogador mostra o resumo da ficha que está usando.</p>` + d.map(x => `<div class="card"><h3>${esc(x.nome)}<span class="tag">${x.papel}</span><span class="tag ${x.liberado ? 'concluida' : 'ativa'}">${x.liberado ? 'Liberado' : 'Aguardando'}</span></h3><div class="dim">${esc(x.email)}</div>${ficha[x.id] ? resumoFicha(ficha[x.id]) : '<div class="dim" style="margin-top:6px">Ainda sem ficha.</div>'}${x.id !== perfil.id ? `<div class="row"><button class="mini" onclick="liberar('${x.id}',${!x.liberado})">${x.liberado ? 'Bloquear' : 'Liberar'}</button></div>` : ''}</div>`).join('');
+  return `<h2>Jogadores</h2><p class="dim">Quem entra com o Google aparece aqui. Libere para dar acesso à campanha. Cada jogador mostra o resumo da ficha que está usando.</p>` + d.map(x => `<div class="card"><h3>${esc(x.nome)}<span class="tag">${x.papel}</span><span class="tag ${x.liberado ? 'concluida' : 'ativa'}">${x.liberado ? 'Liberado' : 'Aguardando'}</span></h3><div class="dim">${esc(x.email)}</div>${ficha[x.id] ? resumoFicha(ficha[x.id]) : '<div class="dim" style="margin-top:6px">Ainda sem ficha.</div>'}${x.id !== perfil.id ? `<div class="row"><button class="mini" onclick="liberar('${x.id}',${!x.liberado})">${x.liberado ? 'Bloquear' : 'Liberar'}</button></div>` : ''}</div>`).join('') + cardGrupo + (!mestre() ? '' : `<div class="card"><h3>Imagens</h3><p class="dim">Imagens novas já vão para o armazenamento do Supabase, deixando o site mais leve. Use o botão para mover as antigas (NPCs, baú e jornal). Pode apertar mais de uma vez.</p><button class="mini" onclick="migrarImagens()">Mover imagens antigas</button></div>`);
 }
 async function liberar(id, v) { await q(sb.from('profiles').update({ liberado: v }).eq('id', id)); app(); }
 
@@ -350,12 +849,12 @@ async function vEnciclopedia() {
   const abas = `<div class="row" style="margin:0 0 16px"><button class="mini ${encAba === 'classes' ? 'on' : ''}" onclick="encIr('classes')">Classes</button><button class="mini ${encAba === 'racas' ? 'on' : ''}" onclick="encIr('racas')">Raças</button><button class="mini ${encAba === 'linhagens' ? 'on' : ''}" onclick="encIr('linhagens')">Linhagens</button></div>`;
   if (encAba === 'racas') {
     const r = racaSel && ENC.povos.find(x => x.id === racaSel);
-    if (r) return `<div class="leitura"><button class="mini" onclick="abrirRaca(null)">← Raças</button><h2 style="margin-top:14px">${esc(r.nome)}</h2><div class="dim" style="text-align:center;margin:-8px 0 8px">${esc(r.subtitulo)}</div><h3 class="sub">Origem e história</h3>${r.historia}<h3 class="sub">Aparência e costumes</h3>${r.aparencia}<h3 class="sub">Cultura</h3>${r.cultura}<h3 class="sub">Habilidade racial</h3><div class="traco"><b>${esc(r.racial.t)}</b><div>${r.racial.d}</div></div><h3 class="sub">Nas estradas de Alagaësia</h3>${r.aventuras}</div>`;
+    if (r) return `<div class="leitura"><button class="mini" onclick="abrirRaca(null)">← Raças</button><h2 style="margin-top:14px">${esc(r.nome)}</h2><div class="dim" style="text-align:center;margin:-8px 0 8px">${esc(r.subtitulo)}</div><h3 class="sub">Origem e história</h3>${r.historia}<h3 class="sub">Aparência e costumes</h3>${r.aparencia}<h3 class="sub">Cultura</h3>${r.cultura}<h3 class="sub">Habilidade racial</h3><div class="traco"><b>${esc(r.racial.t)}</b><div>${r.racial.d}</div></div><h3 class="sub">Nas estradas de Alagaësia</h3>${r.aventuras}${r.conto ? `<h3 class="sub">Uma história</h3>${r.conto}` : ''}</div>`;
     return `<div class="leitura"><h2>Enciclopédia</h2>${abas}` + ENC.povos.map(x => `<div class="card cap" onclick="abrirRaca('${x.id}')"><h3>${esc(x.nome)}</h3><div class="dim">${esc(x.subtitulo)}</div></div>`).join('') + '</div>';
   }
-  if (encAba === 'linhagens') return `<div class="leitura"><h2>Enciclopédia</h2>${abas}<p class="dim">As linhagens (clãs, casas e tribos) dão um traço de herança que evolui nos níveis 3, 6 e 9. A história de cada uma está no capítulo “As Lâminas da Linhagem”, no Livro.</p>` + ENC.racas.map(r => `<details class="card"><summary><h3 style="display:inline">${esc(r.nome)}</h3> <span class="dim">${r.linhagens.length} linhagens</span></summary>${r.linhagens.map(l => `<h3 class="sub">${esc(l.nome)}</h3>${l.tracos.map(x => `<div class="traco"><b>Nível ${x.nv} · ${esc(x.nome)}</b><div>${x.desc}</div></div>`).join('')}`).join('')}</details>`).join('') + '</div>';
+  if (encAba === 'linhagens') return `<div class="leitura"><h2>Enciclopédia</h2>${abas}<p class="dim">As linhagens (clãs, casas e tribos) dão um traço de herança que evolui nos níveis 3, 6 e 9. Cada uma tem a sua história e um gancho de aventura. O contexto político de cada povo está no capítulo “As Lâminas da Linhagem”, no Livro.</p>` + ENC.racas.map(r => `<details class="card"><summary><h3 style="display:inline">${esc(r.nome)}</h3> <span class="dim">${r.linhagens.length} linhagens</span></summary>${r.linhagens.map(l => `<h3 class="sub">${esc(l.nome)}</h3>${l.historia || ''}${l.gancho ? `<p class="gancho"><b>Gancho de aventura:</b> ${esc(l.gancho)}</p>` : ''}${l.tracos.map(x => `<div class="traco"><b>Nível ${x.nv} · ${esc(x.nome)}</b><div>${x.desc}</div></div>`).join('')}`).join('')}</details>`).join('') + '</div>';
   const c = encSel && ENC.classes.find(x => x.id === encSel);
-  if (c) return `<div class="leitura"><button class="mini" onclick="abrirClasse(null)">← Classes</button><h2 style="margin-top:14px">${esc(c.nome)}</h2>${c.lore}<h3 class="sub">Habilidade inata</h3><div class="traco">${c.inata}</div><h3 class="sub">Habilidades</h3>${c.habilidades.map(a => `<div class="traco"><b>${esc(a.n)}</b> ${a.r ? `<span class="dim">(${esc(a.r)})</span>` : ''}<div>${a.d}</div></div>`).join('')}</div>`;
+  if (c) return `<div class="leitura"><button class="mini" onclick="abrirClasse(null)">← Classes</button><h2 style="margin-top:14px">${esc(c.nome)}</h2>${c.lore}${c.conto ? `<h3 class="sub">Uma história</h3>${c.conto}` : ''}<h3 class="sub">Habilidade inata</h3><div class="traco">${c.inata}</div><h3 class="sub">Habilidades</h3>${c.habilidades.map(a => `<div class="traco"><b>${esc(a.n)}</b> ${a.r ? `<span class="dim">(${esc(a.r)})</span>` : ''}<div>${a.d}</div></div>`).join('')}</div>`;
   return `<div class="leitura"><h2>Enciclopédia</h2>${abas}` + ENC.classes.map(x => `<div class="card cap" onclick="abrirClasse('${x.id}')"><h3>${esc(x.nome)}</h3><div class="dim">${esc(x.lore.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 150))}…</div></div>`).join('') + '</div>';
 }
 function encIr(a) { encAba = a; encSel = null; racaSel = null; app(); }
@@ -395,21 +894,21 @@ async function novoJornal(e) {
   const dd = jorTab === 'diarios', blocos = dd ? blocosD : blocosJ;
   const extra = dd ? { user_id: perfil.id, autor: (perfil.nome || '').split(' ')[0] } : {};
   const r = await q(sb.from(jorTab).insert({ edicao: n, titulo: f.get('titulo'), data_mundo: dm, blocos, ...extra }).select('id'));
-  if (r && r[0]) { jorId = r[0].id; jorEd = true; jorSel = null; jorSujo = false; } app();
+  if (r && r[0]) { jorId = r[0].id; jorEd = true; jorSel = null; jorSujo = false; jorPg = 0; jorHist = []; jorRefaz = []; } app();
 }
-function abrirJornal(i) { jorId = i; jorEd = false; jorSel = null; jorSujo = false; app(); window.scrollTo(0, 0); }
+function abrirJornal(i) { jorId = i; jorEd = false; jorSel = null; jorSujo = false; jorPg = 0; jorHist = []; jorRefaz = []; app(); window.scrollTo(0, 0); }
 async function vEdicao() {
   const r = (await q(sb.from(jorTab).select('*').eq('id', jorId)) || [])[0];
   if (!r) { jorId = null; return vJornal(); }
   jorDados = r; if (!Array.isArray(r.blocos)) r.blocos = [];
   const ed = jorPode() && jorEd;
   const barra = `<div class="row" style="margin:0 0 12px"><button class="mini" onclick="abrirJornal(null)">← Edições</button>${jorPode() ? `<button class="mini ${ed ? 'on' : ''}" onclick="jorEd=!jorEd;jorSel=null;app()">${ed ? 'Sair da edição' : 'Editar'}</button><button class="mini" onclick="pubJornal(${!r.publicado})">${r.publicado ? L().unpub : L().pub}</button><button class="mini" onclick="delJornal()">Excluir</button>${r.publicado ? '' : '<span class="tag">' + L().draft + '</span>'}` : ''}</div>`;
-  return `${barra}${ed ? '<div id="jtools"></div>' : ''}<div id="jwrap"><div id="jpag" class="jpag ${ed ? 'ed' : ''}${jorTab === 'diarios' ? ' dj' : ''}"></div></div>`;
+  return `${barra}${ed ? '<div id="jtools"></div>' : ''}<div id="jnav"></div><div id="jwrap"><div id="jpag" class="jpag ${ed ? 'ed' : ''}${jorTab === 'diarios' ? ' dj' : ''}"></div></div>`;
 }
 function blocoHtml(b, ed) {
   const sel = ed && jorSel === b.id;
   const st = `left:${b.x}px;top:${b.y}px;width:${b.w}px;${b.h ? `height:${b.h}px;` : ''}font-size:${b.s || 16}px;text-align:${b.a || 'left'}`;
-  const in_ = b.t === 'linha' ? '<hr>' : b.t === 'img' ? `<img src="${esc(b.src)}" alt="" draggable="false">` : esc(b.txt).replace(/\n/g, '<br>');
+  const in_ = b.t === 'linha' ? '<hr>' : b.t === 'img' ? `<img src="${esc(b.src)}" alt="" draggable="false">` : (ed ? esc(b.txt) : men(b.txt)).replace(/\n/g, '<br>');
   return `<div class="jb jt-${b.t}${sel ? ' sel' : ''}" data-id="${b.id}" style="${st}">${in_}${sel ? '<span class="jh"></span>' : ''}</div>`;
 }
 function jorDesenhar() {
@@ -417,7 +916,8 @@ function jorDesenhar() {
   jorEsc = Math.min(1, wrap.clientWidth / JW);
   pag.style.cssText = `width:${JW}px;height:${JH}px;transform:scale(${jorEsc});transform-origin:0 0`; wrap.style.height = Math.round(JH * jorEsc) + 'px';
   const ed = jorPode() && jorEd;
-  pag.innerHTML = jorDados.blocos.map(b => blocoHtml(b, ed)).join('');
+  jorNavDesenhar();
+  pag.innerHTML = jorDados.blocos.filter(b => (b.p || 0) === jorPg).map(b => blocoHtml(b, ed)).join('');
   if (ed) pag.querySelectorAll('.jb').forEach(el => el.addEventListener('pointerdown', jorDown));
 }
 function jorDown(e) {
@@ -425,7 +925,9 @@ function jorDown(e) {
   e.preventDefault();
   const redim = e.target.classList.contains('jh'), sx = e.clientX, sy = e.clientY, ox = b.x, oy = b.y, ow = b.w, oh = b.h || el.offsetHeight;
   if (jorSel !== id) { jorSel = id; jorDesenhar(); jorFerr(); }
+  let movido = false;
   const mv = ev => {
+    if (!movido) { if (Math.abs(ev.clientX - sx) + Math.abs(ev.clientY - sy) <= 3) return; movido = true; jorSnap(); }
     const dx = (ev.clientX - sx) / jorEsc, dy = (ev.clientY - sy) / jorEsc, n = $('#jpag [data-id="' + id + '"]'); if (!n) return;
     if (redim) { b.w = Math.max(40, Math.round(ow + dx)); n.style.width = b.w + 'px'; if (b.t === 'img') { b.h = Math.max(30, Math.round(oh + dy)); n.style.height = b.h + 'px'; } }
     else { b.x = Math.max(0, Math.min(JW - 30, Math.round(ox + dx))); b.y = Math.max(0, Math.min(JH - 20, Math.round(oy + dy))); n.style.left = b.x + 'px'; n.style.top = b.y + 'px'; }
@@ -437,78 +939,468 @@ function jorDown(e) {
 function jorFerr() {
   const t = $('#jtools'); if (!t) return;
   const b = jorDados.blocos.find(x => x.id === jorSel), txt = b && b.t !== 'img' && b.t !== 'linha';
-  const add = `<div class="row" style="margin:0 0 8px"><button class="mini" onclick="jorAdd('titulo')">+ Título</button><button class="mini" onclick="jorAdd('texto')">+ Texto</button><label class="mini" style="cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-family:Cinzel,serif;font-size:11px">+ Imagem<input type="file" accept="image/*" style="display:none" onchange="jorImg(this)"></label><button class="mini" onclick="jorAdd('linha')">+ Linha</button><button class="mini pri" onclick="jorSalvar()">Salvar</button><span id="jst" class="dim" style="align-self:center"></span></div>`;
-  const sel = b ? `<div class="card" style="padding:10px">${txt ? `<textarea oninput="jorTxt(this.value)" style="min-height:80px">${esc(b.txt)}</textarea>` : ''}<div class="row" style="margin-top:8px">${txt ? `<button class="mini" onclick="jorTam(-2)">A−</button><button class="mini" onclick="jorTam(2)">A+</button><button class="mini" onclick="jorAl('left')">Esq.</button><button class="mini" onclick="jorAl('center')">Centro</button><button class="mini" onclick="jorAl('justify')">Justif.</button><button class="mini" onclick="jorAl('right')">Dir.</button>` : ''}<button class="mini" onclick="jorExcluir()">Excluir bloco</button></div></div>` : '<p class="dim" style="margin:0 0 8px">Toque num bloco para editar. Arraste para mover; a bolinha vermelha muda o tamanho.</p>';
+  const add = `<div class="row" style="margin:0 0 8px"><button class="mini" onclick="jorAdd('titulo')">+ Título</button><button class="mini" onclick="jorAdd('texto')">+ Texto</button><label class="mini" style="cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-family:Cinzel,serif;font-size:11px">+ Imagem<input type="file" accept="image/*" style="display:none" onchange="jorImg(this)"></label><button class="mini" onclick="jorAdd('linha')">+ Linha</button><button class="mini" id="jundo" onclick="jorDesfazer()" ${jorHist.length ? '' : 'disabled'}>↶ Desfazer</button><button class="mini" id="jredo" onclick="jorRefazer()" ${jorRefaz.length ? '' : 'disabled'}>↷ Refazer</button><button class="mini pri" onclick="jorSalvar()">Salvar</button><span id="jst" class="dim" style="align-self:center"></span></div>`;
+  const sel = b ? `<div class="card" style="padding:10px">${txt ? `<textarea oninput="jorTxt(this.value)" style="min-height:80px">${esc(b.txt)}</textarea>` : ''}<div class="row" style="margin-top:8px">${txt ? `<button class="mini" onclick="jorTam(-2)">A−</button><button class="mini" onclick="jorTam(2)">A+</button><button class="mini" onclick="jorAl('left')">Esq.</button><button class="mini" onclick="jorAl('center')">Centro</button><button class="mini" onclick="jorAl('justify')">Justif.</button><button class="mini" onclick="jorAl('right')">Dir.</button>` : ''}<button class="mini" onclick="jorDuplicar()">Duplicar</button><button class="mini" onclick="jorExcluir()">Excluir bloco</button></div></div>` : '<p class="dim" style="margin:0 0 8px">Toque num bloco para editar. Arraste para mover; a bolinha vermelha muda o tamanho.</p>';
   t.innerHTML = add + sel; jorStatus();
 }
 function jorStatus() { const s = $('#jst'); if (s) s.textContent = jorSujo ? 'Alterações não salvas' : ''; }
-function jorNovo(b) { b.id = jid(); jorDados.blocos.push(b); jorSel = b.id; jorSujo = true; jorDesenhar(); jorFerr(); }
+let jorPg = 0, jorHist = [], jorRefaz = [], jorTxtId = null, jorTxtT = 0;
+const jorCopia = () => JSON.stringify(jorDados.blocos);
+function jorBotoes() { const u = $('#jundo'), r = $('#jredo'); if (u) u.disabled = !jorHist.length; if (r) r.disabled = !jorRefaz.length; }
+function jorSnap() { jorHist.push(jorCopia()); if (jorHist.length > 60) jorHist.shift(); jorRefaz = []; jorBotoes(); }
+function jorPosUndo() { if (!jorDados.blocos.some(b => b.id === jorSel)) jorSel = null; jorTxtId = null; jorSujo = true; jorDesenhar(); jorFerr(); }
+function jorDesfazer() { if (!jorHist.length) return; jorRefaz.push(jorCopia()); jorDados.blocos = JSON.parse(jorHist.pop()); jorPosUndo(); }
+function jorRefazer() { if (!jorRefaz.length) return; jorHist.push(jorCopia()); jorDados.blocos = JSON.parse(jorRefaz.pop()); jorPosUndo(); }
+function jorDuplicar() {
+  const b = jorBloco(); if (!b) return; jorSnap();
+  const c = JSON.parse(JSON.stringify(b)); c.id = jid(); c.x = Math.min(JW - 60, b.x + 24); c.y = Math.min(JH - 40, b.y + 24);
+  jorDados.blocos.push(c); jorSel = c.id; jorSujo = true; jorDesenhar(); jorFerr();
+}
+addEventListener('keydown', e => {
+  if (!jorId || !jorEd || !(e.ctrlKey || e.metaKey)) return;
+  const tg = e.target && e.target.tagName; if (tg === 'TEXTAREA' || tg === 'INPUT') return;
+  const k = String(e.key).toLowerCase();
+  if (k === 'z' && !e.shiftKey) { e.preventDefault(); jorDesfazer(); } else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); jorRefazer(); }
+});
+const jorNPag = () => Math.max(1, ...(jorDados && Array.isArray(jorDados.blocos) ? jorDados.blocos.map(b => (b.p || 0) + 1) : [1]));
+function jorNavDesenhar() {
+  const e = $('#jnav'); if (!e) return;
+  const n = jorNPag(), ed = jorPode() && jorEd;
+  if (jorPg >= n) jorPg = n - 1;
+  if (n < 2 && !ed) { e.innerHTML = ''; return; }
+  e.innerHTML = `<div class="jnav"><button class="mini" onclick="jorIr(jorPg-1)" ${jorPg > 0 ? '' : 'disabled'}>‹ Anterior</button><span class="dim">Página ${jorPg + 1} de ${n}</span><button class="mini" onclick="jorIr(jorPg+1)" ${jorPg < n - 1 ? '' : 'disabled'}>Próxima ›</button>${ed ? `<button class="mini" onclick="jorAddPag()">+ Página</button><button class="mini" onclick="jorDelPag()" ${n > 1 ? '' : 'disabled'}>Excluir página</button>` : ''}</div>`;
+}
+function jorIr(i) { const n = jorNPag(); jorPg = Math.max(0, Math.min(n - 1, i)); jorSel = null; jorDesenhar(); jorFerr(); const w = $('#jnav'); if (w) w.scrollIntoView({ block: 'nearest' }); }
+function jorAddPag() {
+  jorSnap();
+  const n = jorNPag(), dd = jorTab === 'diarios';
+  jorPg = n; jorSel = null;
+  (dd ? [{ t: 'texto', x: 60, y: 60, w: 680, txt: 'Continue a história aqui…', s: 24, a: 'left' }]
+      : [{ t: 'titulo', x: 40, y: 40, w: 720, txt: 'CONTINUAÇÃO', s: 30, a: 'center' }, { t: 'linha', x: 40, y: 100, w: 720 }, { t: 'texto', x: 40, y: 120, w: 350, txt: 'Escreva aqui…', s: 17, a: 'justify' }, { t: 'texto', x: 410, y: 120, w: 350, txt: 'Continue em outra coluna…', s: 17, a: 'justify' }]
+  ).forEach(b => { b.id = jid(); b.p = n; jorDados.blocos.push(b); });
+  jorSujo = true; jorDesenhar(); jorFerr();
+}
+function jorDelPag() {
+  const n = jorNPag(); if (n < 2 || !confirm(`Excluir a página ${jorPg + 1} e tudo que está nela?`)) return;
+  jorSnap(); jorDados.blocos = jorDados.blocos.filter(b => (b.p || 0) !== jorPg);
+  jorDados.blocos.forEach(b => { if ((b.p || 0) > jorPg) b.p = b.p - 1; });
+  jorPg = Math.max(0, jorPg - 1); jorSel = null; jorSujo = true; jorDesenhar(); jorFerr();
+}
+function jorNovo(b) { jorSnap(); b.id = jid(); if (jorPg) b.p = jorPg; jorDados.blocos.push(b); jorSel = b.id; jorSujo = true; jorDesenhar(); jorFerr(); }
 function jorAdd(t) { jorNovo(t === 'titulo' ? { t, x: 40, y: 320, w: 720, txt: 'NOVA MANCHETE', s: 30, a: 'center' } : t === 'linha' ? { t, x: 40, y: 320, w: 720 } : { t, x: 40, y: 320, w: 350, txt: 'Escreva aqui…', s: jorTab === 'diarios' ? 24 : 17, a: 'justify' }); }
 function jorImg(inp) {
   const f = inp.files[0]; if (!f) return; const rd = new FileReader();
-  rd.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 800 / im.width), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); jorNovo({ t: 'img', x: 40, y: 320, w: 350, h: Math.round(350 * c.height / c.width), src: c.toDataURL('image/jpeg', 0.7) }); }; im.src = rd.result; };
+  rd.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 800 / im.width), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); subirImg(c.toDataURL('image/jpeg', 0.7), pastaJor()).then(src => jorNovo({ t: 'img', x: 40, y: 320, w: 350, h: Math.round(350 * c.height / c.width), src })); }; im.src = rd.result; };
   rd.readAsDataURL(f);
 }
 const jorBloco = () => jorDados.blocos.find(x => x.id === jorSel);
-function jorTxt(v) { const b = jorBloco(); if (b) { b.txt = v; jorSujo = true; jorDesenhar(); jorStatus(); } }
-function jorTam(d) { const b = jorBloco(); if (b) { b.s = Math.max(8, Math.min(120, (b.s || 16) + d)); jorSujo = true; jorDesenhar(); jorStatus(); } }
-function jorAl(a) { const b = jorBloco(); if (b) { b.a = a; jorSujo = true; jorDesenhar(); jorStatus(); } }
-function jorExcluir() { jorDados.blocos = jorDados.blocos.filter(x => x.id !== jorSel); jorSel = null; jorSujo = true; jorDesenhar(); jorFerr(); }
+function jorTxt(v) { const b = jorBloco(); if (b) { if (jorTxtId !== b.id || Date.now() - jorTxtT > 1500) jorSnap(); jorTxtId = b.id; jorTxtT = Date.now(); b.txt = v; jorSujo = true; jorDesenhar(); jorStatus(); } }
+function jorTam(d) { const b = jorBloco(); if (b) { jorSnap(); b.s = Math.max(8, Math.min(120, (b.s || 16) + d)); jorSujo = true; jorDesenhar(); jorStatus(); } }
+function jorAl(a) { const b = jorBloco(); if (b) { jorSnap(); b.a = a; jorSujo = true; jorDesenhar(); jorStatus(); } }
+function jorExcluir() { if (!jorBloco()) return; jorSnap(); jorDados.blocos = jorDados.blocos.filter(x => x.id !== jorSel); jorSel = null; jorSujo = true; jorDesenhar(); jorFerr(); }
 async function jorSalvar() { const r = await sb.from(jorTab).update({ blocos: jorDados.blocos }).eq('id', jorId); if (r.error) return aviso(r.error.message); jorSujo = false; jorStatus(); aviso('Edição salva.'); }
 async function pubJornal(v) { if (jorSujo) await jorSalvar(); await q(sb.from(jorTab).update({ publicado: v }).eq('id', jorId)); app(); }
 async function delJornal() { if (confirm('Excluir esta edição?')) { await q(sb.from(jorTab).delete().eq('id', jorId)); jorId = null; app(); } }
 addEventListener('beforeunload', e => { if (jorSujo) { e.preventDefault(); e.returnValue = ''; } });
 
-let npcSel = null;
+let npcSel = null, npcQ = '', npcG = '', npcV = '';
+const norm = x => String(x || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function npcPassa(x) {
+  const q = norm(npcQ).split(/\s+/).filter(Boolean), t = norm([x.nome, x.titulo, x.local, x.grupo].join(' '));
+  return q.every(w => t.includes(w)) && (!npcG || x.grupo === npcG) && (!npcV || (npcV === 'v' ? x.visivel : !x.visivel));
+}
+function npcFiltrar() {
+  npcQ = $('#npcq').value; npcG = $('#npcg') ? $('#npcg').value : ''; npcV = $('#npcv') ? $('#npcv').value : '';
+  const L = window.__npcs || []; let n = 0;
+  document.querySelectorAll('.npc').forEach(el => { const x = L.find(y => String(y.id) === el.dataset.id), ok = !!x && npcPassa(x); el.style.display = ok ? '' : 'none'; if (ok) n++; });
+  const c = $('#npcn'); if (c) c.textContent = n + ' de ' + L.length;
+  const v = $('#npcvazio'); if (v) v.style.display = n ? 'none' : '';
+}
+function npcLimpar() { npcQ = ''; npcG = ''; npcV = ''; app(); }
 async function vNpcs() {
   if (npcSel) return vNpc();
-  const d = await q(sb.from('npcs').select('id,nome,titulo,grupo,retrato,visivel').order('nome')) || [];
+  if (npcTeia) return vTeia();
+  const d = await q(sb.from('npcs').select('id,nome,titulo,local,grupo,retrato,visivel').order('nome')) || [];
+  window.__npcs = d;
+  const grupos = [...new Set(d.map(x => x.grupo).filter(Boolean))].sort(), nv = d.filter(npcPassa).length;
+  const barra = d.length >= 6 ? `<div class="npcbar"><input id="npcq" type="search" placeholder="Buscar por nome, título ou local…" value="${esc(npcQ)}" oninput="npcFiltrar()" aria-label="Buscar personagens"><select id="npcg" onchange="npcFiltrar()" aria-label="Filtrar por grupo"><option value="">Todos os grupos</option>${grupos.map(g => `<option ${g === npcG ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select>${mestre() ? `<select id="npcv" onchange="npcFiltrar()" aria-label="Filtrar por visibilidade"><option value="">Visíveis e ocultos</option><option value="v" ${npcV === 'v' ? 'selected' : ''}>Só visíveis</option><option value="o" ${npcV === 'o' ? 'selected' : ''}>Só ocultos</option></select>` : ''}<span class="dim" id="npcn">${nv} de ${d.length}</span><button class="mini" onclick="npcLimpar()">Limpar</button></div>` : '';
   const form = mestre() ? `<form class="card" onsubmit="novoNpc(event)"><h3>Novo NPC</h3><input name="nome" required placeholder="Nome"><input name="titulo" placeholder="Título ou função (ex: Ferreiro de Carvahall)"><div class="row" style="margin:0"><input name="local" placeholder="Local" style="flex:1;min-width:140px"><select name="grupo" style="width:auto"><option>Aliado</option><option>Neutro</option><option>Inimigo</option><option>Desconhecido</option></select></div><button class="pri">Criar NPC</button></form>` : '';
-  return `<h2>Personagens e NPCs</h2>${form}<div class="npcs">` + (d.length ? d.map(x => `<div class="npc" onclick="abrirNpc(${x.id})"><div class="foto">${x.retrato ? `<img src="${esc(x.retrato)}" alt="">` : '<span>?</span>'}</div><b>${esc(x.nome)}</b><div class="dim">${esc(x.titulo)}</div>${mestre() && !x.visivel ? '<span class="tag" style="margin:6px 0 0;display:inline-block">Oculto</span>' : ''}</div>`).join('') : '<p class="dim">Nenhum personagem conhecido ainda.</p>') + '</div>';
+  return `<h2>Personagens e NPCs</h2><button class="mini" onclick="npcTeia=true;app()" style="margin-bottom:12px">Ver a teia de relações</button>${form}${barra}<div class="npcs">` + (d.length ? d.map(x => `<div class="npc" data-id="${x.id}" ${npcPassa(x) ? '' : 'style="display:none"'} onclick="abrirNpc(${x.id})"><div class="foto">${x.retrato ? `<img src="${esc(x.retrato)}" alt="">` : '<span>?</span>'}</div><b>${esc(x.nome)}</b><div class="dim">${esc(x.titulo)}</div>${x.grupo ? `<span class="gr g-${norm(x.grupo)}">${esc(x.grupo)}</span>` : ''}${mestre() && !x.visivel ? '<span class="tag" style="margin:6px 0 0;display:inline-block">Oculto</span>' : ''}</div>`).join('') : '<p class="dim">Nenhum personagem conhecido ainda.</p>') + '</div>' + (d.length ? `<p class="dim" id="npcvazio" style="${nv ? 'display:none' : ''}">Nenhum personagem encontrado. Tente outra palavra ou toque em Limpar.</p>` : '');
 }
+// ---------- Menções (@Nome vira link) ----------
+let MEN = { t: 0, chaves: [], itens: [] };
+const MEN_T = { npc: 'Personagem', lugar: 'Lugar', faccao: 'Facção', best: 'Bestiário' }, MEN_P = { npc: 0, lugar: 1, faccao: 2, best: 3 };
+async function menCarregar(forcar) {
+  if (!forcar && Date.now() - MEN.t < 20000) return; MEN.t = Date.now();
+  const g = (t, c) => Promise.resolve(sb.from(t).select(c)).then(r => (r && r.data) || [], () => []);
+  const [npcs, lugares, faccoes, best] = await Promise.all([g('npcs', 'id,nome'), g('lugares', 'id,nome'), g('faccoes', 'id,nome'), g('bestiario', 'slug,nome')]);
+  const itens = [].concat(npcs.map(x => ({ tipo: 'npc', id: String(x.id), nome: x.nome })), lugares.map(x => ({ tipo: 'lugar', id: String(x.id), nome: x.nome })), faccoes.map(x => ({ tipo: 'faccao', id: String(x.id), nome: x.nome })), best.map(x => ({ tipo: 'best', id: x.slug, nome: x.nome }))).filter(x => x.nome);
+  const PAL = /^(o|a|os|as|um|uma|de|do|da|dos|das)$/;
+  const mapa = {}, exato = {};
+  const add = (k, it, ex) => { if (k.length < 3) return; (mapa[k] = mapa[k] || []).push(it); if (ex) (exato[k] = exato[k] || []).push(it); };
+  itens.forEach(it => {
+    const n = it.nome.trim(), full = norm(n); it.aliases = [];
+    add(full, it, true);
+    const antes = n.split(/\s+[—-]\s+|,\s*/)[0].trim(); if (antes && norm(antes) !== full) add(norm(antes), it, false);
+    const sem = n.replace(/^(o|a|os|as)\s+/i, '').trim(); if (sem && norm(sem) !== full) add(norm(sem), it, false);
+    const p1 = antes.split(/\s+/)[0]; if (p1 && !PAL.test(norm(p1)) && norm(p1) !== full && norm(p1) !== norm(antes)) add(norm(p1), it, false);
+    const sem1 = sem.split(/\s+[—-]\s+|,\s*/)[0].trim().split(/\s+/)[0]; if (sem1 && !PAL.test(norm(sem1)) && norm(sem1) !== full) add(norm(sem1), it, false);
+  });
+  const chaves = [];
+  Object.keys(mapa).forEach(k => {
+    const lista = mapa[k], ex = exato[k] || [];
+    let alvo = null;
+    if (ex.length) alvo = ex.slice().sort((a, b) => MEN_P[a.tipo] - MEN_P[b.tipo])[0];
+    else { const u = [...new Set(lista.map(x => x.tipo + ':' + x.id))]; if (u.length === 1) alvo = lista[0]; }
+    if (alvo) chaves.push({ k, tipo: alvo.tipo, id: alvo.id, it: alvo });
+  });
+  chaves.sort((a, b) => b.k.length - a.k.length);
+  // o que inserir no autocompletar: o apelido mais curto que leva a esta mesma entrada
+  itens.forEach(it => { const meus = chaves.filter(c => c.it === it).map(c => c.k); const raw = [it.nome.trim()]; it.ins = null; const cand = [it.nome.split(/\s+[—-]\s+|,\s*/)[0].trim(), it.nome.replace(/^(o|a|os|as)\s+/i, '').trim(), it.nome.trim()]; for (const c of cand) { const nk = norm(c); const h = chaves.find(x => x.k === nk); if (h && h.it === it) { it.ins = c; break; } } });
+  MEN = { t: Date.now(), chaves, itens: itens.filter(x => x.ins) };
+}
+function men(raw) {
+  raw = String(raw == null ? '' : raw);
+  if (!MEN.chaves.length || raw.indexOf('@') < 0) return esc(raw);
+  let nrm = '', ini = [0]; const idx = [];
+  for (let i = 0; i < raw.length; i++) { const c = norm(raw[i]); for (let j = 0; j < c.length; j++) { nrm += c[j]; idx.push(i); } ini.push(nrm.length); }
+  let out = '', pos = 0;
+  for (let i = 0; i < raw.length; i++) {
+    if (raw[i] !== '@' || (i > 0 && /[A-Za-zÀ-ÿ0-9]/.test(raw[i - 1]))) continue;
+    const a = ini[i + 1]; let ach = null;
+    for (const c of MEN.chaves) { if (nrm.startsWith(c.k, a) && !/[a-z0-9]/.test(nrm[a + c.k.length] || '')) { ach = c; break; } }
+    if (!ach) continue;
+    const fim = idx[a + ach.k.length - 1] + 1;
+    out += esc(raw.slice(pos, i)) + `<a class="men" onclick="menIr('${ach.tipo}','${esc(ach.id)}')" title="${MEN_T[ach.tipo]}">${esc(raw.slice(i + 1, fim))}</a>`;
+    pos = fim; i = fim - 1;
+  }
+  return out + esc(raw.slice(pos));
+}
+function menIr(t, id) {
+  if (t === 'npc') ir('npcs', () => { npcSel = +id; }); else if (t === 'lugar') ir('mapa', () => { mapaSel = +id; }); else if (t === 'faccao') ir('faccoes', () => { facSel = +id; }); else ir('bestiario', () => { bestSel = id; });
+  window.scrollTo(0, 0);
+}
+// autocompletar: ao digitar @ num campo de texto, sugere nomes
+function menFechar() { const e = document.getElementById('menbox'); if (e) e.remove(); }
+let menAlvo = null, menSug = [];
+function menEscolher(i) {
+  const el = menAlvo, it = menSug[i]; if (!el || !it) return;
+  const pos = el.selectionStart, antes = el.value.slice(0, pos), m = /(^|[\s(])@([^\s@]{0,24})$/.exec(antes); if (!m) { menFechar(); return; }
+  const ate = antes.length - m[2].length - 1, novo = el.value.slice(0, ate) + '@' + it.ins + ' ' + el.value.slice(pos);
+  el.value = novo; const c = ate + 1 + it.ins.length + 1; el.setSelectionRange(c, c); menFechar();
+  el.dispatchEvent(new Event('input', { bubbles: true })); el.focus();
+}
+document.addEventListener('input', e => {
+  const el = e.target; if (!el || !el.tagName) return;
+  const ehTexto = el.tagName === 'TEXTAREA' || (el.tagName === 'INPUT' && (!el.type || el.type === 'text'));
+  if (!ehTexto || !MEN.itens.length || typeof el.selectionStart !== 'number') { menFechar(); return; }
+  const antes = el.value.slice(0, el.selectionStart), m = /(^|[\s(])@([^\s@]{0,24})$/.exec(antes);
+  if (!m) { menFechar(); return; }
+  const q = norm(m[2]);
+  menSug = MEN.itens.map(it => ({ it, n: norm(it.nome) })).filter(x => !q || x.n.includes(q)).sort((a, b) => (b.n.startsWith(q) - a.n.startsWith(q)) || (MEN_P[a.it.tipo] - MEN_P[b.it.tipo]) || a.n.length - b.n.length).slice(0, 6).map(x => x.it);
+  if (!menSug.length) { menFechar(); return; }
+  menAlvo = el; menFechar();
+  const r = el.getBoundingClientRect(), box = document.createElement('div'); box.id = 'menbox'; box.style.top = Math.round(r.bottom + 4) + 'px'; box.style.left = Math.round(Math.max(8, r.left)) + 'px';
+  box.innerHTML = menSug.map((it, i) => `<div class="menit" role="button" tabindex="0" onpointerdown="event.preventDefault();menEscolher(${i})">${esc(it.nome)} <small>${MEN_T[it.tipo]}</small></div>`).join('');
+  document.body.appendChild(box);
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') menFechar(); });
+document.addEventListener('focusout', () => setTimeout(menFechar, 200));
+
+// ---------- Bestiário ----------
+let bestTab = 'familias', bestSel = null, bestQ = '', bestFam = '';
+const BEST_T = { familia: 'Família', criatura: 'Criatura', material: 'Material' };
+const BEST_RAR = ['', 'Comum', 'Incomum', 'Raro', 'Lendário'], BEST_COR = ['#8a8372', '#9a9a9a', '#5fbf6a', '#4c9aff', '#c9a55c'];
+const bestIni = n => esc(String(n || '?').trim().charAt(0).toUpperCase());
+const okw = async p => { const r = await p; if (r.error) { aviso(r.error.message); return false; } return true; };
+function bestCard(x, m, extra) {
+  return `<div class="card bcard cap" data-t="${esc(norm(x.nome + ' ' + (x.subtitulo || '')))}" onclick="bestAbrir('${esc(x.slug)}')"><div class="bimg">${x.retrato ? `<img src="${esc(x.retrato)}" alt="" loading="lazy">` : bestIni(x.nome)}</div><div class="bcorpo"><b>${esc(x.nome)}</b>${x.subtitulo ? `<div class="dim">${esc(x.subtitulo)}</div>` : ''}${extra || ''}${m && !x.visivel ? '<span class="tag">Oculta</span>' : ''}</div></div>`;
+}
+function bestFiltrar() {
+  bestQ = $('#bestq').value; const q = norm(bestQ).split(/\s+/).filter(Boolean); let n = 0;
+  document.querySelectorAll('.bcard').forEach(el => { const ok = q.every(w => (el.dataset.t || '').includes(w)); el.style.display = ok ? '' : 'none'; if (ok) n++; });
+  const c = $('#bestn'); if (c) c.textContent = n;
+}
+const BEST_HINT = '<div class="card"><b>Bestiário</b><p class="dim" style="margin:6px 0 0">Para usar o bestiário, rode o arquivo <b>etapa-bestiario.sql</b> no Supabase (SQL Editor &gt; New query &gt; Run) e recarregue o site.</p></div>';
+const bestImportBtn = txt => `<input type="file" id="bestarq" accept="application/json,.json" style="display:none" onchange="bestImportar(this)"><button class="mini" onclick="document.getElementById('bestarq').click()">${txt}</button>`;
+async function vBestiario() {
+  if (bestSel) return vBestEntrada();
+  const m = mestre();
+  const r = await sb.from('bestiario').select('id,slug,tipo,familia,nome,subtitulo,terror,raridade,ordem,visivel,retrato').order('ordem');
+  if (r.error) return '<h2>Bestiário</h2>' + (m ? BEST_HINT : '<p class="dim">O bestiário ainda não está disponível.</p>');
+  const L = r.data || [];
+  if (!L.length) return '<h2>Bestiário</h2>' + (m ? `<div class="card"><h3>Importar o bestiário</h3><p class="dim">O bestiário ainda está vazio. Escolha o arquivo <b>bestiario.json</b> (ele não vai para o GitHub, para os jogadores não lerem os segredos). São 35 famílias, 253 criaturas e 33 materiais, com história de cada um, tudo <b>oculto</b> até você revelar.</p>${bestImportBtn('Escolher bestiario.json')}</div>` : '<p class="dim">Você ainda não conhece nenhuma criatura de Alagaësia.</p>');
+  const fam = L.filter(x => x.tipo === 'familia'), cri = L.filter(x => x.tipo === 'criatura'), mat = L.filter(x => x.tipo === 'material');
+  const q = norm(bestQ).split(/\s+/).filter(Boolean), passa = x => q.every(w => norm(x.nome + ' ' + (x.subtitulo || '')).includes(w));
+  const tabs = [['familias', 'Famílias', fam.length], ['criaturas', 'Criaturas', cri.length], ['materiais', 'Materiais', mat.length]];
+  let itens, cards;
+  if (bestTab === 'familias') { itens = fam; cards = x => bestCard(x, m, `<div class="dim">${m ? cri.filter(c => c.familia === x.slug && c.visivel).length + ' de ' + cri.filter(c => c.familia === x.slug).length + ' reveladas' : cri.filter(c => c.familia === x.slug).length + ' conhecida(s)'}</div>`); }
+  else if (bestTab === 'criaturas') { itens = cri.filter(x => !bestFam || x.familia === bestFam); cards = x => bestCard(x, m, x.terror && m ? `<span class="tag">Terror ${x.terror}</span>` : ''); }
+  else { itens = mat; cards = x => bestCard(x, m, `<span class="tag" style="color:${BEST_COR[x.raridade]};border-color:${BEST_COR[x.raridade]}">${BEST_RAR[x.raridade] || ''}</span>`); }
+  const nPass = itens.filter(passa).length;
+  const selFam = bestTab === 'criaturas' ? `<select onchange="bestFam=this.value;app()" aria-label="Filtrar por família"><option value="">Todas as famílias</option>${fam.map(f => `<option value="${esc(f.slug)}" ${bestFam === f.slug ? 'selected' : ''}>${esc(f.nome)}</option>`).join('')}</select>` : '';
+  const conhecidas = cri.filter(x => x.visivel).length;
+  const nova = !m ? '' : `<form class="card" onsubmit="bestNova(event)" style="display:grid;gap:8px"><h3>Nova entrada (sua)</h3><div class="row" style="margin:0"><select name="tipo" aria-label="Tipo"><option value="criatura">Criatura</option><option value="familia">Família</option><option value="material">Material</option></select><select name="familia" aria-label="Família (para criaturas)"><option value="">Sem família</option>${fam.map(f => `<option value="${esc(f.slug)}">${esc(f.nome)}</option>`).join('')}</select></div><input name="nome" required maxlength="120" placeholder="Nome"><input name="subtitulo" placeholder="Subtítulo (opcional)"><textarea name="historia" placeholder="História"></textarea><button class="mini pri">Criar (começa oculta)</button></form>`;
+  return `<h2>Bestiário</h2><p class="dim" style="margin:0 0 10px">${m ? 'Tudo começa oculto. Revele uma entrada, um fato ou uma foto por vez.' : `Você já conhece ${conhecidas} criatura${conhecidas === 1 ? '' : 's'} de Alagaësia.`}</p>
+  <div class="row">${tabs.map(([k, n, c]) => `<button class="mini ${bestTab === k ? 'on' : ''}" onclick="bestTab='${k}';bestFam='';app()">${n} (${c})</button>`).join('')}</div>
+  <div class="npcbar"><input id="bestq" type="search" placeholder="Buscar…" value="${esc(bestQ)}" oninput="bestFiltrar()" aria-label="Buscar no bestiário">${selFam}<span class="dim"><span id="bestn">${nPass}</span> aparecendo</span></div>
+  <div class="bgrid">${itens.map(x => passa(x) ? cards(x) : cards(x).replace('class="card bcard cap"', 'class="card bcard cap" style="display:none"')).join('') || '<p class="dim">Nada aqui ainda.</p>'}</div>${m ? `${nova}<div class="row">${bestImportBtn('Importar / completar (bestiario.json)')}</div>` : ''}`;
+}
+async function vBestEntrada() {
+  const m = mestre();
+  const r = await sb.from('bestiario').select('*').eq('slug', bestSel).maybeSingle();
+  if (r.error || !r.data) { bestSel = null; return vBestiario(); }
+  const x = r.data; ED.b = x;
+  const [fr, pr] = await Promise.all([sb.from('bestiario_fatos').select('*').eq('entrada_id', x.id).order('ordem'), sb.from('bestiario_fotos').select('*').eq('entrada_id', x.id).order('id')]);
+  const fatos = fr.data || [], fotos = pr.data || []; ED.bf = Object.fromEntries(fotos.map(f => [f.id, f])); ED.bt = Object.fromEntries(fatos.map(f => [f.id, f]));
+  let famE = null, famFatos = [], irmaos = [], filhos = [];
+  if (x.tipo === 'criatura' && x.familia) {
+    famE = (await sb.from('bestiario').select('id,slug,nome,visivel').eq('slug', x.familia).maybeSingle()).data;
+    if (famE) famFatos = (await sb.from('bestiario_fatos').select('*').eq('entrada_id', famE.id).order('ordem')).data || [];
+    irmaos = ((await sb.from('bestiario').select('id,slug,nome,visivel').eq('familia', x.familia).order('ordem')).data || []).filter(y => y.id !== x.id);
+  }
+  if (x.tipo === 'familia') filhos = (await sb.from('bestiario').select('id,slug,tipo,familia,nome,subtitulo,terror,visivel,retrato,ordem').eq('familia', x.slug).order('ordem')).data || [];
+  const terrorTag = x.terror && (m || fatos.some(f => f.rotulo === 'Terror')) ? `<span class="tag">Terror ${x.terror}</span>` : '';
+  const rarTag = x.tipo === 'material' && x.raridade ? `<span class="tag" style="color:${BEST_COR[x.raridade]};border-color:${BEST_COR[x.raridade]}">${BEST_RAR[x.raridade]}</span>` : '';
+  const hero = `<div class="bhero"><div class="bimg big">${x.retrato ? `<img src="${esc(x.retrato)}" alt="${esc(x.nome)}" onclick="bestFoto(this.src,'')">` : bestIni(x.nome)}</div><div><h2 style="margin:0">${esc(x.nome)}</h2>${x.subtitulo ? `<div class="dim">${esc(x.subtitulo)}</div>` : ''}<span class="tag">${BEST_T[x.tipo]}</span>${rarTag}${terrorTag}${m && !x.visivel ? '<span class="tag">Oculta</span>' : ''}${famE ? `<div style="margin-top:8px">Da família <a style="color:var(--gold);cursor:pointer;text-decoration:underline" onclick="bestAbrir('${esc(famE.slug)}')">${esc(famE.nome)}</a></div>` : ''}</div></div>`;
+  const ctrl = !m ? '' : `<div class="card"><h3>Mestre</h3><div class="row" style="margin:0"><button class="mini ${x.visivel ? 'on' : ''}" onclick="bestVis(${!x.visivel})">${x.visivel ? 'Ocultar dos jogadores' : 'Mostrar aos jogadores'}</button><button class="mini" onclick="bestEd()">Editar</button><button class="mini" onclick="document.getElementById('bestret').click()">${x.retrato ? 'Trocar retrato' : 'Enviar retrato'}</button>${x.retrato ? '<button class="mini" onclick="bestRetratoDel()">Remover retrato</button>' : ''}<button class="mini" onclick="bestRevTudo()">Revelar tudo desta entrada</button>${x.tipo === 'familia' ? '<button class="mini" onclick="bestRevFamilia()">Revelar a família e todas as criaturas</button>' : ''}<button class="mini" onclick="bestDel()">Excluir</button></div><input type="file" id="bestret" accept="image/*" style="display:none" onchange="bestRetrato(this)"></div>`;
+  const fatoHtml = (f, dono) => `<div class="card bfato"><b>${esc(f.rotulo)}</b>${m && !f.revelado ? ' <span class="tag">Oculto</span>' : ''}<div class="txt">${men(f.txt)}</div>${m && dono ? `<div class="row"><button class="mini" onclick="bestFato(${f.id},${!f.revelado})">${f.revelado ? 'Ocultar' : 'Revelar'}</button><button class="mini" onclick="bestFatoEd(${f.id})">Editar</button><button class="mini" onclick="bestFatoDel(${f.id})">Excluir</button></div>` : ''}</div>`;
+  const fatosHtml = fatos.length ? fatos.map(f => fatoHtml(f, true)).join('') : `<p class="dim">${m ? 'Nenhum fato cadastrado.' : 'Você ainda sabe pouco além do que se conta por aí.'}</p>`;
+  const addFato = !m ? '' : `<form class="card" onsubmit="bestFatoNovo(event)" style="display:grid;gap:8px"><h3>Novo fato</h3><input name="rotulo" required maxlength="40" placeholder="Rótulo (ex.: Fraqueza)"><textarea name="txt" required placeholder="O que o grupo descobre"></textarea><button class="mini pri">Adicionar (começa oculto)</button></form>`;
+  const galeria = fotos.length ? `<div class="bgal">${fotos.map(f => `<figure class="bfoto"><img src="${esc(f.url)}" alt="${esc(f.legenda || x.nome)}" loading="lazy" onclick="bestFoto(this.src,this.alt)">${f.legenda ? `<figcaption>${esc(f.legenda)}</figcaption>` : ''}${m ? `<div class="row">${!f.revelada ? '<span class="tag">Oculta</span>' : ''}<button class="mini" onclick="bestFotoVis(${f.id},${!f.revelada})">${f.revelada ? 'Ocultar' : 'Revelar'}</button><button class="mini" onclick="bestFotoDel(${f.id})">Excluir</button></div>` : ''}</figure>`).join('')}</div>` : (m ? '<p class="dim">Nenhuma foto ainda.</p>' : '');
+  const addFoto = !m ? '' : `<form class="card" onsubmit="bestFotoAdd(event)" style="display:grid;gap:8px"><h3>Nova foto</h3><input name="arq" type="file" accept="image/*" required><input name="legenda" maxlength="120" placeholder="Legenda (opcional)"><button class="mini pri">Adicionar foto (começa oculta)</button></form>`;
+  const famSec = famFatos.length ? `<h3 class="sub">Sobre a família</h3>${famFatos.map(f => fatoHtml(f, false)).join('')}` : '';
+  const lista = (arr, titulo) => arr.length ? `<h3 class="sub">${titulo}</h3><div class="bgrid">${arr.map(y => bestCard(y, m, '')).join('')}</div>` : '';
+  const irm = irmaos.length ? `<h3 class="sub">Outras da mesma família</h3><div class="chips" style="display:flex;flex-wrap:wrap;gap:8px">${irmaos.map(y => `<a class="tag" style="cursor:pointer" onclick="bestAbrir('${esc(y.slug)}')">${esc(y.nome)}${m && !y.visivel ? ' (oculta)' : ''}</a>`).join('')}</div>` : '';
+  return `<button class="mini" onclick="bestVolta()">← Bestiário</button>${hero}${ctrl}${x.historia ? `<h3 class="sub">A história</h3><div class="txt">${men(x.historia)}</div>` : ''}<h3 class="sub">O que se sabe</h3>${fatosHtml}${addFato}${famSec}<h3 class="sub">Fotos e retratos</h3>${galeria}${addFoto}${lista(filhos, 'Criaturas desta família')}${irm}`;
+}
+function bestAbrir(sl) { bestSel = sl; app(); window.scrollTo(0, 0); }
+function bestVolta() { bestSel = null; app(); }
+async function bestVis(v) { if (await okw(sb.from('bestiario').update({ visivel: v }).eq('id', ED.b.id))) app(); }
+async function bestRevTudo() {
+  const id = ED.b.id;
+  if (await okw(sb.from('bestiario').update({ visivel: true }).eq('id', id)) && await okw(sb.from('bestiario_fatos').update({ revelado: true }).eq('entrada_id', id)) && await okw(sb.from('bestiario_fotos').update({ revelada: true }).eq('entrada_id', id))) app();
+}
+async function bestRevFamilia() {
+  if (!confirm('Mostrar esta família e todas as criaturas dela aos jogadores? Os fatos continuam ocultos até você revelar um a um.')) return;
+  if (await okw(sb.from('bestiario').update({ visivel: true }).eq('id', ED.b.id)) && await okw(sb.from('bestiario').update({ visivel: true }).eq('familia', ED.b.slug))) app();
+}
+function bestEd() {
+  const x = ED.b; if (!x) return;
+  const cp = [{ k: 'nome', rot: 'Nome', val: x.nome, req: 1 }, { k: 'subtitulo', rot: 'Subtítulo', val: x.subtitulo }, { k: 'historia', rot: 'História', tipo: 'area', val: x.historia }, { k: 'terror', rot: 'Terror (0 a 3)', tipo: 'num', min: 0, val: x.terror }];
+  if (x.tipo === 'material') cp.push({ k: 'raridade', rot: 'Raridade (1 comum a 4 lendário)', tipo: 'num', min: 0, val: x.raridade });
+  editor('Editar ' + BEST_T[x.tipo].toLowerCase(), cp, v => okw(sb.from('bestiario').update({ nome: v.nome, subtitulo: v.subtitulo || null, historia: v.historia || null, terror: Math.min(3, v.terror), raridade: x.tipo === 'material' ? Math.min(4, v.raridade) : x.raridade }).eq('id', x.id)));
+}
+async function bestDel() { if (!confirm('Excluir esta entrada, os fatos e as fotos dela?')) return; const x = ED.b; (await sb.from('bestiario_fotos').select('url').eq('entrada_id', x.id)).data?.forEach(f => apagarImg(f.url)); if (x.retrato) apagarImg(x.retrato); if (await okw(sb.from('bestiario').delete().eq('id', x.id))) { bestSel = null; app(); } }
+async function bestRetrato(input) {
+  const f = input.files && input.files[0]; if (!f) return; const x = ED.b;
+  try { const url = await subirImg(await comprimir(f, 800), 'bestiario'); if (await okw(sb.from('bestiario').update({ retrato: url }).eq('id', x.id))) { if (x.retrato && x.retrato !== url) apagarImg(x.retrato); app(); } } catch (e) { aviso(e.message || 'Não consegui enviar a imagem.'); }
+}
+async function bestRetratoDel() { const x = ED.b; if (await okw(sb.from('bestiario').update({ retrato: null }).eq('id', x.id))) { if (x.retrato) apagarImg(x.retrato); app(); } }
+async function bestFato(id, v) { if (await okw(sb.from('bestiario_fatos').update({ revelado: v }).eq('id', id))) app(); }
+function bestFatoEd(id) { const f = ED.bt[id]; if (!f) return; editor('Editar fato', [{ k: 'rotulo', rot: 'Rótulo', val: f.rotulo, req: 1 }, { k: 'txt', rot: 'Texto', tipo: 'area', val: f.txt, req: 1 }], v => okw(sb.from('bestiario_fatos').update({ rotulo: v.rotulo, txt: v.txt }).eq('id', id))); }
+async function bestFatoDel(id) { if (!confirm('Apagar este fato?')) return; if (await okw(sb.from('bestiario_fatos').delete().eq('id', id))) app(); }
+async function bestFatoNovo(e) {
+  e.preventDefault(); const f = new FormData(e.target), ordem = Math.max(0, ...Object.values(ED.bt || {}).map(y => y.ordem)) + 1;
+  if (await okw(sb.from('bestiario_fatos').insert({ entrada_id: ED.b.id, rotulo: (f.get('rotulo') || '').trim(), txt: (f.get('txt') || '').trim(), ordem }))) app();
+}
+async function bestFotoAdd(e) {
+  e.preventDefault(); const f = new FormData(e.target), arq = f.get('arq'); if (!arq || !arq.size) { aviso('Escolha uma imagem.'); return; }
+  try { const url = await subirImg(await comprimir(arq, 1200), 'bestiario'); if (await okw(sb.from('bestiario_fotos').insert({ entrada_id: ED.b.id, url, legenda: (f.get('legenda') || '').trim() || null }))) app(); } catch (err) { aviso(err.message || 'Não consegui enviar a imagem.'); }
+}
+async function bestFotoVis(id, v) { if (await okw(sb.from('bestiario_fotos').update({ revelada: v }).eq('id', id))) app(); }
+async function bestFotoDel(id) { if (!confirm('Apagar esta foto?')) return; const f = ED.bf[id]; if (await okw(sb.from('bestiario_fotos').delete().eq('id', id))) { if (f) apagarImg(f.url); app(); } }
+function bestFoto(url, legenda) {
+  fecharEd(); const o = document.createElement('div'); o.id = 'edov'; o.className = 'edov';
+  o.innerHTML = `<div class="bbox" style="text-align:center"><img src="${esc(url)}" alt="${esc(legenda)}" style="max-width:100%;max-height:70vh;border-radius:8px">${legenda ? `<div class="dim">${esc(legenda)}</div>` : ''}<button class="mini" id="bestfechar">Fechar</button></div>`;
+  document.body.appendChild(o); o.addEventListener('mousedown', e => { if (e.target === o) fecharEd(); }); $('#bestfechar').onclick = fecharEd; document.addEventListener('keydown', edEsc);
+}
+async function bestNova(e) {
+  e.preventDefault(); const f = new FormData(e.target), nome = (f.get('nome') || '').trim(), base = norm(nome).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'entrada';
+  const tipo = f.get('tipo'), fam = tipo === 'criatura' ? (f.get('familia') || null) : null;
+  const r = await sb.from('bestiario').insert({ slug: base + '-' + nomeUnico().slice(0, 6), tipo, familia: fam, nome, subtitulo: (f.get('subtitulo') || '').trim() || null, historia: (f.get('historia') || '').trim() || null, ordem: 100000 + Date.now() % 100000 }).select('slug');
+  if (r.error) { aviso(r.error.message); return; } if (r.data && r.data[0]) bestSel = r.data[0].slug; app();
+}
+async function bestImportar(input) {
+  const f = input.files && input.files[0]; if (!f) return; let dados;
+  try { dados = JSON.parse(await new Promise((ok, no) => { const rd = new FileReader(); rd.onload = () => ok(rd.result); rd.onerror = () => no(new Error('leitura')); rd.readAsText(f); })); } catch (e) { aviso('Esse arquivo não parece ser o bestiario.json.'); input.value = ''; return; }
+  const E = Array.isArray(dados) ? dados : dados && dados.entradas;
+  if (!Array.isArray(E) || !E.length || !E[0].slug || !E[0].nome) { aviso('Esse arquivo não parece ser o bestiario.json.'); input.value = ''; return; }
+  if (!confirm(`Importar ${E.length} entradas do bestiário? As que já existem não são alteradas, e tudo começa oculto aos jogadores. Pode levar um minuto.`)) { input.value = ''; return; }
+  const cols = ['slug', 'tipo', 'familia', 'nome', 'nome_escudo', 'subtitulo', 'historia', 'terror', 'raridade', 'ordem'];
+  for (let i = 0; i < E.length; i += 40) {
+    const lote = E.slice(i, i + 40).map(x => Object.fromEntries(cols.map(c => [c, x[c] === undefined ? null : x[c]])));
+    const r = await sb.from('bestiario').upsert(lote, { onConflict: 'slug', ignoreDuplicates: true });
+    if (r.error) { aviso('Parou: ' + r.error.message + ' (já rodou o etapa-bestiario.sql?)'); input.value = ''; return; }
+    aviso(`Importando… ${Math.min(i + 40, E.length)} de ${E.length}`);
+  }
+  const ids = await sb.from('bestiario').select('id,slug'); if (ids.error) { aviso(ids.error.message); return; }
+  const idDe = Object.fromEntries((ids.data || []).map(x => [x.slug, x.id]));
+  const ja = new Set(((await sb.from('bestiario_fatos').select('entrada_id')).data || []).map(x => x.entrada_id)), fatos = [];
+  E.forEach(x => { const id = idDe[x.slug]; if (id && !ja.has(id)) (x.fatos || []).forEach(([rotulo, txt, ordem]) => fatos.push({ entrada_id: id, rotulo, txt, ordem: ordem || 0 })); });
+  for (let i = 0; i < fatos.length; i += 100) { const r = await sb.from('bestiario_fatos').insert(fatos.slice(i, i + 100)); if (r.error) { aviso('Parou nos fatos: ' + r.error.message); input.value = ''; return; } }
+  aviso(`Pronto! ${E.length} entradas e ${fatos.length} fatos novos.`); input.value = ''; app();
+}
+
+// ---------- Teia de relações dos NPCs ----------
+let npcTeia = false;
+const REL_P = [['é mentor de', 'é aluno de', 'aliado'], ['é pai/mãe de', 'é filho(a) de', 'familia'], ['é irmão/irmã de', 'é irmão/irmã de', 'familia'], ['é casado(a) com', 'é casado(a) com', 'familia'], ['é aliado de', 'é aliado de', 'aliado'], ['é amigo de', 'é amigo de', 'aliado'], ['protege', 'é protegido por', 'aliado'], ['serve a', 'é servido por', 'neutro'], ['é rival de', 'é rival de', 'neutro'], ['é inimigo de', 'é inimigo de', 'inimigo'], ['traiu', 'foi traído por', 'inimigo'], ['caça', 'é caçado por', 'inimigo']];
+const REL_COR = { aliado: '#5fbf6a', familia: '#c9a55c', inimigo: '#d8403a', neutro: '#8a8372' }, REL_TOM = { aliado: 'Aliança', familia: 'Família', inimigo: 'Inimizade', neutro: 'Neutro' };
+const relLer = (r, id) => r.de_npc === id ? r.rotulo : (r.rotulo_inverso || r.rotulo);
+function teiaSvg(nos, ar, rotulos) {
+  const P = Object.fromEntries(nos.map(n => [n.id, n]));
+  const linhas = ar.map(e => { const a = P[e.a], b = P[e.b]; if (!a || !b) return ''; return `<line x1="${a.x.toFixed(1)}" y1="${a.y.toFixed(1)}" x2="${b.x.toFixed(1)}" y2="${b.y.toFixed(1)}" stroke="${REL_COR[e.tom] || REL_COR.neutro}" stroke-width="2.5" ${e.oculta ? 'stroke-dasharray="6 5"' : ''} opacity=".85"><title>${esc(e.tit)}</title></line>` + (rotulos ? `<text class="teia-r" x="${(a.x + (b.x - a.x) * 0.55).toFixed(1)}" y="${(a.y + (b.y - a.y) * 0.55).toFixed(1)}" text-anchor="middle">${esc(e.rot)}</text>` : ''); }).join('');
+  const bolas = nos.map(n => { const nm = String(n.nome || '?'); return `<g class="teia-n" onclick="abrirNpc(${n.id})" onkeydown="if(event.key==='Enter')abrirNpc(${n.id})" role="button" tabindex="0" aria-label="${esc(nm)}"><circle cx="${n.x.toFixed(1)}" cy="${n.y.toFixed(1)}" r="${n.centro ? 36 : 24}" class="${n.centro ? 'c' : ''}"/><text class="ini" x="${n.x.toFixed(1)}" y="${(n.y + 6).toFixed(1)}" text-anchor="middle">${esc(nm.trim().charAt(0).toUpperCase())}</text><text class="nm" x="${n.x.toFixed(1)}" y="${(n.y + (n.centro ? 56 : 42)).toFixed(1)}" text-anchor="middle">${esc(nm.length > 16 ? nm.slice(0, 15) + '…' : nm)}</text></g>`; }).join('');
+  return `<svg class="teia" viewBox="0 0 600 600" role="img" aria-label="Teia de relações entre personagens">${linhas}${bolas}</svg>`;
+}
+const teiaLegenda = () => `<div class="legenda">${Object.entries(REL_TOM).map(([k, v]) => `<span><i style="background:${REL_COR[k]};border-color:${REL_COR[k]}"></i>${v}</span>`).join('')}</div>`;
+async function relCarregar(id) {
+  const [a, b] = await Promise.all([sb.from('npc_relacoes').select('*').eq('de_npc', id), sb.from('npc_relacoes').select('*').eq('para_npc', id)]);
+  if (a.error || b.error) return null;
+  const L = [...(a.data || []), ...(b.data || [])], ids = [...new Set(L.map(r => r.de_npc === id ? r.para_npc : r.de_npc))];
+  const N = ids.length ? ((await sb.from('npcs').select('id,nome,visivel').in('id', ids)).data || []) : [];
+  return { L, N: Object.fromEntries(N.map(x => [x.id, x])) };
+}
+function relSecao(n, R, todos) {
+  const m = mestre();
+  if (!R) return m ? '<h3 class="sub">Relações</h3><div class="card"><p class="dim" style="margin:0">Para usar as relações, rode o arquivo <b>etapa-relacoes.sql</b> no Supabase (SQL Editor &gt; New query &gt; Run) e recarregue o site.</p></div>' : '';
+  const itens = R.L.map(r => ({ r, o: R.N[r.de_npc === n.id ? r.para_npc : r.de_npc] })).filter(x => x.o);
+  if (!m && !itens.length) return '';
+  const nos = [{ id: n.id, nome: n.nome, x: 300, y: 285, centro: true }], ar = [];
+  const vz = []; itens.forEach(x => { if (!vz.some(v => v.id === x.o.id)) vz.push(x.o); });
+  vz.slice(0, 12).forEach((o, i, A) => { const ang = -Math.PI / 2 + i * 2 * Math.PI / A.length; nos.push({ id: o.id, nome: o.nome, x: 300 + 195 * Math.cos(ang), y: 285 + 190 * Math.sin(ang) }); });
+  itens.forEach(x => ar.push({ a: n.id, b: x.o.id, tom: x.r.tom, rot: relLer(x.r, n.id), oculta: !x.r.visivel, tit: `${n.nome} ${x.r.de_npc === n.id ? x.r.rotulo : (x.r.rotulo_inverso || x.r.rotulo)} ${x.o.nome}` }));
+  const ordem = { familia: 0, aliado: 1, neutro: 2, inimigo: 3 };
+  const lista = itens.sort((a, b) => (ordem[a.r.tom] - ordem[b.r.tom]) || a.o.nome.localeCompare(b.o.nome)).map(({ r, o }) => `<div class="rel"><i style="background:${REL_COR[r.tom]}"></i><div class="t">${esc(relLer(r, n.id))} <a onclick="abrirNpc(${o.id})">${esc(o.nome)}</a>${m && !r.visivel ? ' <span class="tag">Oculta</span>' : ''}${r.nota ? `<div class="dim">${esc(r.nota)}</div>` : ''}${m ? `<div class="row" style="margin:6px 0 0"><button class="mini" onclick="relVis(${r.id},${!r.visivel})">${r.visivel ? 'Ocultar dos jogadores' : 'Mostrar aos jogadores'}</button><button class="mini" onclick="relDel(${r.id})">Excluir</button></div>` : ''}</div></div>`).join('');
+  const form = !m ? '' : (todos.length ? `<form class="card" onsubmit="relAdd(event)" style="display:grid;gap:8px"><h3>Nova relação</h3><div class="dim">${esc(n.nome)} …</div><select name="preset" aria-label="Tipo de relação">${REL_P.map((p, i) => `<option value="${i}">${esc(p[0])}</option>`).join('')}<option value="x">Outra (escrever abaixo)</option></select><select name="outro" aria-label="Com quem">${todos.map(x => `<option value="${x.id}">${esc(x.nome)}</option>`).join('')}</select><div class="row" style="margin:0"><input name="rot" placeholder="Outra: lê-se assim (ex.: deve um favor a)" style="flex:1;min-width:150px"><input name="inv" placeholder="Do outro lado (ex.: tem um favor devido por)" style="flex:1;min-width:150px"></div><select name="tom" aria-label="Tom"><option value="auto">Tom automático (pelo tipo)</option>${Object.entries(REL_TOM).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><input name="nota" placeholder="Nota (opcional)"><label class="chk"><input type="checkbox" name="visivel"> Os jogadores já veem esta relação</label><button class="mini pri">Adicionar</button></form>` : '');
+  return `<h3 class="sub">Relações</h3>${itens.length ? teiaSvg(nos, ar, true) + lista : '<p class="dim">Nenhuma relação registrada.</p>'}${form}`;
+}
+async function vTeia() {
+  const [r, n] = await Promise.all([sb.from('npc_relacoes').select('*'), sb.from('npcs').select('id,nome,visivel')]);
+  const voltar = '<button class="mini" onclick="npcTeia=false;app()">← Personagens</button>';
+  if (r.error) return `${voltar}<h2>Teia de relações</h2>` + (mestre() ? '<div class="card"><p class="dim" style="margin:0">Para usar as relações, rode o arquivo <b>etapa-relacoes.sql</b> no Supabase e recarregue o site.</p></div>' : '<p class="dim">A teia ainda não está disponível.</p>');
+  const N = Object.fromEntries((n.data || []).map(x => [x.id, x])), R = (r.data || []).filter(x => N[x.de_npc] && N[x.para_npc]);
+  const ids = [...new Set(R.flatMap(x => [x.de_npc, x.para_npc]))].sort((a, b) => N[a].nome.localeCompare(N[b].nome));
+  const nos = ids.map((id, i) => { const ang = -Math.PI / 2 + i * 2 * Math.PI / ids.length; return { id, nome: N[id].nome, x: 300 + 225 * Math.cos(ang), y: 290 + 215 * Math.sin(ang) }; });
+  const ar = R.map(x => ({ a: x.de_npc, b: x.para_npc, tom: x.tom, oculta: !x.visivel, rot: x.rotulo, tit: `${N[x.de_npc].nome} ${x.rotulo} ${N[x.para_npc].nome}` }));
+  return `${voltar}<h2>Teia de relações</h2><p class="dim" style="margin:0 0 8px">Quem se liga a quem em Alagaësia. Toque num personagem para abrir a página dele.${mestre() ? ' Linhas tracejadas são relações ocultas dos jogadores.' : ''}</p>${ids.length ? teiaLegenda() + teiaSvg(nos, ar, false) : '<p class="dim">Nenhuma relação conhecida ainda.</p>'}`;
+}
+async function relAdd(e) {
+  e.preventDefault(); const f = new FormData(e.target), pi = f.get('preset'); let rot, inv, tom = f.get('tom');
+  if (pi === 'x') { rot = (f.get('rot') || '').trim(); inv = (f.get('inv') || '').trim() || rot; if (!rot) { aviso('Escreva como a relação se lê (ex.: deve um favor a).'); return; } if (tom === 'auto') tom = 'neutro'; }
+  else { const p = REL_P[+pi]; rot = p[0]; inv = p[1]; if (tom === 'auto') tom = p[2]; }
+  if (await gravar(sb.from('npc_relacoes').insert({ de_npc: npcSel, para_npc: +f.get('outro'), rotulo: rot, rotulo_inverso: inv, tom, nota: (f.get('nota') || '').trim() || null, visivel: f.get('visivel') === 'on' }).select('id'))) app();
+}
+async function relVis(id, v) { if (await gravar(sb.from('npc_relacoes').update({ visivel: v }).eq('id', id).select('id'))) app(); }
+async function relDel(id) { if (!confirm('Apagar esta relação?')) return; await q(sb.from('npc_relacoes').delete().eq('id', id)); app(); }
+
 async function vNpc() {
   const n = (await q(sb.from('npcs').select('*').eq('id', npcSel)) || [])[0];
   if (!n) { npcSel = null; return vNpcs(); }
   const fa = await q(sb.from('npc_fatos').select('*').eq('npc_id', npcSel).order('ordem')) || [];
   const m = mestre();
+  const rel = await relCarregar(npcSel), todos = m ? ((await sb.from('npcs').select('id,nome').order('nome')).data || []).filter(x => x.id !== npcSel) : [];
   const topo = `<div class="npc-topo"><div class="foto">${n.retrato ? `<img src="${esc(n.retrato)}" alt="">` : '<span>?</span>'}</div><div><h2 style="margin:0">${esc(n.nome)}</h2><div>${esc(n.titulo)}</div><div class="dim">${esc(n.local)}${n.local && n.grupo ? ' · ' : ''}${esc(n.grupo)}</div>${m ? `<span class="tag" style="margin:8px 0 0;display:inline-block">${n.visivel ? 'Visível aos jogadores' : 'Oculto dos jogadores'}</span>` : ''}</div></div>`;
-  const fatos = fa.length ? fa.map(f => `<div class="traco">${esc(f.txt)}${m ? ` <span class="tag ${f.revelado ? 'concluida' : 'falhou'}">${f.revelado ? 'Revelado' : 'Secreto'}</span><div class="row"><button class="mini" onclick="fatoRev(${f.id},${!f.revelado})">${f.revelado ? 'Ocultar' : 'Revelar ao grupo'}</button><button class="mini" onclick="fatoDel(${f.id})">Excluir</button></div>` : ''}</div>`).join('') : `<p class="dim">${m ? 'Nenhuma informação registrada.' : 'O grupo ainda não sabe nada sobre este personagem.'}</p>`;
+  const fatos = fa.length ? fa.map(f => `<div class="traco">${men(f.txt)}${m ? ` <span class="tag ${f.revelado ? 'concluida' : 'falhou'}">${f.revelado ? 'Revelado' : 'Secreto'}</span><div class="row"><button class="mini" onclick="fatoRev(${f.id},${!f.revelado})">${f.revelado ? 'Ocultar' : 'Revelar ao grupo'}</button><button class="mini" onclick="fatoDel(${f.id})">Excluir</button></div>` : ''}</div>`).join('') : `<p class="dim">${m ? 'Nenhuma informação registrada.' : 'O grupo ainda não sabe nada sobre este personagem.'}</p>`;
   const painel = m ? `<div class="card"><h3>Controles do mestre</h3><div class="row" style="margin:0 0 10px"><button class="mini ${n.visivel ? 'on' : ''}" onclick="npcVis(${!n.visivel})">${n.visivel ? 'Ocultar dos jogadores' : 'Mostrar aos jogadores'}</button><label class="mini" style="cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-family:Cinzel,serif;font-size:11px">Trocar retrato<input type="file" accept="image/*" style="display:none" onchange="npcRetrato(this)"></label><button class="mini" onclick="delNpc()">Excluir NPC</button></div><form onsubmit="salvarNpc(event)" style="display:grid;gap:8px"><input name="nome" required value="${esc(n.nome)}"><input name="titulo" value="${esc(n.titulo)}" placeholder="Título ou função"><div class="row" style="margin:0"><input name="local" value="${esc(n.local)}" placeholder="Local" style="flex:1;min-width:140px"><select name="grupo" style="width:auto">${['Aliado', 'Neutro', 'Inimigo', 'Desconhecido'].map(g => `<option ${g === n.grupo ? 'selected' : ''}>${g}</option>`).join('')}</select></div><button class="mini">Salvar dados</button></form></div><form class="card" onsubmit="addFato(event)"><h3>Nova informação</h3><textarea name="txt" required placeholder="Algo que o grupo pode descobrir (ou um segredo seu)"></textarea><button class="mini pri">Adicionar</button></form>` : '';
-  return `<div class="leitura"><button class="mini" onclick="abrirNpc(null)">← Personagens</button>${topo}<h3 class="sub">O que o grupo sabe</h3>${fatos}${painel}</div>`;
+  return `<div class="leitura"><button class="mini" onclick="abrirNpc(null)">← Personagens</button>${topo}<h3 class="sub">O que o grupo sabe</h3>${fatos}${relSecao(n, rel, todos)}${painel}</div>`;
 }
-function abrirNpc(i) { npcSel = i; app(); window.scrollTo(0, 0); }
+function abrirNpc(i) { npcSel = i; npcTeia = false; app(); window.scrollTo(0, 0); }
 async function novoNpc(e) { e.preventDefault(); const f = new FormData(e.target); const r = await q(sb.from('npcs').insert({ nome: f.get('nome'), titulo: f.get('titulo'), local: f.get('local'), grupo: f.get('grupo') }).select('id')); if (r && r[0]) npcSel = r[0].id; app(); }
 async function salvarNpc(e) { e.preventDefault(); const f = new FormData(e.target); await q(sb.from('npcs').update({ nome: f.get('nome'), titulo: f.get('titulo'), local: f.get('local'), grupo: f.get('grupo') }).eq('id', npcSel)); app(); }
 async function npcVis(v) { await q(sb.from('npcs').update({ visivel: v }).eq('id', npcSel)); app(); }
-async function delNpc() { if (confirm('Excluir este NPC e tudo o que se sabe sobre ele?')) { await q(sb.from('npcs').delete().eq('id', npcSel)); npcSel = null; app(); } }
+async function delNpc() { if (confirm('Excluir este NPC e tudo o que se sabe sobre ele?')) { const o = (await sb.from('npcs').select('retrato').eq('id', npcSel).maybeSingle()).data; await q(sb.from('npcs').delete().eq('id', npcSel)); if (o && o.retrato) apagarImg(o.retrato); npcSel = null; app(); } }
 async function addFato(e) { e.preventDefault(); const f = new FormData(e.target); await q(sb.from('npc_fatos').insert({ npc_id: npcSel, txt: f.get('txt'), ordem: Date.now() % 1000000000 })); app(); }
 async function fatoRev(id, v) { await q(sb.from('npc_fatos').update({ revelado: v }).eq('id', id)); app(); }
 async function fatoDel(id) { await q(sb.from('npc_fatos').delete().eq('id', id)); app(); }
 function npcRetrato(inp) {
   const f = inp.files[0]; if (!f) return; const rd = new FileReader();
-  rd.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(im.width, im.height), c = document.createElement('canvas'); c.width = c.height = 360; c.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 360, 360); q(sb.from('npcs').update({ retrato: c.toDataURL('image/jpeg', 0.75) }).eq('id', npcSel)).then(() => app()); }; im.src = rd.result; };
+  rd.onload = () => { const im = new Image(); im.onload = () => { const s = Math.min(im.width, im.height), c = document.createElement('canvas'); c.width = c.height = 360; c.getContext('2d').drawImage(im, (im.width - s) / 2, (im.height - s) / 2, s, s, 0, 0, 360, 360); const id = npcSel, dados = c.toDataURL('image/jpeg', 0.75); (async () => { const o = (await sb.from('npcs').select('retrato').eq('id', id).maybeSingle()).data, url = await subirImg(dados, 'npcs'); await q(sb.from('npcs').update({ retrato: url }).eq('id', id)); if (o && o.retrato && o.retrato !== url) apagarImg(o.retrato); app(); })(); }; im.src = rd.result; };
   rd.readAsDataURL(f);
 }
 
-let mapaSel = null, mapaPos = null, mapaZoom = false;
+let mapaSel = null, mapaPos = null, mapaZoom = 0, mapaMover = false;
+const NW = 40, NH = 27;                     // névoa: grade de 40 x 27 quadradinhos
+let nev = { ok: false, ativa: false, cel: new Uint8Array(NW * NH) }, nevMod = false, nevPen = 1, nevR = 1, nevDrag = false, nevTimer = null, nevSujo = false;
 const TIPOS = ['Cidade', 'Vila', 'Fortaleza', 'Ruína', 'Floresta', 'Montanha', 'Outro'];
+function nevLer(str) { const c = new Uint8Array(NW * NH); for (let i = 0; i < c.length; i++) c[i] = str && str[i] === '1' ? 1 : 0; return c; }
+function nevStr() { let r = ''; for (let i = 0; i < nev.cel.length; i++) r += nev.cel[i] ? '1' : '0'; return r; }
+function nevPath() {
+  let d = '';
+  for (let y = 0; y < NH; y++) {
+    let x = 0;
+    while (x < NW) {
+      if (nev.cel[y * NW + x]) { x++; continue; }
+      let x2 = x; while (x2 < NW && !nev.cel[y * NW + x2]) x2++;
+      const a = x === 0 ? -3 : x, b = x2 === NW ? NW + 3 : x2, y0 = y === 0 ? -3 : y, y1 = y === NH - 1 ? NH + 3 : y + 1;
+      d += `M${a} ${y0}H${b}V${y1}H${a}Z`; x = x2;
+    }
+  }
+  return d;
+}
+function nevDesenhar() { const e = document.getElementById('nevp'); if (e) e.setAttribute('d', nevPath()); }
+async function nevSalvar() {
+  clearTimeout(nevTimer); nevTimer = null; if (!nevSujo) return true; nevSujo = false;
+  const ok = await gravar(sb.from('mapa_config').update({ nevoa_ativa: nev.ativa, celulas: nevStr(), atualizado_em: new Date().toISOString() }).eq('id', 1).select('id'));
+  if (!ok) nevSujo = true; return ok;
+}
+function nevAgendar() { nevSujo = true; clearTimeout(nevTimer); nevTimer = setTimeout(nevSalvar, 500); }
+async function nevAcao(fn) { fn(); nevSujo = true; await nevSalvar(); app(); }
+function nevCelula(e) { const r = document.querySelector('.mapa').getBoundingClientRect(); return [Math.floor((e.clientX - r.left) / r.width * NW), Math.floor((e.clientY - r.top) / r.height * NH)]; }
+function nevPintar(e) {
+  const [cx, cy] = nevCelula(e); if (cx < 0 || cy < 0 || cx >= NW || cy >= NH) return;
+  const r = nevR, lim = r * r + r / 2;
+  for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+    const x = cx + dx, y = cy + dy; if (x < 0 || y < 0 || x >= NW || y >= NH || dx * dx + dy * dy > lim) continue;
+    nev.cel[y * NW + x] = nevPen;
+  }
+  nevDesenhar();
+}
+function nevDown(e) { if (!nevMod) return; nevDrag = true; nevPintar(e); }
+function nevMove(e) { if (nevMod && nevDrag) nevPintar(e); }
+function nevUp() { if (!nevDrag) return; nevDrag = false; nevAgendar(); }
+function nevTudo(v) { nevAcao(() => nev.cel.fill(v)); }
+function nevVisitados() {
+  const L = window.__lugares || [];
+  nevAcao(() => L.filter(l => l.visitado).forEach(l => {
+    const cx = Math.floor(l.x / 100 * NW), cy = Math.floor(l.y / 100 * NH);
+    for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const x = cx + dx, y = cy + dy; if (x >= 0 && y >= 0 && x < NW && y < NH && dx * dx + dy * dy <= 17) nev.cel[y * NW + x] = 1; }
+  }));
+}
+function nevLigar() { nevAcao(() => { nev.ativa = !nev.ativa; if (nev.ativa && !nev.cel.some(v => v)) { /* começa tudo coberto */ } if (!nev.ativa) nevMod = false; }); }
 async function vMapa() {
-  const d = await q(sb.from('lugares').select('*').order('nome')) || [];
+  const [rl, rc] = await Promise.all([sb.from('lugares').select('*').order('nome'), sb.from('mapa_config').select('*').eq('id', 1).maybeSingle()]);
+  if (rl.error) aviso(rl.error.message);
+  const d = rl.data || []; window.__lugares = d;
+  nev = { ok: !rc.error, ativa: !!(rc.data && rc.data.nevoa_ativa), cel: nevLer(rc.data && rc.data.celulas) };
   const m = mestre(), sel = d.find(x => x.id === mapaSel);
-  const pins = d.map(x => `<button class="pin ${x.visitado ? 'vis' : ''} ${x.visivel ? '' : 'oc'} ${mapaSel === x.id ? 'sel' : ''}" style="left:${x.x}%;top:${x.y}%" title="${esc(x.nome)}" onclick="event.stopPropagation();mapaAbrir(${x.id})"></button>`).join('');
+  const pins = d.map(x => `<button class="pin t-${norm(x.tipo)} ${x.visitado ? 'vis' : ''} ${x.visivel ? '' : 'oc'} ${mapaSel === x.id ? 'sel' : ''}" style="left:${x.x}%;top:${x.y}%" title="${esc(x.nome)}" onclick="event.stopPropagation();mapaAbrir(${x.id})"></button>`).join('');
   const novo = mapaPos ? `<span class="pin novo" style="left:${mapaPos.x}%;top:${mapaPos.y}%"></span>` : '';
-  const barra = `<div class="row" style="margin:0 0 10px"><button class="mini ${mapaZoom ? 'on' : ''}" onclick="mapaZoom=!mapaZoom;app()">${mapaZoom ? 'Ajustar à tela' : 'Ampliar mapa'}</button><span class="dim" style="align-self:center;font-size:15px">${m ? 'Toque no mapa para marcar um novo lugar.' : '<span style="color:var(--gold)">●</span> visitado · <span style="color:var(--red)">●</span> conhecido'}</span></div>`;
-  const mapa = `<div class="mapa-wrap"><div class="mapa ${mapaZoom ? 'zoom' : ''}" ${m ? 'onclick="mapaClick(event)"' : ''}><img src="mapa.jpg" alt="Mapa de Alagaësia" draggable="false">${pins}${novo}</div></div>`;
+  const dica = mapaMover && sel ? `Toque no mapa onde fica <b>${esc(sel.nome)}</b>.` : nevMod ? 'Passe o dedo sobre o mapa para ' + (nevPen ? 'revelar' : 'cobrir') + ' a névoa.' : m ? 'Toque no mapa para marcar um novo lugar.' : '<span style="color:var(--gold)">●</span> visitado · <span style="color:var(--red)">●</span> conhecido';
+  const barra = `<div class="row" style="margin:0 0 10px"><button class="mini" onclick="mapaZoom=Math.max(0,mapaZoom-1);app()" ${mapaZoom ? '' : 'disabled'} aria-label="Diminuir o mapa">− Menos</button><button class="mini" onclick="mapaZoom=Math.min(2,mapaZoom+1);app()" ${mapaZoom >= 2 ? 'disabled' : ''} aria-label="Ampliar o mapa">+ Ampliar</button>${mapaMover ? '<button class="mini" onclick="mapaMover=false;app()">Cancelar mover</button>' : ''}<span class="dim" style="align-self:center;font-size:15px">${dica}</span></div>`;
+  let nevBar = '';
+  if (m) {
+    if (!nev.ok) nevBar = `<div class="card" style="margin:0 0 10px"><b>Névoa do mapa</b><p class="dim" style="margin:6px 0 0">Para usar a névoa, rode o arquivo <b>etapa-mapa.sql</b> no Supabase (SQL Editor &gt; New query &gt; Run) e recarregue o site.</p></div>`;
+    else nevBar = `<div class="nevbar"><button class="mini ${nev.ativa ? 'on' : ''}" onclick="nevLigar()">Névoa: ${nev.ativa ? 'ligada' : 'desligada'}</button>${nev.ativa ? `<button class="mini ${nevMod ? 'on' : ''}" onclick="nevMod=!nevMod;mapaMover=false;app()">${nevMod ? 'Parar de pintar' : 'Pintar névoa'}</button>` : ''}${nev.ativa && nevMod ? `<button class="mini ${nevPen ? 'on' : ''}" onclick="nevPen=1;app()">Revelar</button><button class="mini ${nevPen ? '' : 'on'}" onclick="nevPen=0;app()">Cobrir</button><button class="mini ${nevR === 0 ? 'on' : ''}" onclick="nevR=0;app()">Pincel P</button><button class="mini ${nevR === 1 ? 'on' : ''}" onclick="nevR=1;app()">M</button><button class="mini ${nevR === 2 ? 'on' : ''}" onclick="nevR=2;app()">G</button><button class="mini" onclick="nevVisitados()">Revelar em volta dos visitados</button><button class="mini" onclick="if(confirm('Revelar o mapa inteiro?'))nevTudo(1)">Revelar tudo</button><button class="mini" onclick="if(confirm('Cobrir o mapa inteiro?'))nevTudo(0)">Cobrir tudo</button>` : ''}</div>`;
+  }
+  const fog = nev.ok && nev.ativa ? `<svg class="nevoa ${m ? 'mestre' : ''}" viewBox="0 0 ${NW} ${NH}" preserveAspectRatio="none" aria-hidden="true"><defs><filter id="nevb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="0.45"/></filter></defs><g filter="url(#nevb)"><path id="nevp" d="${nevPath()}"/></g></svg>` : '';
+  const cls = `mapa z${mapaZoom} ${nevMod && nev.ativa ? 'pintando' : ''} ${mapaMover ? 'mover' : ''}`;
+  const ev = !m ? '' : nevMod && nev.ativa ? 'onpointerdown="nevDown(event)" onpointermove="nevMove(event)" onpointerup="nevUp(event)" onpointercancel="nevUp(event)"' : 'onclick="mapaClick(event)"';
+  const mapa = `<div class="mapa-wrap"><div class="${cls}" ${ev}><img src="mapa-hd.jpg" onerror="this.onerror=null;this.src='mapa.jpg'" alt="Mapa de Alagaësia" draggable="false">${fog}${pins}${novo}</div></div>`;
   const tp = v => TIPOS.map(o => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('');
-  const ficha = (l) => `<form class="card" onsubmit="salvarLugar(event)" style="display:grid;gap:8px"><h3>${l ? 'Editar lugar' : 'Novo lugar'}</h3><input name="nome" required placeholder="Nome do lugar" value="${l ? esc(l.nome) : ''}"><select name="tipo">${tp(l ? l.tipo : 'Cidade')}</select><textarea name="descricao" placeholder="O que o grupo sabe ou vê neste lugar">${l ? esc(l.descricao) : ''}</textarea><label class="chk"><input type="checkbox" name="visivel" ${!l || l.visivel ? 'checked' : ''}> Aparece para os jogadores</label><label class="chk"><input type="checkbox" name="visitado" ${l && l.visitado ? 'checked' : ''}> O grupo já visitou</label><div class="row" style="margin:0"><button class="mini pri">Salvar</button>${l ? '<button type="button" class="mini" onclick="delLugar()">Excluir</button>' : '<button type="button" class="mini" onclick="mapaPos=null;app()">Cancelar</button>'}</div></form>`;
+  const ficha = (l) => `<form class="card" onsubmit="salvarLugar(event)" style="display:grid;gap:8px"><h3>${l ? 'Editar lugar' : 'Novo lugar'}</h3><input name="nome" required placeholder="Nome do lugar" value="${l ? esc(l.nome) : ''}"><select name="tipo">${tp(l ? l.tipo : 'Cidade')}</select><textarea name="descricao" placeholder="O que o grupo sabe ou vê neste lugar">${l ? esc(l.descricao) : ''}</textarea><label class="chk"><input type="checkbox" name="visivel" ${!l || l.visivel ? 'checked' : ''}> Aparece para os jogadores</label><label class="chk"><input type="checkbox" name="visitado" ${l && l.visitado ? 'checked' : ''}> O grupo já visitou</label><div class="row" style="margin:0"><button class="mini pri">Salvar</button>${l ? '<button type="button" class="mini" onclick="mapaMover=true;nevMod=false;app();scrollTo({top:0,behavior:\'smooth\'})">Mover no mapa</button><button type="button" class="mini" onclick="delLugar()">Excluir</button>' : '<button type="button" class="mini" onclick="mapaPos=null;app()">Cancelar</button>'}</div></form>`;
   let painel = '';
   if (m && mapaPos) painel = ficha(null);
-  else if (sel) painel = m ? ficha(sel) : `<div class="card"><h3>${esc(sel.nome)}<span class="tag">${esc(sel.tipo)}</span>${sel.visitado ? '<span class="tag concluida">Visitado</span>' : ''}</h3><div class="txt">${esc(sel.descricao)}</div></div>`;
+  else if (sel) painel = m ? ficha(sel) : `<div class="card"><h3>${esc(sel.nome)}<span class="tag">${esc(sel.tipo)}</span>${sel.visitado ? '<span class="tag concluida">Visitado</span>' : ''}</h3><div class="txt">${men(sel.descricao)}</div></div>`;
   const lista = d.length ? d.map(x => `<div class="card cap" onclick="mapaAbrir(${x.id})" style="padding:10px 14px"><b>${esc(x.nome)}</b> <span class="dim">${esc(x.tipo)}</span>${x.visitado ? '<span class="tag concluida">Visitado</span>' : ''}${m && !x.visivel ? '<span class="tag">Oculto</span>' : ''}</div>`).join('') : `<p class="dim">${m ? 'Nenhum lugar marcado ainda.' : 'O grupo ainda não conhece nenhum lugar marcado.'}</p>`;
-  return `<h2>Mapa de Alagaësia</h2>${barra}${mapa}<div style="margin-top:14px">${painel}</div><h3 class="sub" style="color:var(--gold);font-weight:500">Lugares</h3>${lista}`;
+  return `<h2>Mapa de Alagaësia</h2>${barra}${nevBar}<div class="legenda">${TIPOS.filter(o => o !== 'Outro').map(o => `<span><i class="t-${norm(o)}"></i>${o}</span>`).join('')}</div>${mapa}<div style="margin-top:14px">${painel}</div><h3 class="sub" style="color:var(--gold);font-weight:500">Lugares</h3>${lista}`;
 }
-function mapaClick(e) { const r = e.currentTarget.getBoundingClientRect(); mapaPos = { x: +((e.clientX - r.left) / r.width * 100).toFixed(1), y: +((e.clientY - r.top) / r.height * 100).toFixed(1) }; mapaSel = null; app(); }
-function mapaAbrir(i) { mapaSel = i; mapaPos = null; app(); }
+async function mapaClick(e) {
+  const r = e.currentTarget.getBoundingClientRect(), x = +((e.clientX - r.left) / r.width * 100).toFixed(1), y = +((e.clientY - r.top) / r.height * 100).toFixed(1);
+  if (mapaMover && mapaSel) { const id = mapaSel; mapaMover = false; await gravar(sb.from('lugares').update({ x, y }).eq('id', id).select('id')); app(); return; }
+  mapaPos = { x, y }; mapaSel = null; app();
+}
+function mapaAbrir(i) { mapaSel = i; mapaPos = null; mapaMover = false; app(); }
 async function salvarLugar(e) {
   e.preventDefault(); const f = new FormData(e.target);
   const o = { nome: f.get('nome'), tipo: f.get('tipo'), descricao: f.get('descricao'), visivel: f.get('visivel') === 'on', visitado: f.get('visitado') === 'on' };
@@ -516,7 +1408,7 @@ async function salvarLugar(e) {
   else await q(sb.from('lugares').update(o).eq('id', mapaSel));
   app();
 }
-async function delLugar() { if (confirm('Excluir este lugar do mapa?')) { await q(sb.from('lugares').delete().eq('id', mapaSel)); mapaSel = null; app(); } }
+async function delLugar() { if (confirm('Excluir este lugar do mapa?')) { await q(sb.from('lugares').delete().eq('id', mapaSel)); mapaSel = null; mapaMover = false; app(); } }
 
 let bauSel = null, bauEnt = null, bauN = 0;
 const TPERG = ['Carta', 'Pergaminho', 'Pista', 'Mapa', 'Objeto', 'Rumor'];
@@ -535,15 +1427,15 @@ async function vBau() {
 async function vPergaminho() {
   const r = (await q(sb.from('pergaminhos').select('*').eq('id', bauSel)) || [])[0];
   if (!r) { bauSel = null; return vBau(); }
-  const fechado = !!bauEnt || (mestre() && perAnim); perAnim = false; perEnt = bauEnt; bauEnt = null;
-  const miolo = `<div class="perg"><h2>${esc(r.titulo)}</h2><div class="dim">${esc(r.tipo)}</div>${r.imagem ? `<img src="${esc(r.imagem)}" alt="">` : ''}<div class="txt">${esc(r.corpo)}</div></div>`;
+  ED.p = r; const fechado = !!bauEnt || (mestre() && perAnim); perAnim = false; perEnt = bauEnt; bauEnt = null;
+  const miolo = `<div class="perg"><h2>${esc(r.titulo)}</h2><div class="dim">${esc(r.tipo)}</div>${r.imagem ? `<img src="${esc(r.imagem)}" alt="">` : ''}<div class="txt">${men(r.corpo)}</div></div>`;
   const doc = `<div id="scr" class="scroll${fechado ? '' : ' aberto'}"${fechado ? ' onclick="abrirSelo()"' : ''}><div class="roller"></div><div class="folha">${miolo}</div><div class="roller"></div>${fechado ? SELO_HTML : ''}</div>${fechado ? '<p class="dica">Toque no selo para abrir</p>' : ''}`;
   let painel = '';
   if (mestre()) {
     const js = (await q(sb.from('profiles').select('id,nome,liberado,papel').eq('papel', 'jogador').eq('liberado', true).order('nome')) || []);
     const en = await q(sb.from('pergaminho_entregas').select('user_id,lido').eq('pergaminho_id', bauSel)) || [];
     const m = {}; en.forEach(x => m[x.user_id] = x);
-    painel = `<div class="card"><h3>Entregar</h3>${js.length ? js.map(j => `<label class="chk"><input type="checkbox" class="jg" value="${j.id}"> ${esc(j.nome)}${m[j.id] ? `<span class="tag concluida">${m[j.id].lido ? 'Entregue e lido' : 'Entregue'}</span>` : ''}</label>`).join('') : '<p class="dim">Nenhum jogador liberado ainda.</p>'}<div class="row"><button class="mini pri" onclick="entregarPerg(false)">Entregar aos marcados</button><button class="mini" onclick="entregarPerg(true)">Entregar a todos</button><button class="mini" onclick="recolherPerg()">Recolher dos marcados</button></div></div><div class="row"><button class="mini" onclick="perAnim=true;app()">Ver a abertura do pergaminho</button><button class="mini" onclick="delPerg()">Excluir documento</button></div>`;
+    painel = `<div class="card"><h3>Entregar</h3>${js.length ? js.map(j => `<label class="chk"><input type="checkbox" class="jg" value="${j.id}"> ${esc(j.nome)}${m[j.id] ? `<span class="tag concluida">${m[j.id].lido ? 'Entregue e lido' : 'Entregue'}</span>` : ''}</label>`).join('') : '<p class="dim">Nenhum jogador liberado ainda.</p>'}<div class="row"><button class="mini pri" onclick="entregarPerg(false)">Entregar aos marcados</button><button class="mini" onclick="entregarPerg(true)">Entregar a todos</button><button class="mini" onclick="recolherPerg()">Recolher dos marcados</button></div></div><div class="row"><button class="mini" onclick="perAnim=true;app()">Ver a abertura do pergaminho</button><button class="mini" onclick="edPerg()">Editar documento</button><button class="mini" onclick="delPerg()">Excluir documento</button></div>`;
   }
   return `<div class="leitura"><button class="mini" onclick="abrirPerg(null,null)">← ${mestre() ? 'Documentos' : 'Baú'}</button>${doc}${painel}</div>`;
 }
@@ -554,7 +1446,7 @@ async function novoPerg(e) {
   const inserir = async img => { const r = await q(sb.from('pergaminhos').insert({ titulo: f.get('titulo'), tipo: f.get('tipo'), corpo: f.get('corpo'), imagem: img }).select('id')); if (r && r[0]) bauSel = r[0].id; app(); };
   if (!file || !file.size) return inserir(null);
   const rd = new FileReader();
-  rd.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 700 / im.width), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); inserir(c.toDataURL('image/jpeg', 0.72)); }; im.src = rd.result; };
+  rd.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 700 / im.width), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); subirImg(c.toDataURL('image/jpeg', 0.72), 'bau').then(inserir); }; im.src = rd.result; };
   rd.readAsDataURL(file);
 }
 const marcados = () => [...document.querySelectorAll('.jg:checked')].map(x => x.value);
@@ -565,22 +1457,47 @@ async function entregarPerg(todos) {
   if (r.error) return aviso(r.error.message); aviso('Entregue a ' + ids.length + ' jogador(es).'); app();
 }
 async function recolherPerg() { const ids = marcados(); if (!ids.length) return aviso('Marque ao menos um jogador.'); await q(sb.from('pergaminho_entregas').delete().eq('pergaminho_id', bauSel).in('user_id', ids)); app(); }
-async function delPerg() { if (confirm('Excluir este documento? Ele some do baú de todos.')) { await q(sb.from('pergaminhos').delete().eq('id', bauSel)); bauSel = null; app(); } }
+function edPerg() {
+  const x = ED.p; if (!x) return;
+  editor('Editar documento', [
+    { k: 'titulo', rot: 'Título', val: x.titulo, req: 1 },
+    { k: 'tipo', rot: 'Tipo', val: x.tipo },
+    { k: 'corpo', rot: 'Texto', tipo: 'area', val: x.corpo },
+    { k: 'imagem', rot: 'Imagem (envie outra para trocar)', tipo: 'img', val: x.imagem }
+  ], async v => {
+    const up = { titulo: v.titulo, tipo: v.tipo, corpo: v.corpo };
+    if (v.imagem.file) up.imagem = await subirImg(await comprimir(v.imagem.file, 700), 'bau'); else if (v.imagem.remover) up.imagem = null;
+    const ok = await gravar(sb.from('pergaminhos').update(up).eq('id', x.id).select('id'));
+    if (ok && x.imagem && 'imagem' in up && up.imagem !== x.imagem) apagarImg(x.imagem);
+    return ok;
+  });
+}
+async function delPerg() { if (confirm('Excluir este documento? Ele some do baú de todos.')) { const o = (await sb.from('pergaminhos').select('imagem').eq('id', bauSel).maybeSingle()).data; await q(sb.from('pergaminhos').delete().eq('id', bauSel)); if (o && o.imagem) apagarImg(o.imagem); bauSel = null; app(); } }
 setInterval(() => { if (aba === 'bau' && !bauSel && perfil && !mestre() && document.visibilityState === 'visible') app(); }, 10000);
 
 async function vTesouro() {
   const mo = (await q(sb.from('tesouro_moedas').select('*').eq('id', 1)) || [])[0] || { cobre: 0, prata: 0, ouro: 0 };
   const it = await q(sb.from('tesouro_itens').select('*').order('id')) || [], m = mestre();
+  ED.t = Object.fromEntries(it.map(x => [x.id, x]));
   const tot = mo.cobre + mo.prata * 100 + mo.ouro * 100000;
   const c = (k, n, cor) => `<div class="card" style="text-align:center;flex:1;min-width:100px;margin:0"><div class="moeda" style="color:${cor}">${mo[k]}</div><div class="dim">${n}</div></div>`;
   const edM = m ? `<form class="card" onsubmit="salvarMoedas(event)"><div class="row" style="margin:0;align-items:end">${[['cobre', 'Cobre'], ['prata', 'Prata'], ['ouro', 'Coroas de ouro']].map(([k, n]) => `<label class="campo">${n}<input name="${k}" type="number" min="0" value="${mo[k]}"></label>`).join('')}<button class="mini pri">Salvar moedas</button></div></form>` : '';
   const addI = m ? `<form class="card" onsubmit="addItem(event)" style="display:grid;gap:8px"><h3>Novo item</h3><div class="row" style="margin:0"><input name="nome" required placeholder="Item" style="flex:2;min-width:150px"><input name="qtd" type="number" min="1" value="1" style="width:80px"></div><input name="descricao" placeholder="Descrição (opcional)"><input name="com" placeholder="Quem carrega (opcional)"><button class="mini pri">Adicionar ao tesouro</button></form>` : '';
-  const lista = it.length ? it.map(x => `<div class="card"><h3>${x.qtd > 1 ? x.qtd + '× ' : ''}${esc(x.nome)}${x.com ? `<span class="tag">${esc(x.com)}</span>` : ''}</h3>${x.descricao ? `<div class="dim">${esc(x.descricao)}</div>` : ''}${m ? `<div class="row"><button class="mini" onclick="qtdItem(${x.id},${x.qtd - 1})">−</button><button class="mini" onclick="qtdItem(${x.id},${x.qtd + 1})">+</button><button class="mini" onclick="delItem(${x.id})">Excluir</button></div>` : ''}</div>`).join('') : '<p class="dim">O grupo ainda não tem itens guardados.</p>';
+  const lista = it.length ? it.map(x => `<div class="card"><h3>${x.qtd > 1 ? x.qtd + '× ' : ''}${esc(x.nome)}${x.com ? `<span class="tag">${esc(x.com)}</span>` : ''}</h3>${x.descricao ? `<div class="dim">${esc(x.descricao)}</div>` : ''}${m ? `<div class="row"><button class="mini" onclick="qtdItem(${x.id},${x.qtd - 1})">−</button><button class="mini" onclick="qtdItem(${x.id},${x.qtd + 1})">+</button><button class="mini" onclick="edItem(${x.id})">Editar</button><button class="mini" onclick="delItem(${x.id})">Excluir</button></div>` : ''}</div>`).join('') : '<p class="dim">O grupo ainda não tem itens guardados.</p>';
   return `<h2>Tesouro do grupo</h2><div class="row" style="margin:0 0 12px">${c('cobre', 'Cobre', '#c98a5a')}${c('prata', 'Prata', '#cfd3d8')}${c('ouro', 'Coroas de ouro', '#e6c35c')}</div><p class="dim" style="margin:0 0 14px">Valor total: ${tot.toLocaleString('pt-BR')} cobres (100 cobres = 1 prata; 1.000 pratas = 1 coroa de ouro).</p>${edM}<h3 class="sub" style="color:var(--gold);font-weight:500">Itens</h3>${addI}${lista}`;
 }
 async function salvarMoedas(e) { e.preventDefault(); const f = new FormData(e.target), n = k => Math.max(0, parseInt(f.get(k)) || 0); await q(sb.from('tesouro_moedas').upsert({ id: 1, cobre: n('cobre'), prata: n('prata'), ouro: n('ouro') })); app(); }
 async function addItem(e) { e.preventDefault(); const f = new FormData(e.target); await q(sb.from('tesouro_itens').insert({ nome: f.get('nome'), qtd: Math.max(1, parseInt(f.get('qtd')) || 1), descricao: f.get('descricao'), com: f.get('com') })); app(); }
 async function qtdItem(id, v) { if (v < 1) return delItem(id); await q(sb.from('tesouro_itens').update({ qtd: v }).eq('id', id)); app(); }
+function edItem(id) {
+  const x = ED.t[id]; if (!x) return;
+  editor('Editar item', [
+    { k: 'nome', rot: 'Item', val: x.nome, req: 1 },
+    { k: 'qtd', rot: 'Quantidade', tipo: 'num', min: 1, val: x.qtd },
+    { k: 'descricao', rot: 'Descrição', val: x.descricao },
+    { k: 'com', rot: 'Quem carrega', val: x.com }
+  ], v => gravar(sb.from('tesouro_itens').update(v).eq('id', id).select('id')));
+}
 async function delItem(id) { await q(sb.from('tesouro_itens').delete().eq('id', id)); app(); }
 
 const EV_LIVRO = [
@@ -596,12 +1513,22 @@ const EV_LIVRO = [
   ['Poucos anos atrás', 'A morte de Morzan em Gil\'ead', 'O mais cruel dos Renegados cai num duelo contra um agente dos Varden, provando que os servos do Rei também sangram.']];
 async function vTempo() {
   const d = await q(sb.from('eventos').select('*').order('ordem').order('id')) || [], m = mestre();
+  ED.e = Object.fromEntries(d.map(x => [x.id, x]));
   const form = m ? `<form class="card" onsubmit="addEvento(event)" style="display:grid;gap:8px"><h3>Novo acontecimento</h3><div class="row" style="margin:0"><input name="ordem" type="number" required placeholder="Posição" style="width:110px"><input name="rotulo" placeholder="Quando (ex: Ano 3, Era de Ouro)" style="flex:1;min-width:150px"></div><input name="titulo" required placeholder="O que aconteceu"><textarea name="texto" placeholder="Detalhes"></textarea><label class="chk"><input type="checkbox" name="visivel"> Já aparece para os jogadores</label><button class="mini pri">Adicionar</button></form><p class="dim" style="margin:0 0 12px">A posição define a ordem na linha (números menores vêm primeiro).</p>${d.length ? '' : '<button class="mini" onclick="importarTempo()">Preencher com a história do livro</button>'}` : '';
-  const l = d.length ? `<div class="linha-t">${d.map(x => `<div class="ev ${x.visivel ? '' : 'oc'}"><div class="rot">${esc(x.rotulo)}</div><h3 style="margin:2px 0">${esc(x.titulo)}${m && !x.visivel ? '<span class="tag">Oculto</span>' : ''}</h3><div class="txt dim">${esc(x.texto)}</div>${m ? `<div class="row"><button class="mini" onclick="evVis(${x.id},${!x.visivel})">${x.visivel ? 'Ocultar' : 'Revelar ao grupo'}</button><button class="mini" onclick="evDel(${x.id})">Excluir</button></div>` : ''}</div>`).join('')}</div>` : `<p class="dim">${m ? '' : 'A linha do tempo ainda não foi revelada.'}</p>`;
+  const l = d.length ? `<div class="linha-t">${d.map(x => `<div class="ev ${x.visivel ? '' : 'oc'}"><div class="rot">${esc(x.rotulo)}</div><h3 style="margin:2px 0">${esc(x.titulo)}${m && !x.visivel ? '<span class="tag">Oculto</span>' : ''}</h3><div class="txt dim">${esc(x.texto)}</div>${m ? `<div class="row"><button class="mini" onclick="evVis(${x.id},${!x.visivel})">${x.visivel ? 'Ocultar' : 'Revelar ao grupo'}</button><button class="mini" onclick="edEvento(${x.id})">Editar</button><button class="mini" onclick="evDel(${x.id})">Excluir</button></div>` : ''}</div>`).join('')}</div>` : `<p class="dim">${m ? '' : 'A linha do tempo ainda não foi revelada.'}</p>`;
   return `<h2>Linha do tempo do mundo</h2>${form}${l}`;
 }
 async function addEvento(e) { e.preventDefault(); const f = new FormData(e.target); await q(sb.from('eventos').insert({ ordem: parseInt(f.get('ordem')) || 0, rotulo: f.get('rotulo'), titulo: f.get('titulo'), texto: f.get('texto'), visivel: f.get('visivel') === 'on' })); app(); }
 async function evVis(id, v) { await q(sb.from('eventos').update({ visivel: v }).eq('id', id)); app(); }
+function edEvento(id) {
+  const x = ED.e[id]; if (!x) return;
+  editor('Editar acontecimento', [
+    { k: 'ordem', rot: 'Posição (números menores vêm primeiro)', tipo: 'num', min: -999999, val: x.ordem, req: 1 },
+    { k: 'rotulo', rot: 'Quando', val: x.rotulo },
+    { k: 'titulo', rot: 'O que aconteceu', val: x.titulo, req: 1 },
+    { k: 'texto', rot: 'Detalhes', tipo: 'area', val: x.texto }
+  ], v => gravar(sb.from('eventos').update(v).eq('id', id).select('id')));
+}
 async function evDel(id) { await q(sb.from('eventos').delete().eq('id', id)); app(); }
 async function importarTempo() { await q(sb.from('eventos').insert(EV_LIVRO.map((x, i) => ({ ordem: (i + 1) * 10, rotulo: x[0], titulo: x[1], texto: x[2], visivel: false })))); app(); }
 

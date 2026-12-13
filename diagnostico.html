@@ -34,7 +34,7 @@ async function existe(arq) { try { const r = await fetch(arq + '?v=' + Date.now(
       const pf = (await sb.from('profiles').select('papel,liberado').eq('id', ses.user.id).maybeSingle()).data;
       add(pf ? (pf.liberado ? 'ok' : 'av') : 'er', pf ? 'Perfil: ' + pf.papel + (pf.liberado ? ', liberado' : ', AINDA NÃO LIBERADO') : 'Perfil não encontrado', pf ? '' : 'Rode o tudo.sql no Supabase e entre de novo no site.');
       S('Tabelas do banco');
-      const tabelas = ['profiles', 'missoes', 'sessoes', 'fichas_dados', 'proxima_sessao', 'presencas', 'mensagens', 'livro', 'jornais', 'diarios', 'npcs', 'npc_fatos', 'lugares', 'pergaminhos', 'pergaminho_entregas', 'tesouro_moedas', 'tesouro_itens', 'eventos', 'notas_mestre', 'missao_objetivos'];
+      const tabelas = ['profiles', 'missoes', 'sessoes', 'fichas_dados', 'proxima_sessao', 'presencas', 'mensagens', 'livro', 'jornais', 'diarios', 'npcs', 'npc_fatos', 'lugares', 'mapa_config', 'avisos', 'faccoes', 'faccao_reputacao', 'rumores', 'config_site', 'calendario_config', 'calendario_eventos', 'npc_relacoes', 'bestiario', 'bestiario_fatos', 'bestiario_fotos', 'pergaminhos', 'pergaminho_entregas', 'tesouro_moedas', 'tesouro_itens', 'eventos', 'notas_mestre', 'missao_objetivos'];
       for (const t of tabelas) { const r = await sb.from(t).select('*', { count: 'exact', head: true }); r.error ? add('er', t + ': ' + (r.error.message || r.error.code), 'Rode o arquivo tudo.sql inteiro no Supabase (SQL Editor).') : add('ok', t); }
       S('Funções do banco');
       for (const f of ['meu_heroi', 'grupo_status']) { const r = await sb.rpc(f); r.error ? add('er', f + ': ' + r.error.message, 'Rode o tudo.sql novo inteiro no Supabase.') : add('ok', f); }
